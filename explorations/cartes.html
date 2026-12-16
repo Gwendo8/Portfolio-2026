@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gwendoline — version cartes</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{font-family:'Space Grotesk',sans-serif;background:radial-gradient(ellipse at top,#2d1b5e,#0b0717 60%);color:#f4f0ff;min-height:100vh}
+nav{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;max-width:1100px;margin:auto}
+nav a{color:#c4b5fd;text-decoration:none;margin-left:16px}nav b{font-size:20px}
+@media(max-width:520px){nav span a:not(:last-child){display:none}}
+.hero{text-align:center;padding:50px 16px 20px}
+.hero small{color:#facc15;letter-spacing:3px;text-transform:uppercase;font-size:12px}
+.hero h1{font-size:clamp(38px,8vw,84px);line-height:1;margin:10px 0;background:linear-gradient(90deg,#f0abfc,#a5b4fc,#86efac,#fde047);-webkit-background-clip:text;color:transparent}
+.hero p{color:#c4b5fd;max-width:520px;margin:auto}
+.deck-info{display:flex;justify-content:center;gap:24px;margin:26px 0;flex-wrap:wrap}
+.deck-info div{text-align:center}.deck-info b{font-size:28px;display:block;color:#fde047}.deck-info span{font-size:12px;color:#a78bfa}
+h2{text-align:center;font-size:28px;margin:40px 0 6px}.aide{text-align:center;color:#a78bfa;font-size:13px;margin-bottom:24px}
+.filtres{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:24px}
+.filtres button{background:#ffffff10;border:1px solid #a78bfa55;color:#e9d5ff;padding:6px 14px;border-radius:20px;cursor:pointer;font:inherit}
+.filtres button.on{background:#a78bfa;color:#0b0717}
+.grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:28px;max-width:1100px;margin:auto;padding:0 20px 40px;justify-items:center}
+.carte{width:220px;height:320px;perspective:900px;cursor:pointer}
+.in{position:relative;width:100%;height:100%;transition:transform .7s;transform-style:preserve-3d}
+.carte.tournee .in{transform:rotateY(180deg)}
+.face,.dos{position:absolute;inset:0;border-radius:16px;backface-visibility:hidden;padding:12px;overflow:hidden;border:3px solid #fde68a}
+.face{background:#1e1338}
+.face::after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,#ff6ec755 42%,#7dd3fc55 50%,#86efac55 58%,transparent 70%);background-size:250% 250%;background-position:var(--x,50%) var(--y,50%);mix-blend-mode:color-dodge;pointer-events:none}
+.face .haut{display:flex;justify-content:space-between;font-weight:700}
+.face .pv{color:#fde047}
+.face .img{height:120px;border-radius:8px;margin:8px 0;display:flex;align-items:center;justify-content:center;font-size:42px}
+.face .type{font-size:11px;background:#ffffff15;border-radius:6px;padding:3px 8px;display:inline-block}
+.face .stat{font-size:12px;margin-top:8px;display:flex;justify-content:space-between;border-top:1px solid #ffffff22;padding-top:6px}
+.rare{position:absolute;bottom:10px;right:12px;font-size:11px;color:#fde047}
+.dos{transform:rotateY(180deg);background:#f4f0ff;color:#1e1338;font-size:13px;line-height:1.45}
+.dos h3{margin-bottom:6px}.dos a{display:inline-block;margin-top:10px;background:#1e1338;color:#fff;padding:6px 12px;border-radius:8px;text-decoration:none}
+.leg{border-color:#fde047;box-shadow:0 0 30px #fde04755}
+.xp{max-width:900px;margin:auto;padding:0 20px;display:grid;gap:14px}
+.ligne{display:flex;gap:14px;align-items:center;background:#ffffff08;border:1px solid #a78bfa33;border-radius:14px;padding:14px}
+.ligne .badge{flex:none;width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,#a78bfa,#f0abfc);display:flex;align-items:center;justify-content:center;font-weight:700;color:#0b0717}
+.ligne p{color:#c4b5fd;font-size:14px;margin-top:2px}
+footer{text-align:center;padding:60px 16px}
+footer a{display:inline-block;margin-top:14px;background:linear-gradient(90deg,#f0abfc,#a5b4fc);color:#0b0717;padding:12px 26px;border-radius:30px;font-weight:700;text-decoration:none}
+</style></head><body>
+<nav><b>✦ Gwendoline</b><span><a href="#deck">Le deck</a><a href="#xp">Parcours</a><a href="#contact">Contact</a></span></nav>
+<section class="hero">
+ <small>Collection 2022 — 2026</small>
+ <h1>Développeuse<br>full-stack</h1>
+ <p>Chaque projet est une carte. Survole-les pour voir le reflet, clique pour les retourner.</p>
+ <div class="deck-info"><div><b>6</b><span>cartes</span></div><div><b>1</b><span>légendaire</span></div><div><b>11</b><span>technos</span></div></div>
+</section>
+<h2 id="deck">Mon deck</h2><p class="aide">Clique sur une carte pour la retourner</p>
+<div class="filtres"><button class="on" data-f="tout">Toutes</button><button data-f="web">Web</button><button data-f="mobile">Mobile</button><button data-f="jeu">Jeu</button></div>
+<div class="grille" id="grille"></div>
+<h2 id="xp">Parcours</h2><p class="aide">Les quêtes accomplies</p>
+<div class="xp">
+ <div class="ligne"><div class="badge">2024</div><div><b>Alternance · développeuse web (1 an)</b><p>Deux applis React + Node + PostgreSQL : un inventaire des applications d'usine et un outil de réunions sécurité.</p></div></div>
+ <div class="ligne"><div class="badge">2024</div><div><b>Stage · France Télévisions (2 mois)</b><p>Un portail de gestion des joueurs et des questions d'un jeu télé.</p></div></div>
+</div>
+<footer id="contact"><h2>Envie d'ajouter une carte à ton équipe ?</h2><a href="#">Me contacter</a></footer>
+<script>
+const P=[
+ {n:'ReuniGo',a:2025,f:'web',e:'📅',c:'linear-gradient(135deg,#6366f1,#ec4899)',t:'React · Node',r:'★★★★ Légendaire',l:1,d:'Gestion de réunions : invitations, équipes, fichiers, rôles, statistiques, mode sombre.'},
+ {n:'SneakAI',a:2024,f:'mobile',e:'👟',c:'linear-gradient(135deg,#0ea5e9,#22c55e)',t:'Flutter · IA',r:'★★★ Rare',d:'Reconnaît la marque d\'une paire de baskets avec l\'IA, historique partagé entre amis.'},
+ {n:'QuizzMaster',a:2025,f:'jeu',e:'🎮',c:'linear-gradient(135deg,#f59e0b,#ef4444)',t:'JavaScript',r:'★★ Peu commune',d:'Quiz sur les personnages d\'anime : compte, points, chrono, modes de jeu.'},
+ {n:'ESC Website',a:2025,f:'web',e:'🏓',c:'linear-gradient(135deg,#14b8a6,#3b82f6)',t:'Next.js · TS',r:'★★★ Rare · en cours',d:'Le nouveau site du club de tennis de table de Faulquemont, modifiable sans coder.'},
+ {n:'AnimeDeck',a:2024,f:'mobile',e:'🃏',c:'linear-gradient(135deg,#a855f7,#6366f1)',t:'Ionic · Angular',r:'★★ Peu commune',d:'Gestion de cartes animées, avec photo de profil prise depuis l\'appareil.'},
+ {n:'Gestion des pannes',a:2024,f:'web',e:'🔧',c:'linear-gradient(135deg,#64748b,#0ea5e9)',t:'Symfony · PHP',r:'★★ Peu commune',d:'Planifier et suivre la maintenance des machines, avec statistiques.'},
+];
+const g=document.getElementById('grille');
+function aff(f){g.innerHTML=P.filter(p=>f==='tout'||p.f===f).map(p=>`<div class="carte"><div class="in">
+ <div class="face ${p.l?'leg':''}"><div class="haut"><span>${p.n}</span><span class="pv">${p.a}</span></div>
+ <div class="img" style="background:${p.c}">${p.e}</div><span class="type">${p.t}</span>
+ <div class="stat"><span>Type</span><span>${p.f}</span></div><div class="rare">${p.r}</div></div>
+ <div class="dos"><h3>${p.n}</h3><p>${p.d}</p><a href="#">Voir →</a></div></div></div>`).join('');
+ g.querySelectorAll('.carte').forEach(c=>{c.onclick=()=>{c.classList.toggle('tournee');c.querySelector('.in').style.transform=''};
+  c.onmousemove=e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+   if(!c.classList.contains('tournee'))c.querySelector('.in').style.transform=`rotateY(${(x-.5)*20}deg) rotateX(${(.5-y)*20}deg)`;
+   c.querySelector('.face').style.setProperty('--x',x*100+'%');c.querySelector('.face').style.setProperty('--y',y*100+'%')};
+  c.onmouseleave=()=>c.querySelector('.in').style.transform=''});}
+aff('tout');
+document.querySelectorAll('.filtres button').forEach(b=>b.onclick=()=>{document.querySelector('.filtres .on').classList.remove('on');b.classList.add('on');aff(b.dataset.f)});
+</script>
+</body></html>

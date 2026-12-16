@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gwendoline — version base de données</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{font-family:Inter,sans-serif;background:#0b1120;color:#cbd5e1}
+.mono{font-family:'JetBrains Mono',monospace}
+header{padding:50px 20px 30px;max-width:1100px;margin:auto}
+header .conn{font-size:12px;color:#4ade80}
+header h1{font-size:clamp(36px,7vw,72px);color:#f8fafc;font-weight:800;line-height:1.05;margin:10px 0}
+header h1 span{color:#38bdf8}
+header p{max-width:560px;color:#94a3b8}
+.app{max-width:1100px;margin:0 auto 40px;display:grid;grid-template-columns:220px 1fr;border:1px solid #1e293b;border-radius:14px;overflow:hidden;background:#0f172a;margin-left:20px;margin-right:20px}
+@media(min-width:1140px){.app{margin-left:auto;margin-right:auto}}
+aside{background:#0b1222;border-right:1px solid #1e293b;padding:14px}
+aside h4{font-size:11px;color:#64748b;text-transform:uppercase;letter-spacing:1px;margin:10px 0 6px}
+aside button{display:block;width:100%;text-align:left;background:none;border:0;color:#cbd5e1;padding:7px 8px;border-radius:6px;cursor:pointer;font:13px 'JetBrains Mono',monospace}
+aside button:hover,aside button.on{background:#1e293b;color:#38bdf8}
+aside button small{color:#475569;float:right}
+@media(max-width:720px){.app{grid-template-columns:1fr}aside{border-right:0;border-bottom:1px solid #1e293b;display:flex;gap:4px;overflow-x:auto}aside h4{display:none}aside button{width:auto;white-space:nowrap}aside button small{display:none}.fleche{display:none}}
+main{padding:16px;min-width:0}
+.editeur{background:#020617;border:1px solid #1e293b;border-radius:8px;padding:12px;font-size:13px;display:flex;gap:10px;align-items:flex-start}
+.editeur .num{color:#334155}.editeur code{flex:1;white-space:pre-wrap;word-break:break-word}
+.k{color:#f472b6}.s{color:#86efac}.f{color:#fbbf24}
+.run{background:#38bdf8;color:#020617;border:0;border-radius:6px;padding:6px 12px;font-weight:700;cursor:pointer;flex:none}
+.info{font-size:12px;color:#64748b;margin:10px 0}
+.tab-wrap{overflow-x:auto;border:1px solid #1e293b;border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th{background:#111c33;color:#38bdf8;text-align:left;padding:9px 10px;font-family:'JetBrains Mono',monospace;font-weight:400;white-space:nowrap}
+td{padding:10px;border-top:1px solid #1e293b;vertical-align:top}
+tr.ligne{cursor:pointer}tr.ligne:hover td{background:#16213a}
+.tag{display:inline-block;font:11px 'JetBrains Mono',monospace;border:1px solid #334155;border-radius:4px;padding:1px 5px;margin:1px}
+.detail{display:none;background:#111c33;border-left:3px solid #38bdf8;margin-top:12px;padding:14px;border-radius:6px}
+.detail.on{display:block}.detail h3{color:#f8fafc;margin-bottom:6px}
+.schema{max-width:1100px;margin:0 auto 50px;padding:0 20px}
+.schema h2{color:#f8fafc;margin-bottom:14px}
+.ent{display:flex;flex-wrap:wrap;gap:30px;align-items:flex-start;position:relative}
+.ent .t{background:#0f172a;border:1px solid #334155;border-radius:8px;min-width:170px;font:12px 'JetBrains Mono',monospace}
+.ent .t b{display:block;background:#1e293b;color:#38bdf8;padding:6px 10px;border-radius:8px 8px 0 0}
+.ent .t div{padding:4px 10px;border-top:1px solid #1e293b}.pk{color:#fbbf24}.fk{color:#f472b6}
+.fleche{align-self:center;color:#475569}
+footer{text-align:center;padding:40px 20px 60px;border-top:1px solid #1e293b}
+footer code{display:block;color:#94a3b8;margin-bottom:14px}
+footer a{background:#38bdf8;color:#020617;padding:10px 22px;border-radius:8px;font-weight:700;text-decoration:none}
+</style></head><body>
+<header>
+ <div class="conn mono">● connectée à gwendoline@portfolio</div>
+ <h1>Développeuse full-stack,<br>de l'écran <span>jusqu'à la base.</span></h1>
+ <p>Mon parcours est rangé dans une base de données. Clique sur une table ou sur une ligne pour l'explorer.</p>
+</header>
+<div class="app">
+ <aside><h4>Tables</h4>
+  <button class="on" data-t="projets">projets <small>6</small></button>
+  <button data-t="experiences">experiences <small>2</small></button>
+  <button data-t="competences">competences <small>8</small></button>
+  <h4>Requêtes</h4>
+  <button data-t="react">projets React</button>
+  <button data-t="contact">contact</button>
+ </aside>
+ <main>
+  <div class="editeur mono"><span class="num">1</span><code id="req"></code><button class="run">▶ Exécuter</button></div>
+  <div class="info mono" id="info"></div>
+  <div class="tab-wrap"><table id="tab"></table></div>
+  <div class="detail" id="detail"></div>
+ </main>
+</div>
+<section class="schema"><h2>Le schéma</h2>
+ <div class="ent">
+  <div class="t"><b>experiences</b><div><span class="pk">id</span> PK</div><div>poste</div><div>annee</div></div>
+  <span class="fleche">──&lt;</span>
+  <div class="t"><b>projets</b><div><span class="pk">id</span> PK</div><div>nom</div><div>annee</div><div><span class="fk">experience_id</span> FK</div></div>
+  <span class="fleche">&gt;──&lt;</span>
+  <div class="t"><b>competences</b><div><span class="pk">id</span> PK</div><div>nom</div><div>niveau</div></div>
+ </div>
+</section>
+<footer id="contact"><code class="mono"><span class="k">INSERT INTO</span> messages (de, texte) <span class="k">VALUES</span> (<span class="s">'toi'</span>, <span class="s">'Bonjour !'</span>);</code><a href="#">Me contacter</a></footer>
+<script>
+const D={
+ projets:{q:'<span class="k">SELECT</span> nom, annee, stack <span class="k">FROM</span> projets <span class="k">ORDER BY</span> annee <span class="k">DESC</span>;',c:['nom','annee','stack'],r:[
+  ['ReuniGo',2025,'React Node Tailwind','Gestion de réunions : invitations, équipes, fichiers, rôles, statistiques, mode sombre.'],
+  ['ESC Website',2025,'Next.js TypeScript','Le nouveau site du club de tennis de table de Faulquemont, modifiable sans coder. En cours.'],
+  ['QuizzMaster',2025,'JavaScript','Quiz sur les personnages d\'anime : compte, points, chrono, modes de jeu.'],
+  ['SneakAI',2024,'Flutter Dart IA','Reconnaît la marque d\'une paire de baskets avec l\'IA, historique partagé entre amis.'],
+  ['AnimeDeck',2024,'Ionic Angular','Gestion de cartes animées, avec photo de profil prise depuis l\'appareil.'],
+  ['Gestion des pannes',2024,'Symfony PHP','Planifier et suivre la maintenance des machines, avec statistiques.']]},
+ experiences:{q:'<span class="k">SELECT</span> annee, poste, duree <span class="k">FROM</span> experiences;',c:['annee','poste','duree'],r:[
+  [2024,'Alternance · développeuse web','1 an','Deux applis React + Node + PostgreSQL : un inventaire des applications d\'usine et un outil de réunions sécurité.'],
+  [2024,'Stage · France Télévisions','2 mois','Un portail de gestion des joueurs et des questions d\'un jeu télé.']]},
+ competences:{q:'<span class="k">SELECT</span> nom, niveau <span class="k">FROM</span> competences <span class="k">ORDER BY</span> niveau <span class="k">DESC</span>;',c:['nom','niveau'],r:[
+  ['React','█████████░'],['Node.js','████████░░'],['PostgreSQL','████████░░'],['JavaScript','█████████░'],['TypeScript','██████░░░░'],['Symfony','██████░░░░'],['Flutter','█████░░░░░'],['Git','████████░░']]},
+ react:{q:'<span class="k">SELECT</span> nom, annee <span class="k">FROM</span> projets <span class="k">WHERE</span> stack <span class="k">LIKE</span> <span class="s">\'%React%\'</span>;',c:['nom','annee'],r:[['ReuniGo',2025,'','Gestion de réunions en React + Node.'],['Applis d\'alternance',2024,'','Deux applis React + Node + PostgreSQL.']]},
+ contact:{q:'<span class="k">SELECT</span> * <span class="k">FROM</span> contact;',c:['canal','valeur'],r:[['e-mail','ton.adresse@exemple.fr'],['GitHub','github.com/…'],['LinkedIn','linkedin.com/in/…']]}
+};
+const tab=document.getElementById('tab'),det=document.getElementById('detail');
+function aff(k){const d=D[k];document.getElementById('req').innerHTML=d.q;det.className='detail';
+ const t0=performance.now();
+ tab.innerHTML='<tr>'+d.c.map(c=>`<th>${c}</th>`).join('')+'</tr>'+d.r.map((r,i)=>`<tr class="${r[3]?'ligne':''}" data-i="${i}">`+d.c.map((c,j)=>`<td>${c==='stack'?String(r[j]).split(' ').map(s=>`<span class="tag">${s}</span>`).join(''):r[j]}</td>`).join('')+'</tr>').join('');
+ document.getElementById('info').textContent=`${d.r.length} lignes · ${(Math.random()*3+1).toFixed(1)} ms${d.r[0][3]?' · clique sur une ligne':''}`;
+ tab.querySelectorAll('tr.ligne').forEach(tr=>tr.onclick=()=>{const r=d.r[tr.dataset.i];det.innerHTML=`<h3>${r[1]&&isNaN(r[0])?r[0]:r[1]}</h3><p>${r[3]}</p>`;det.className='detail on'});}
+document.querySelectorAll('aside button').forEach(b=>b.onclick=()=>{document.querySelector('aside .on').classList.remove('on');b.classList.add('on');aff(b.dataset.t)});
+aff('projets');
+</script>
+</body></html>

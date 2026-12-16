@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gwendoline — niveau de jeu</title>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Inter:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{font-family:Inter,sans-serif;background:#7dd3fc}
+.px{font-family:'Press Start 2P',monospace}
+.intro{height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;background:linear-gradient(#38bdf8,#7dd3fc)}
+.intro h1{font-size:clamp(22px,6vw,52px);color:#fff;text-shadow:4px 4px 0 #1e3a8a;line-height:1.4}
+.intro p{margin-top:16px;color:#1e3a8a;font-weight:700}
+.intro .fl{margin-top:30px;font-size:12px;color:#fff;animation:bo 1s infinite}@keyframes bo{50%{transform:translateY(8px)}}
+#scene{height:600vh;position:relative}
+.vue{position:sticky;top:0;height:100vh;overflow:hidden;background:linear-gradient(#7dd3fc,#e0f2fe)}
+#monde{position:absolute;left:0;bottom:0;height:100%;width:5200px;will-change:transform}
+.collines{position:absolute;bottom:60px;left:0;width:100%;height:160px;background:radial-gradient(ellipse 200px 120px at 200px 160px,#86efac 98%,#0000) 0 0/600px 160px repeat-x;opacity:.8}
+.sol{position:absolute;bottom:0;left:0;width:100%;height:70px;background:repeating-linear-gradient(90deg,#a16207 0 32px,#854d0e 32px 64px);border-top:14px solid #4ade80}
+.nuage{position:absolute;background:#fff;border-radius:30px;height:34px;opacity:.95}
+.bloc{position:absolute;bottom:230px;width:64px;height:64px;background:#fbbf24;border:4px solid #111;box-shadow:inset -6px -6px 0 #d97706;display:flex;align-items:center;justify-content:center;font:20px 'Press Start 2P';transition:transform .2s}
+.bloc.ouvert{background:#a8a29e;box-shadow:inset -6px -6px 0 #78716c;transform:translateY(-10px)}
+.panneau{position:absolute;top:60px;left:50%;margin-left:-170px;width:340px;z-index:6;background:#fff;border:4px solid #111;padding:14px;box-shadow:6px 6px 0 #111;opacity:0;transform:translateY(20px) scale(.9);transition:.35s;font-size:14px;line-height:1.45}
+.panneau.on{opacity:1;transform:none}
+.panneau h3{font:13px 'Press Start 2P';margin-bottom:8px;line-height:1.5}
+.panneau .an{font:10px 'Press Start 2P';color:#dc2626}
+.panneau .tags span{display:inline-block;border:2px solid #111;font-size:11px;font-weight:700;padding:1px 6px;margin:6px 4px 0 0}
+#perso{position:absolute;bottom:70px;left:18%;width:44px;height:60px;z-index:5}
+#perso .c{position:absolute;inset:0;background:#f43f5e;border:4px solid #111;border-radius:6px 6px 0 0}
+#perso .c::before{content:'';position:absolute;top:12px;right:6px;width:8px;height:8px;background:#111}
+#perso.marche{animation:pas .3s steps(2) infinite}@keyframes pas{50%{transform:translateY(-4px)}}
+.drapeau{position:absolute;bottom:70px;width:8px;height:260px;background:#111}
+.drapeau::after{content:'';position:absolute;top:0;left:8px;border-left:60px solid #22c55e;border-top:20px solid transparent;border-bottom:20px solid transparent}
+.hud{position:absolute;top:14px;left:14px;right:14px;display:flex;justify-content:space-between;font:11px 'Press Start 2P';color:#fff;text-shadow:2px 2px 0 #1e3a8a;z-index:6}
+.fin{min-height:80vh;background:#1e3a8a;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px}
+.fin h2{font-size:clamp(18px,4vw,32px);line-height:1.5}
+.fin a{margin-top:24px;font:12px 'Press Start 2P';background:#f43f5e;color:#fff;padding:16px 20px;border:4px solid #fff;text-decoration:none}
+@media(max-width:600px){.panneau{width:280px;margin-left:-140px;font-size:13px}.bloc{bottom:200px}}
+</style></head><body>
+<section class="intro"><h1 class="px">GWENDOLINE<br>WORLD 1-1</h1><p>Développeuse full-stack · web et mobile</p><div class="fl px">▼ FAIS DÉFILER POUR JOUER ▼</div></section>
+<section id="scene"><div class="vue">
+ <div class="hud"><span>GWENDOLINE</span><span id="score">PROJETS 0/6</span></div>
+ <div id="monde"><div class="collines"></div><div class="sol"></div></div>
+ <div class="panneau" id="pan"></div><div id="perso"><div class="c"></div></div>
+</div></section>
+<section class="fin"><h2 class="px">NIVEAU TERMINÉ !<br>🏁</h2><p style="margin-top:14px">6 projets débloqués · Prochain niveau : ton équipe ?</p><a href="#">▶ ME CONTACTER</a></section>
+<script>
+const P=[['2022','Premiers projets','Piano et Bubble Up : mes premiers jeux en JavaScript.','JavaScript'],
+['2024','Stage · France Télévisions','Un portail de gestion des joueurs et des questions d\'un jeu télé.','Symfony'],
+['2024','SneakAI','Reconnaît la marque d\'une paire de baskets avec l\'IA, historique partagé entre amis.','Flutter IA'],
+['2024','Alternance · dev web','Deux applis React + Node + PostgreSQL : un inventaire des applications d\'usine et un outil de réunions sécurité.','React Node PostgreSQL'],
+['2025','ReuniGo','Gestion de réunions : invitations, équipes, fichiers, rôles, statistiques, mode sombre.','React Node'],
+['2025','ESC Website','Le nouveau site du club de tennis de table de Faulquemont. En cours…','Next.js TS']];
+const m=document.getElementById('monde');
+for(let i=0;i<8;i++)m.insertAdjacentHTML('beforeend',`<div class="nuage" style="left:${200+i*650}px;top:${60+(i%3)*50}px;width:${100+(i%2)*60}px"></div>`);
+P.forEach((p,i)=>{const x=700+i*700;m.insertAdjacentHTML('beforeend',`<div class="bloc" style="left:${x}px">?</div>`)});
+m.insertAdjacentHTML('beforeend','<div class="drapeau" style="left:4950px"></div>');
+const sc=document.getElementById('scene'),perso=document.getElementById('perso'),blocs=[...m.querySelectorAll('.bloc')],pan=document.getElementById('pan');
+let to;
+function maj(){const r=sc.getBoundingClientRect(),max=sc.offsetHeight-innerHeight,t=Math.min(1,Math.max(0,-r.top/max));
+ const dx=t*(5200-innerWidth);m.style.transform=`translateX(${-dx}px)`;
+ const px=dx+innerWidth*.18+22;let n=0;
+ blocs.forEach((b,i)=>{const on=px>parseFloat(b.style.left)-40;b.classList.toggle('ouvert',on);b.textContent=on?'':'?';
+  if(on)n++});
+ const c=n?P[n-1]:null,proche=n&&px<parseFloat(blocs[n-1].style.left)+520;
+ if(proche&&pan.dataset.n!=n){pan.dataset.n=n;pan.innerHTML=`<div class="an">${c[0]}</div><h3>${c[1]}</h3><p>${c[2]}</p><div class="tags">${c[3].split(' ').map(t=>`<span>${t}</span>`).join('')}</div>`}
+ pan.classList.toggle('on',!!proche);
+ document.getElementById('score').textContent=`PROJETS ${n}/6`;
+ perso.classList.add('marche');clearTimeout(to);to=setTimeout(()=>perso.classList.remove('marche'),150);}
+addEventListener('scroll',maj,{passive:true});addEventListener('resize',maj);maj();
+</script>
+</body></html>

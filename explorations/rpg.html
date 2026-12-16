@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gwendoline — fiche de personnage</title>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{font-family:VT323,monospace;font-size:21px;background:#1a1c2c;color:#f4f4f4;line-height:1.25}
+.px{font-family:'Press Start 2P',monospace}
+.boite{background:#29366f;border:4px solid #f4f4f4;box-shadow:0 0 0 4px #1a1c2c,0 0 0 8px #94b0c2;padding:16px;margin:16px 0}
+.wrap{max-width:1000px;margin:auto;padding:20px 16px 60px}
+.titre{text-align:center;padding:30px 0}
+.titre h1{font-size:clamp(20px,5vw,40px);color:#ffcd75;text-shadow:4px 4px 0 #b13e53;line-height:1.4}
+.titre p{margin-top:12px;color:#94b0c2}
+.cli{animation:cl 1s steps(1) infinite}@keyframes cl{50%{opacity:0}}
+.fiche{display:grid;grid-template-columns:240px 1fr;gap:20px}
+@media(max-width:700px){.fiche{grid-template-columns:1fr}}
+.avatar{aspect-ratio:1;background:#333c57;border:4px solid #f4f4f4;display:flex;align-items:center;justify-content:center;font-size:80px;image-rendering:pixelated}
+.lvl{margin-top:10px;font-size:11px;color:#ffcd75}
+h2{font-size:14px;color:#ffcd75;margin-bottom:14px}
+.stat{display:grid;grid-template-columns:110px 1fr 40px;gap:8px;align-items:center;margin:6px 0}
+.barre{height:14px;background:#333c57;border:2px solid #f4f4f4}
+.barre b{display:block;height:100%;background:linear-gradient(90deg,#38b764,#a7f070);width:0;transition:width 1.2s steps(10)}
+.inv{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}
+.obj{aspect-ratio:1;background:#333c57;border:3px solid #566c86;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;font-size:34px;text-align:center;padding:4px}
+.obj small{font-size:16px;color:#94b0c2;margin-top:4px;word-break:break-word}
+.obj:hover,.obj.on{border-color:#ffcd75;background:#3b5dc9}
+.dialogue{min-height:130px;position:relative}
+.dialogue .qui{font-size:11px;color:#ffcd75;margin-bottom:8px}
+.dialogue .suite{position:absolute;right:14px;bottom:10px;animation:cl .8s steps(1) infinite}
+.quete{display:flex;gap:12px;padding:10px 0;border-bottom:2px dashed #566c86}
+.quete:last-child{border:0}.quete .ok{color:#38b764;flex:none}
+.quete b{color:#ffcd75}
+.btn{display:inline-block;font-family:'Press Start 2P';font-size:12px;background:#b13e53;color:#fff;padding:14px 18px;border:4px solid #f4f4f4;text-decoration:none;margin-top:10px}
+.btn:hover{background:#ef7d57}
+</style></head><body>
+<div class="wrap">
+ <div class="titre"><h1 class="px">GWENDOLINE</h1><p>Classe : Développeuse full-stack · <span class="cli">▶ APPUIE POUR CONTINUER</span></p></div>
+
+ <div class="boite dialogue" id="dlg"><div class="qui px">GWENDOLINE</div><div id="txt"></div><span class="suite">▼</span></div>
+
+ <div class="fiche">
+  <div class="boite"><div class="avatar">🧝‍♀️</div><div class="lvl px">NIV. 24 · XP ████████░░</div><p style="margin-top:10px;color:#94b0c2">Web et mobile, de la base de données jusqu'à l'écran.</p></div>
+  <div class="boite"><h2 class="px">COMPÉTENCES</h2>
+   <div class="stat"><span>React</span><div class="barre"><b data-v="90"></b></div><span>90</span></div>
+   <div class="stat"><span>Node.js</span><div class="barre"><b data-v="80"></b></div><span>80</span></div>
+   <div class="stat"><span>PostgreSQL</span><div class="barre"><b data-v="78"></b></div><span>78</span></div>
+   <div class="stat"><span>TypeScript</span><div class="barre"><b data-v="65"></b></div><span>65</span></div>
+   <div class="stat"><span>Symfony</span><div class="barre"><b data-v="60"></b></div><span>60</span></div>
+   <div class="stat"><span>Flutter</span><div class="barre"><b data-v="55"></b></div><span>55</span></div>
+  </div>
+ </div>
+
+ <div class="boite"><h2 class="px">INVENTAIRE · PROJETS</h2><p style="color:#94b0c2;margin-bottom:12px">Clique sur un objet pour l'examiner.</p><div class="inv" id="inv"></div></div>
+
+ <div class="boite"><h2 class="px">QUÊTES ACCOMPLIES</h2>
+  <div class="quete"><span class="ok">✔</span><div><b>2024 · Alternance — développeuse web (1 an)</b><br>Deux applis React + Node + PostgreSQL : un inventaire des applications d'usine et un outil de réunions sécurité.</div></div>
+  <div class="quete"><span class="ok">✔</span><div><b>2024 · Stage — France Télévisions (2 mois)</b><br>Un portail de gestion des joueurs et des questions d'un jeu télé.</div></div>
+  <div class="quete"><span class="ok" style="color:#ffcd75">…</span><div><b>Prochaine quête</b><br>Rejoindre ton équipe ?</div></div>
+ </div>
+
+ <div class="boite" style="text-align:center"><h2 class="px">RECRUTER CE PERSONNAGE ?</h2><a class="btn" href="#">▶ OUI</a></div>
+</div>
+<script>
+const P=[['📅','ReuniGo','2025 · React + Node. Gestion de réunions : invitations, équipes, fichiers, rôles, statistiques, mode sombre. Objet légendaire !'],
+['👟','SneakAI','2024 · Flutter + IA. Reconnaît la marque d\'une paire de baskets en photo.'],
+['🎮','QuizzMaster','2025 · JavaScript. Un quiz sur les personnages d\'anime, avec chrono et modes de jeu.'],
+['🏓','ESC Website','2025 · Next.js. Le nouveau site du club de tennis de table de Faulquemont. Quête en cours…'],
+['🃏','AnimeDeck','2024 · Ionic + Angular. Gestion de cartes animées sur mobile.'],
+['🔧','Pannes','2024 · Symfony. Planifier et suivre la maintenance des machines.']];
+let tm;function dire(qui,t){document.querySelector('#dlg .qui').textContent=qui;const el=document.getElementById('txt');clearInterval(tm);el.textContent='';let i=0;tm=setInterval(()=>{el.textContent=t.slice(0,++i);if(i>=t.length)clearInterval(tm)},22)}
+dire('GWENDOLINE','Salut, voyageur ! Je crée des applis web et mobiles. Explore mon inventaire pour découvrir mes projets…');
+const inv=document.getElementById('inv');
+inv.innerHTML=P.map((p,i)=>`<div class="obj" data-i="${i}">${p[0]}<small>${p[1]}</small></div>`).join('');
+inv.querySelectorAll('.obj').forEach(o=>o.onclick=()=>{inv.querySelector('.on')?.classList.remove('on');o.classList.add('on');const p=P[o.dataset.i];dire(p[1].toUpperCase(),p[2]);document.getElementById('dlg').scrollIntoView({behavior:'smooth',block:'center'})});
+const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.querySelectorAll('.barre b').forEach(b=>b.style.width=b.dataset.v+'%')}));
+io.observe(document.querySelector('.fiche'));
+</script>
+</body></html>

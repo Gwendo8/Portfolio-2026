@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gwendoline — succès à débloquer</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{font-family:Sora,sans-serif;background:#111114;color:#eee}
+.barre{position:sticky;top:0;z-index:9;background:#18181bee;backdrop-filter:blur(6px);display:flex;align-items:center;gap:12px;padding:10px 5vw;border-bottom:1px solid #27272a}
+.barre .logo{font-weight:800;cursor:pointer;user-select:none}
+.prog{flex:1;height:8px;background:#27272a;border-radius:4px;overflow:hidden}.prog b{display:block;height:100%;width:0;background:linear-gradient(90deg,#facc15,#fb923c);transition:width .6s}
+.barre button{background:none;border:1px solid #3f3f46;color:#eee;border-radius:20px;padding:5px 12px;font:inherit;font-size:13px;cursor:pointer;white-space:nowrap}
+section{padding:70px 5vw;max-width:1100px;margin:auto}
+h1{font-size:clamp(40px,8vw,84px);line-height:1}h1 span{color:#facc15}
+h2{font-size:32px;margin-bottom:20px}
+.projets{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:16px}
+.p{background:#18181b;border:1px solid #27272a;border-radius:14px;padding:18px;cursor:pointer;transition:.2s}
+.p:hover{border-color:#facc15;transform:translateY(-3px)}.p small{color:#a1a1aa}.p p{color:#a1a1aa;font-size:14px;margin-top:8px;display:none}.p.vu p{display:block}
+.toasts{position:fixed;right:16px;bottom:16px;display:flex;flex-direction:column;gap:8px;z-index:20;max-width:calc(100vw - 32px)}
+.toast{display:flex;gap:10px;align-items:center;background:#27272a;border-left:4px solid #facc15;border-radius:8px;padding:10px 14px;box-shadow:0 10px 30px #0008;animation:in .4s ease}
+.toast .ic{font-size:26px}.toast small{display:block;color:#a1a1aa}
+@keyframes in{from{transform:translateX(120%)}}
+.liste{position:fixed;inset:0;background:#000c;display:none;align-items:center;justify-content:center;z-index:30;padding:16px}
+.liste.on{display:flex}.liste>div{background:#18181b;border-radius:16px;padding:20px;max-width:420px;width:100%}
+.s{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid #27272a;opacity:.35}.s.ok{opacity:1}.s .ic{font-size:24px}
+.secret{color:#3f3f46;font-size:12px;text-align:center;padding:40px;cursor:pointer}
+</style></head><body>
+<div class="barre"><span class="logo" id="logo">✦ Gwendoline</span><div class="prog"><b id="pb"></b></div><button id="voir">🏆 <span id="cpt">0</span>/5</button></div>
+<section><h1>Explore,<br>débloque des <span>succès.</span></h1><p style="margin-top:18px;color:#a1a1aa;max-width:520px">Développeuse full-stack. Ce portfolio cache 5 succès : à toi de les trouver.</p></section>
+<section><h2>Projets</h2><p style="color:#a1a1aa;margin:-10px 0 18px">Clique sur un projet pour le lire.</p><div class="projets" id="pj"></div></section>
+<section id="parcours"><h2>Parcours</h2>
+ <p><b>2024 · Alternance — développeuse web (1 an)</b><br><span style="color:#a1a1aa">Deux applis React + Node + PostgreSQL : un inventaire des applications d'usine et un outil de réunions sécurité.</span></p><br>
+ <p><b>2024 · Stage — France Télévisions (2 mois)</b><br><span style="color:#a1a1aa">Un portail de gestion des joueurs et des questions d'un jeu télé.</span></p></section>
+<section id="fin" style="text-align:center"><h2>Me contacter</h2><p style="color:#a1a1aa">Tu es arrivé·e jusqu'au bout !</p></section>
+<div class="secret" id="sec">· · ·</div>
+<div class="toasts" id="toasts"></div>
+<div class="liste" id="liste"><div><h2 style="font-size:22px">Succès</h2><div id="ls"></div><button style="margin-top:14px;background:#facc15;border:0;border-radius:8px;padding:8px 14px;font:inherit;cursor:pointer" onclick="liste.classList.remove('on')">Fermer</button></div></div>
+<script>
+const S={bienvenue:['👋','Bienvenue','Tu as ouvert le portfolio'],lecteur:['📖','Lecteur·rice','Tu as lu un projet'],tous:['🏆','Collectionneur·se','Tu as lu tous les projets'],fin:['🏁','Jusqu\'au bout','Tu as atteint le bas de la page'],secret:['🔍','Détective','Tu as trouvé le secret']};
+const ok=new Set();
+function gagne(k){if(ok.has(k))return;ok.add(k);const s=S[k];const t=document.createElement('div');t.className='toast';t.innerHTML=`<span class="ic">${s[0]}</span><span><b>Succès débloqué : ${s[1]}</b><small>${s[2]}</small></span>`;toasts.append(t);setTimeout(()=>t.remove(),3500);
+ cpt.textContent=ok.size;pb.style.width=ok.size/5*100+'%';rend()}
+function rend(){ls.innerHTML=Object.entries(S).map(([k,s])=>`<div class="s ${ok.has(k)?'ok':''}"><span class="ic">${ok.has(k)?s[0]:'🔒'}</span><span><b>${ok.has(k)?s[1]:'???'}</b><br><small style="color:#a1a1aa">${s[2]}</small></span></div>`).join('')}
+const P=[['ReuniGo','2025 · React, Node','Gestion de réunions : invitations, équipes, fichiers, rôles, statistiques, mode sombre.'],['SneakAI','2024 · Flutter, IA','Reconnaît la marque d\'une paire de baskets en photo.'],['QuizzMaster','2025 · JavaScript','Quiz sur les personnages d\'anime, chrono et modes de jeu.'],['ESC Website','2025 · Next.js','Le nouveau site du club de tennis de table de Faulquemont.']];
+pj.innerHTML=P.map(p=>`<div class="p"><b>${p[0]}</b><br><small>${p[1]}</small><p>${p[2]}</p></div>`).join('');
+pj.querySelectorAll('.p').forEach(d=>d.onclick=()=>{d.classList.add('vu');gagne('lecteur');if(pj.querySelectorAll('.vu').length===P.length)gagne('tous')});
+new IntersectionObserver(e=>e[0].isIntersecting&&gagne('fin')).observe(fin);
+let n=0;logo.onclick=()=>{if(++n>=5)gagne('secret')};sec.onclick=()=>gagne('secret');
+voir.onclick=()=>{rend();liste.classList.add('on')};
+setTimeout(()=>gagne('bienvenue'),800);
+</script>
+</body></html>

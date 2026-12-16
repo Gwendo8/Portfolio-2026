@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gwendoline — île en 3D</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{font-family:Fredoka,sans-serif;text-shadow:0 1px 3px #1e3a8a;height:100vh;overflow:hidden;background:linear-gradient(#1e3a8a,#60a5fa 60%,#93c5fd);color:#fff}
+h1{position:absolute;top:18px;left:0;right:0;text-align:center;font-size:clamp(24px,5vw,40px);z-index:2}
+.aide{position:absolute;top:66px;left:0;right:0;text-align:center;font-size:14px;opacity:.85;z-index:2}
+.scene{position:absolute;inset:0;overflow:hidden;perspective:900px;display:flex;align-items:center;justify-content:center}
+.monde{width:min(460px,80vw);height:min(460px,80vw);position:relative;transform-style:preserve-3d;transform:rotateX(60deg) rotateZ(var(--r,35deg));transition:transform .1s}
+.eau{position:absolute;inset:-30%;border-radius:50%;background:radial-gradient(#3b82f6,#1d4ed8 70%,transparent 71%);transform:translateZ(-30px)}
+.ile{position:absolute;inset:0;border-radius:45%;background:#a3e635;box-shadow:0 0 0 18px #fde68a;transform-style:preserve-3d}
+.bat{position:absolute;width:56px;height:56px;transform-style:preserve-3d;cursor:pointer}
+.bat .toit{position:absolute;inset:0;background:var(--c);transform:translateZ(60px);display:flex;align-items:center;justify-content:center;font-size:26px;border-radius:6px}
+.bat .f1,.bat .f2{position:absolute;background:var(--c);filter:brightness(.75)}
+.bat .f1{left:0;bottom:0;width:100%;height:60px;transform-origin:bottom;transform:rotateX(-90deg)}
+.bat .f2{right:0;top:0;width:60px;height:100%;transform-origin:right;transform:rotateY(90deg);filter:brightness(.6)}
+.bat:hover .toit{filter:brightness(1.2)}
+.arbre{position:absolute;width:18px;height:18px;border-radius:50%;background:#15803d;transform:translateZ(24px)}
+.panneau{text-shadow:none;position:absolute;bottom:20px;left:50%;transform:translateX(-50%) translateY(20px);width:min(380px,90vw);background:#fff;color:#1e293b;border-radius:16px;padding:16px;opacity:0;transition:.3s;z-index:3;box-shadow:0 20px 40px #0004}
+.panneau.on{opacity:1;transform:translateX(-50%)}
+.panneau b{font-size:20px}.panneau small{color:#64748b;display:block;margin:2px 0 6px}
+</style></head><body>
+<h1>L'île de Gwendoline</h1><p class="aide">Fais glisser pour tourner l'île · clique sur un bâtiment</p>
+<div class="scene" id="sc"><div class="monde" id="m"><div class="eau"></div><div class="ile" id="ile"></div></div></div>
+<div class="panneau" id="pan"></div>
+<script>
+const B=[['📅','ReuniGo','2025 · React, Node','Gestion de réunions : invitations, équipes, fichiers, rôles, statistiques.','#f472b6',22,25],
+['👟','SneakAI','2024 · Flutter, IA','Reconnaît la marque d\'une paire de baskets en photo.','#38bdf8',60,20],
+['🎮','QuizzMaster','2025 · JavaScript','Quiz sur les personnages d\'anime.','#fbbf24',30,62],
+['🏓','ESC Website','2025 · Next.js','Le site du club de tennis de table de Faulquemont.','#f97316',65,60],
+['🏢','Alternance','2024 · React, Node, PostgreSQL','Deux applis internes : inventaire d\'applications et réunions sécurité.','#a78bfa',45,40]];
+const ile=document.getElementById('ile'),pan=document.getElementById('pan');
+ile.innerHTML=B.map((b,i)=>`<div class="bat" data-i="${i}" style="--c:${b[4]};left:${b[5]}%;top:${b[6]}%"><div class="f1"></div><div class="f2"></div><div class="toit">${b[0]}</div></div>`).join('')+
+ [[12,50],[80,40],[50,80],[15,15],[85,75]].map(a=>`<div class="arbre" style="left:${a[0]}%;top:${a[1]}%"></div>`).join('');
+ile.querySelectorAll('.bat').forEach(e=>e.onclick=ev=>{ev.stopPropagation();const b=B[e.dataset.i];pan.innerHTML=`<b>${b[0]} ${b[1]}</b><small>${b[2]}</small>${b[3]}`;pan.classList.add('on')});
+let r=35,d=null;const m=document.getElementById('m'),sc=document.getElementById('sc');
+sc.onpointerdown=e=>{d=e.clientX};addEventListener('pointerup',()=>d=null);
+addEventListener('pointermove',e=>{if(d===null)return;r+=(e.clientX-d)*.4;d=e.clientX;m.style.setProperty('--r',r+'deg')});
+sc.onclick=()=>pan.classList.remove('on');
+(function tourne(){if(d===null&&!pan.classList.contains('on')){r+=.08;m.style.setProperty('--r',r+'deg')}requestAnimationFrame(tourne)})();
+</script>
+</body></html>

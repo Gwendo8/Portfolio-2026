@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gwendoline — version manga</title>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{font-family:'Comic Neue',sans-serif;background:#f3efe6;color:#111}
+.ton{background-image:radial-gradient(#0003 1.2px,transparent 1.3px);background-size:7px 7px}
+nav{position:sticky;top:0;z-index:9;background:#111;color:#fff;display:flex;justify-content:space-between;align-items:center;padding:10px 16px;font-family:Bangers;letter-spacing:1px}
+nav a{color:#fff;text-decoration:none;margin-left:14px;font-size:18px}nav a:hover{color:#ff3b3b}
+nav .logo{font-size:22px}
+@media(max-width:560px){nav .liens a:not(:last-child){display:none}}
+.page{max-width:1000px;margin:24px auto;padding:0 12px}
+.planche{display:grid;gap:10px;margin-bottom:40px}
+.case{border:4px solid #111;background:#fff;position:relative;overflow:hidden;padding:18px;min-height:160px;opacity:0;transform:translateY(30px) rotate(-1deg);transition:.6s}
+.case.vue{opacity:1;transform:none}
+.speed{background:repeating-conic-gradient(from 0deg at 50% 50%,#111 0 1.5deg,#fff 1.5deg 7deg)}
+.bulle{background:#fff;border:3px solid #111;border-radius:50%/45%;padding:18px 24px;display:inline-block;position:relative;font-weight:700;font-size:18px;max-width:90%}
+.bulle::after{content:'';position:absolute;bottom:-18px;left:40px;border:12px solid transparent;border-top:18px solid #111}
+.carre{background:#fffbe0;border:3px solid #111;padding:8px 12px;font-size:14px;display:inline-block}
+.sfx{font-family:Bangers;color:#ff3b3b;-webkit-text-stroke:2px #111;position:absolute;transform:rotate(-12deg);pointer-events:none}
+h1,h2,h3{font-family:Bangers;letter-spacing:1.5px;font-weight:400}
+.hero{grid-template-columns:2fr 1fr;grid-template-rows:auto auto}
+.hero .a{grid-row:span 2;min-height:420px;display:flex;flex-direction:column;justify-content:space-between}
+.hero h1{font-size:clamp(48px,11vw,110px);line-height:.9;background:#fff;display:inline-block;padding:4px 10px;border:4px solid #111;align-self:flex-start}
+.portrait{width:100%;aspect-ratio:1;background:#ddd;border:3px solid #111;display:flex;align-items:center;justify-content:center;font-size:60px}
+@media(max-width:700px){.hero{grid-template-columns:1fr}.hero .a{grid-row:auto;min-height:340px}}
+.titre-chap{scroll-margin-top:60px;background:#111;color:#fff;padding:10px 16px;font-family:Bangers;font-size:28px;letter-spacing:2px;margin:10px 0}
+.chap{grid-template-columns:1.4fr 1fr}
+.chap:nth-of-type(even){grid-template-columns:1fr 1.4fr}
+@media(max-width:700px){.chap,.chap:nth-of-type(even){grid-template-columns:1fr}}
+.ecran{background:#222;border:3px solid #111;aspect-ratio:16/10;display:flex;align-items:center;justify-content:center;color:#aaa;font-size:13px}
+.chap h3{font-size:34px}.chap p{line-height:1.5;margin:8px 0}
+.tags span{display:inline-block;border:2px solid #111;padding:2px 8px;margin:3px 3px 0 0;font-weight:700;font-size:12px;background:#fff}
+.btn{display:inline-block;margin-top:10px;background:#ff3b3b;color:#fff;border:3px solid #111;padding:8px 16px;font-family:Bangers;font-size:20px;letter-spacing:1px;text-decoration:none;box-shadow:4px 4px 0 #111}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 #111}
+.parcours{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.parcours .an{font-family:Bangers;font-size:42px;color:#ff3b3b;-webkit-text-stroke:1.5px #111}
+.pouvoirs{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.pouvoirs div{border:3px solid #111;background:#fff;padding:6px 10px;font-weight:700}
+.pouvoirs div b{display:block;height:8px;background:#ff3b3b;border:2px solid #111;margin-top:4px}
+footer{background:#111;color:#fff;text-align:center;padding:40px 16px;font-family:Bangers;font-size:30px;letter-spacing:2px}
+</style></head><body>
+<nav><span class="logo">GWENDOLINE ⚡</span><span class="liens"><a href="#chap">Chapitres</a><a href="#parcours">Parcours</a><a href="#contact">Contact</a></span></nav>
+<div class="page">
+ <section class="planche hero">
+  <div class="case a speed"><h1>GWENDO-<br>LINE</h1><span class="bulle">Développeuse full-stack… et ceci est mon histoire !</span><span class="sfx" style="font-size:70px;right:20px;top:30%">DOKI!</span></div>
+  <div class="case ton"><div class="portrait">🙋‍♀️</div></div>
+  <div class="case"><span class="carre">Web et mobile, de la base de données jusqu'à l'écran. React, Node, PostgreSQL.</span><span class="sfx" style="font-size:40px;right:10px;bottom:6px">ZOOM!</span></div>
+ </section>
+
+ <div class="titre-chap" id="chap">TOME 1 — LES PROJETS</div>
+ <section class="planche chap">
+  <div class="case ton"><div class="ecran">capture de ReuniGo</div></div>
+  <div class="case"><span class="carre">Chapitre 1 · 2025</span><h3>ReuniGo</h3><p>Une appli pour gérer ses réunions : invitations, équipes, fichiers, rôles (admin, manager, utilisateur), statistiques et mode sombre.</p>
+   <div class="tags"><span>REACT</span><span>NODE</span><span>TAILWIND</span></div><a class="btn" href="#">VOIR LE SITE →</a></div>
+ </section>
+ <section class="planche chap">
+  <div class="case"><span class="carre">Chapitre 2 · 2024</span><h3>SneakAI</h3><p>Une appli mobile qui reconnaît la marque d'une paire de baskets grâce à l'IA, avec un historique partagé entre amis.</p>
+   <div class="tags"><span>FLUTTER</span><span>DART</span><span>IA</span></div><a class="btn" href="#">LE CODE →</a></div>
+  <div class="case speed"><span class="sfx" style="font-size:80px;left:20%;top:25%">BAM!</span></div>
+ </section>
+ <section class="planche chap">
+  <div class="case ton"><div class="ecran">capture de QuizzMaster</div></div>
+  <div class="case"><span class="carre">Chapitre 3 · 2025</span><h3>QuizzMaster</h3><p>Un jeu de quiz sur les personnages d'anime, avec un compte, des points, un chrono et plusieurs modes de jeu.</p>
+   <div class="tags"><span>JAVASCRIPT</span><span>JEU</span></div><a class="btn" href="#">JOUER →</a></div>
+ </section>
+
+ <div class="titre-chap" id="parcours">TOME 2 — LE PARCOURS</div>
+ <section class="planche parcours">
+  <div class="case"><div class="an">2024</div><h3 style="font-size:24px">Alternance · développeuse web</h3><p>Deux applis React + Node + PostgreSQL : un inventaire des applications d'usine, et un outil de réunions sécurité.</p></div>
+  <div class="case"><div class="an">2024</div><h3 style="font-size:24px">Stage · France Télévisions</h3><p>Un portail pour gérer les joueurs et les questions d'un jeu télé.</p></div>
+  <div class="case ton"><h3 style="font-size:24px">Mes pouvoirs</h3><div class="pouvoirs"><div>React<b style="width:90%"></b></div><div>Node<b style="width:80%"></b></div><div>PostgreSQL<b style="width:75%"></b></div><div>Flutter<b style="width:55%"></b></div><div>Symfony<b style="width:60%"></b></div></div></div>
+ </section>
+</div>
+<footer id="contact">À SUIVRE… DANS TA BOÎTE MAIL ✉️<br><a class="btn" href="#">ME CONTACTER</a></footer>
+<script>
+const io=new IntersectionObserver(e=>e.forEach(x=>x.isIntersecting&&x.target.classList.add('vue')),{threshold:.15});
+document.querySelectorAll('.case').forEach(c=>io.observe(c));
+</script>
+</body></html>

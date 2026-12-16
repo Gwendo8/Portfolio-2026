@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gwendoline — version tennis de table</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;600;800&family=Bangers&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{font-family:Inter,sans-serif;background:#0c2a4d;color:#fff}
+.score{position:sticky;top:0;z-index:9;display:flex;justify-content:safe center;gap:0;background:#000;font-family:'Archivo Black';font-size:13px;overflow-x:auto}
+.score a{color:#fff;text-decoration:none;padding:10px 14px;border-right:1px solid #222;white-space:nowrap}
+.score a b{color:#ff8a1f;margin-left:6px}
+.score a.on{background:#1d4ed8}
+section{scroll-margin-top:44px}
+/* 1. hero : photo en action */
+.hero{min-height:92vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:20px;padding:40px 6vw;position:relative;overflow:hidden;background:#1d4ed8}
+.hero::before{content:'';position:absolute;inset:0;background:repeating-conic-gradient(from 0deg at 75% 50%,#ffffff14 0 2deg,transparent 2deg 9deg)}
+.hero>*{position:relative}
+.hero h1{font-family:'Archivo Black';font-size:clamp(44px,8vw,100px);line-height:.9;letter-spacing:-2px}
+.hero h1 span{color:#ff8a1f}
+.hero p{margin-top:16px;font-size:18px;max-width:420px;color:#dbeafe}
+.photo{aspect-ratio:3/4;max-height:70vh;background:#0c2a4d;border:6px solid #fff;transform:rotate(3deg);display:flex;align-items:center;justify-content:center;text-align:center;color:#93c5fd;font-size:14px;padding:20px;position:relative;box-shadow:14px 14px 0 #ff8a1f}
+.photo .sfx{position:absolute;font-family:Bangers;font-size:64px;color:#ff8a1f;-webkit-text-stroke:2px #000;top:-30px;left:-30px;transform:rotate(-14deg)}
+.balle-h{position:absolute;width:26px;height:26px;border-radius:50%;background:#ff8a1f;right:44%;top:24%;box-shadow:-18px 6px 0 -6px #ff8a1f88,-34px 12px 0 -9px #ff8a1f44}
+@media(max-width:760px){.hero{grid-template-columns:1fr;text-align:center}.hero p{margin:16px auto}.photo{max-height:none;width:80%;margin:auto}.balle-h{display:none}}
+/* 2. table = sections */
+.table{background:#0b5a3a;border:6px solid #fff;margin:50px 5vw;position:relative;display:grid;grid-template-columns:1fr 1fr;min-height:380px}
+.table::after{content:'';position:absolute;top:0;bottom:0;left:50%;border-left:4px solid #fff}
+.table::before{content:'';position:absolute;left:0;right:0;top:50%;border-top:2px solid #ffffff66}
+.cote{padding:28px;position:relative;z-index:1}
+.cote h2{font-family:'Archivo Black';font-size:26px;margin-bottom:10px}
+.cote .proj{background:#ffffff14;border-left:4px solid #ff8a1f;padding:10px 12px;margin:10px 0;font-size:14px}
+.cote .proj b{display:block;font-size:16px}
+.rally{position:absolute;width:16px;height:16px;border-radius:50%;background:#ff8a1f;z-index:2;animation:rally 3s ease-in-out infinite}
+@keyframes rally{0%{left:20%;top:80%}25%{left:50%;top:30%}50%{left:80%;top:75%}75%{left:50%;top:25%}100%{left:20%;top:80%}}
+@media(max-width:760px){.table{grid-template-columns:1fr}.table::after{left:0;right:0;top:50%;bottom:auto;border-left:0;border-top:4px solid #fff}.table::before{display:none}}
+/* 3. hors du code */
+.hc{padding:60px 6vw;display:grid;grid-template-columns:1.1fr 1fr;gap:30px;align-items:center}
+@media(max-width:760px){.hc{grid-template-columns:1fr}}
+.hc h2{font-family:'Archivo Black';font-size:clamp(28px,5vw,48px);line-height:1}
+.hc h2 span{color:#ff8a1f}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}
+.stats div{background:#ffffff10;padding:14px;border-radius:10px;text-align:center}
+.stats b{display:block;font-family:'Archivo Black';font-size:26px;color:#ff8a1f}
+.stats span{font-size:12px;color:#bfdbfe}
+.lien{margin-top:20px;display:grid;gap:8px}
+.lien div{display:flex;gap:10px;align-items:center;font-size:15px}
+.lien i{font-style:normal;background:#ff8a1f;color:#000;font-weight:800;border-radius:6px;padding:2px 8px;font-size:12px;flex:none}
+.photo2{aspect-ratio:4/3;background:#1d4ed8;border-radius:14px;display:flex;align-items:center;justify-content:center;color:#bfdbfe;font-size:14px;text-align:center;padding:20px;position:relative;overflow:hidden}
+.photo2::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(100deg,transparent 0 30px,#ffffff10 30px 34px)}
+/* 4. mini-jeu */
+.jeu{padding:50px 6vw 70px;text-align:center;background:#081c33}
+.jeu h2{font-family:'Archivo Black';font-size:28px}.jeu p{color:#93c5fd;margin:8px 0 16px}
+canvas{background:#0b5a3a;border:5px solid #fff;width:100%;max-width:640px;aspect-ratio:16/10;touch-action:none;cursor:none}
+.res{font-family:'Archivo Black';font-size:22px;margin-top:10px}
+footer{text-align:center;padding:50px 20px;background:#ff8a1f;color:#000}
+footer h2{font-family:'Archivo Black';font-size:clamp(24px,5vw,40px)}
+footer a{display:inline-block;margin-top:16px;background:#000;color:#fff;padding:12px 24px;border-radius:30px;font-weight:800;text-decoration:none}
+.etiq{position:absolute;top:10px;right:10px;background:#000;color:#ff8a1f;font:11px Inter;font-weight:800;padding:4px 8px;border-radius:4px;z-index:3}
+</style></head><body>
+<nav class="score"><a href="#s1" class="on">SET 1 <b>Moi</b></a><a href="#s2">SET 2 <b>Projets</b></a><a href="#s3">SET 3 <b>Hors du code</b></a><a href="#s4">BALLE DE MATCH</a></nav>
+
+<section class="hero" id="s1"><span class="etiq">IDÉE A · photo en action</span>
+ <div><h1>Gwendoline<br><span>Dardari</span></h1><p>Développeuse full-stack le jour, joueuse de tennis de table le reste du temps. Même réflexes, même précision.</p></div>
+ <div class="photo"><span class="sfx">SMASH!</span>Ta photo en plein match ici<br>(un smash, un coup droit…)</div>
+ <div class="balle-h"></div>
+</section>
+
+<section class="table" id="s2"><span class="etiq">IDÉE B · la table comme mise en page</span>
+ <div class="rally"></div>
+ <div class="cote"><h2>Côté front</h2>
+  <div class="proj"><b>ReuniGo · 2025</b>Gestion de réunions en React.</div>
+  <div class="proj"><b>QuizzMaster · 2025</b>Quiz d'anime en JavaScript.</div></div>
+ <div class="cote"><h2>Côté back</h2>
+  <div class="proj"><b>Alternance · 2024</b>API Node + PostgreSQL.</div>
+  <div class="proj"><b>Gestion des pannes · 2024</b>Symfony et statistiques.</div></div>
+</section>
+
+<section class="hc" id="s3" style="position:relative"><span class="etiq">IDÉE C · section « hors du code »</span>
+ <div><h2>Hors du code,<br><span>je smashe.</span></h2>
+  <div class="stats"><div><b>??</b><span>classement</span></div><div><b>??</b><span>années de pratique</span></div><div><b>ESC</b><span>Faulquemont</span></div></div>
+  <div class="lien"><div><i>RÉFLEXES</i>Repérer un bug avant qu'il touche la table.</div><div><i>MENTAL</i>Rester calme à 9-10 comme en production.</div><div><i>RIGUEUR</i>Répéter le même geste jusqu'à ce qu'il soit parfait.</div></div></div>
+ <div class="photo2">Ta 2ᵉ photo ici (au club, une compétition…)</div>
+</section>
+
+<section class="jeu" id="s4"><h2>Balle de match 🏓</h2><p>IDÉE D · un mini-jeu caché. Bouge la souris (ou ton doigt) pour renvoyer la balle.</p>
+ <canvas id="c" width="640" height="400"></canvas><div class="res" id="res">Toi 0 – 0 Gwendoline</div></section>
+
+<footer><h2>On fait une partie ?</h2><a href="#">Me contacter</a></footer>
+<script>
+const c=document.getElementById('c'),x=c.getContext('2d'),W=640,H=400;
+let me=H/2,ia=H/2,b={x:W/2,y:H/2,vx:4,vy:2.5},s=[0,0];
+function pos(e){const r=c.getBoundingClientRect(),t=e.touches?e.touches[0]:e;me=(t.clientY-r.top)/r.height*H}
+c.addEventListener('mousemove',pos);c.addEventListener('touchmove',e=>{pos(e);e.preventDefault()},{passive:false});
+function reset(d){b={x:W/2,y:H/2,vx:4*d,vy:(Math.random()*4-2)}}
+function step(){b.x+=b.vx;b.y+=b.vy;if(b.y<8||b.y>H-8)b.vy*=-1;
+ ia+=(b.y-ia)*.075;
+ if(b.x<30&&Math.abs(b.y-me)<45&&b.vx<0){b.vx=-b.vx*1.05;b.vy+=(b.y-me)*.08}
+ if(b.x>W-30&&Math.abs(b.y-ia)<45&&b.vx>0){b.vx=-b.vx*1.05;b.vy+=(b.y-ia)*.08}
+ if(b.x<0){s[1]++;reset(1)}if(b.x>W){s[0]++;reset(-1)}
+ x.clearRect(0,0,W,H);x.strokeStyle='#fff';x.lineWidth=3;x.setLineDash([10,10]);x.beginPath();x.moveTo(W/2,0);x.lineTo(W/2,H);x.stroke();x.setLineDash([]);
+ x.fillStyle='#ef4444';x.fillRect(10,me-40,12,80);x.fillStyle='#111';x.fillRect(W-22,ia-40,12,80);
+ x.fillStyle='#ff8a1f';x.beginPath();x.arc(b.x,b.y,8,0,7);x.fill();
+ document.getElementById('res').textContent=`Toi ${s[0]} – ${s[1]} Gwendoline`;requestAnimationFrame(step)}
+step();
+const liens=[...document.querySelectorAll('.score a')];
+const io=new IntersectionObserver(e=>e.forEach(v=>{if(v.isIntersecting)liens.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+v.target.id))}),{threshold:.4});
+document.querySelectorAll('section').forEach(s=>io.observe(s));
+</script>
+</body></html>

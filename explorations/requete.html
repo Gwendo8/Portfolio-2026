@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gwendoline — le voyage d'une requête</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{font-family:Inter,sans-serif;background:#0a0a12;color:#e7e7f0}
+.mono{font-family:'JetBrains Mono',monospace}
+.intro{min-height:90vh;display:flex;flex-direction:column;justify-content:center;padding:0 8vw}
+.intro small{color:#f43f5e}.intro h1{font-size:clamp(38px,7vw,80px);line-height:1;margin:12px 0}
+.intro p{color:#9a9ab0;max-width:520px}
+.voyage{position:relative;padding:0 8vw 0 calc(8vw + 60px)}
+.tuyau{position:absolute;left:calc(8vw + 18px);top:0;bottom:0;width:4px;background:#22223a}
+.tuyau b{position:absolute;left:0;top:0;width:100%;background:linear-gradient(#6366f1,#f43f5e,#0ea5e9);height:0}
+.paquet{position:fixed;left:calc(8vw + 10px);top:50%;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 0 20px 6px #f43f5e;z-index:3;transition:opacity .3s}
+.etape{min-height:90vh;display:flex;flex-direction:column;justify-content:center;max-width:720px}
+.badge{display:inline-flex;align-items:center;gap:8px;font-size:13px;padding:6px 12px;border-radius:20px;align-self:flex-start}
+.etape h2{font-size:clamp(30px,5vw,52px);margin:14px 0 10px}
+.etape p{color:#9a9ab0;line-height:1.6}
+.req{background:#12121f;border:1px solid #22223a;border-radius:10px;padding:12px;font-size:13px;margin:16px 0;overflow-x:auto;white-space:pre}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:10px;margin-top:10px}
+.cards div{background:#12121f;border:1px solid #22223a;border-radius:10px;padding:12px;font-size:14px}.cards small{color:#9a9ab0}
+.fin{min-height:70vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px}
+.fin .rep{color:#22c55e;font-size:18px}.fin a{margin-top:20px;background:#f43f5e;color:#fff;padding:12px 24px;border-radius:30px;text-decoration:none;font-weight:800}
+</style></head><body>
+<section class="intro"><small class="mono">GET /gwendoline</small><h1>Suis une requête,<br>de l'écran à la base.</h1><p>Je suis développeuse full-stack : je travaille à chaque étape du trajet. Fais défiler pour suivre le point lumineux.</p></section>
+<div class="paquet" id="pq"></div>
+<div class="voyage" id="voy"><div class="tuyau"><b id="tb"></b></div>
+ <section class="etape"><span class="badge" style="background:#6366f122;color:#a5b4fc">🖥️ Étape 1 · le navigateur</span><h2>Le front</h2><p>Là où tout commence : l'écran. J'y construis des interfaces en React, claires sur téléphone comme sur ordinateur.</p>
+  <div class="cards"><div><b>ReuniGo</b><br><small>React · Tailwind · mode sombre</small></div><div><b>QuizzMaster</b><br><small>JavaScript · jeu</small></div></div></section>
+ <section class="etape"><span class="badge" style="background:#f43f5e22;color:#fda4af">⚙️ Étape 2 · le serveur</span><h2>L'API</h2><p>La requête arrive au serveur : on vérifie qui demande, ce qu'il a le droit de voir, et on prépare la réponse.</p>
+  <div class="req mono">POST /api/reunions
+Authorization: rôle = manager
+→ 201 Créée</div>
+  <div class="cards"><div><b>Alternance · 2024</b><br><small>API Node pour deux applis internes</small></div><div><b>Gestion des pannes</b><br><small>Symfony · PHP</small></div></div></section>
+ <section class="etape"><span class="badge" style="background:#0ea5e922;color:#7dd3fc">🗄️ Étape 3 · les données</span><h2>La base</h2><p>Tout finit ici : des tables bien pensées, des requêtes rapides. PostgreSQL est mon terrain de jeu.</p>
+  <div class="req mono">SELECT nom FROM competences
+WHERE niveau &gt; 7;
+→ React, Node.js, PostgreSQL</div></section>
+</div>
+<section class="fin"><p class="rep mono">← 200 OK · 42 ms</p><h2 style="font-size:clamp(28px,5vw,48px);margin-top:10px">La réponse est arrivée.</h2><a href="#">Me contacter</a></section>
+<script>
+const v=document.getElementById('voy'),pq=document.getElementById('pq'),tb=document.getElementById('tb');
+function maj(){const r=v.getBoundingClientRect(),t=Math.min(1,Math.max(0,(innerHeight/2-r.top)/r.height));tb.style.height=t*100+'%';pq.style.opacity=(r.top<innerHeight/2&&r.bottom>innerHeight/2)?1:0}
+addEventListener('scroll',maj,{passive:true});maj();
+</script>
+</body></html>

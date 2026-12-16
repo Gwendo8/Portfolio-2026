@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gwendoline — pose-moi une question</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{font-family:Inter,sans-serif;background:#eef0f7;color:#1f2133;min-height:100vh;display:flex;flex-direction:column}
+header{text-align:center;padding:30px 16px 10px}
+.av{width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,#6366f1,#ec4899);margin:auto;display:flex;align-items:center;justify-content:center;font-size:34px}
+header h1{font-size:22px;margin-top:10px}header p{color:#6b6f85;font-size:14px}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#22c55e;margin-right:6px}
+.fil{flex:1;max-width:720px;width:100%;margin:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
+.m{max-width:85%;padding:12px 15px;border-radius:18px;line-height:1.45;animation:in .3s ease}
+.g{background:#fff;border-bottom-left-radius:4px;box-shadow:0 1px 3px #0001;align-self:flex-start}
+.u{background:#6366f1;color:#fff;border-bottom-right-radius:4px;align-self:flex-end}
+.g .carte{margin-top:8px;border:1px solid #e3e5ef;border-radius:12px;padding:10px}
+.g .carte b{display:block}.g .carte small{color:#6b6f85}
+.tape{display:flex;gap:4px}.tape i{width:7px;height:7px;border-radius:50%;background:#b8bccf;animation:b 1s infinite}.tape i:nth-child(2){animation-delay:.15s}.tape i:nth-child(3){animation-delay:.3s}
+@keyframes b{50%{transform:translateY(-4px)}}@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.bas{position:sticky;bottom:0;background:#eef0f7;padding:12px 16px 18px;border-top:1px solid #dde0ec}
+.sug{max-width:720px;margin:auto;display:flex;gap:8px;flex-wrap:wrap}
+.sug button{background:#fff;border:1px solid #6366f1;color:#6366f1;border-radius:20px;padding:8px 14px;font:inherit;font-size:14px;cursor:pointer}
+.sug button:hover{background:#6366f1;color:#fff}
+.note{max-width:720px;margin:8px auto 0;font-size:12px;color:#5c6078;text-align:center}
+</style></head><body>
+<header><div class="av">👩‍💻</div><h1>Gwendoline</h1><p><span class="dot"></span>Développeuse full-stack · répond tout de suite</p></header>
+<div class="fil" id="fil"></div>
+<div class="bas"><div class="sug" id="sug"></div><p class="note">Réponses écrites à l'avance par Gwendoline (pas d'IA).</p></div>
+<script>
+const R={
+ 'Qui es-tu ?':'Je m\'appelle Gwendoline, développeuse full-stack. Je fais des applis web et mobiles, de la base de données jusqu\'à l\'écran. Et hors du code, je joue au tennis de table 🏓',
+ 'Tes projets ?':['Voici mes projets préférés :',[['ReuniGo · 2025','Gestion de réunions en React + Node'],['SneakAI · 2024','Reconnaissance de baskets par IA, en Flutter'],['QuizzMaster · 2025','Quiz d\'anime en JavaScript']]],
+ 'Ton alternance ?':'En 2024, pendant un an, j\'ai développé deux applis React + Node + PostgreSQL : un inventaire des applications d\'usine et un outil de réunions sécurité.',
+ 'Tes technos ?':'Surtout React, Node.js et PostgreSQL. J\'ai aussi travaillé avec TypeScript, Symfony, Flutter et Ionic.',
+ 'Te contacter':'Avec plaisir ! Écris-moi à ton.adresse@exemple.fr, ou retrouve-moi sur LinkedIn et GitHub.'};
+const fil=document.getElementById('fil'),sug=document.getElementById('sug');
+function bulle(c,h){const d=document.createElement('div');d.className='m '+c;d.innerHTML=h;fil.append(d);d.scrollIntoView({behavior:'smooth',block:'end'});return d}
+function repond(q){bulle('u',q);const t=bulle('g','<div class="tape"><i></i><i></i><i></i></div>');
+ setTimeout(()=>{const r=R[q];t.innerHTML=Array.isArray(r)?r[0]+r[1].map(c=>`<div class="carte"><b>${c[0]}</b><small>${c[1]}</small></div>`).join(''):r;t.scrollIntoView({behavior:'smooth',block:'end'})},900)}
+sug.innerHTML=Object.keys(R).map(q=>`<button>${q}</button>`).join('');
+sug.querySelectorAll('button').forEach(b=>b.onclick=()=>repond(b.textContent));
+bulle('g','Salut 👋 Pose-moi une question sur mon parcours, en cliquant sur une des propositions en bas.');
+</script>
+</body></html>

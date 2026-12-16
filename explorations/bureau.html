@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gwendoline — bureau d'ordinateur</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{font-family:Inter,sans-serif;height:100vh;overflow:hidden;background:linear-gradient(160deg,#fbc2eb,#a6c1ee);user-select:none}
+.barre{height:30px;background:#ffffff99;backdrop-filter:blur(8px);display:flex;justify-content:space-between;align-items:center;padding:0 14px;font-size:13px;font-weight:600}
+.icones{display:grid;grid-template-columns:repeat(auto-fill,90px);gap:14px;padding:20px;max-width:440px}
+.ico{text-align:center;cursor:pointer;padding:6px;border-radius:8px}.ico:hover{background:#ffffff55}
+.ico span{font-size:42px;display:block}.ico small{font-size:12px;font-weight:600;color:#222;text-shadow:0 1px 2px #fff}
+.win{position:absolute;width:min(420px,92vw);background:#fff;border-radius:12px;box-shadow:0 20px 50px #0004;overflow:hidden;animation:pop .2s ease}
+@keyframes pop{from{transform:scale(.9);opacity:0}}
+.win .bar{background:#f1f1f4;padding:8px 10px;display:flex;align-items:center;gap:6px;cursor:move;font-size:13px;font-weight:600}
+.win .bar i{width:12px;height:12px;border-radius:50%;background:#f87171;cursor:pointer}.win .bar i+i{background:#fbbf24}.win .bar i+i+i{background:#4ade80}
+.win .bar span{margin-left:8px}
+.win .c{padding:16px;font-size:14px;line-height:1.55;color:#333}
+.win .ecran{height:120px;background:#e6e8f0;border-radius:8px;margin-bottom:10px;display:flex;align-items:center;justify-content:center;color:#888;font-size:12px}
+.dock{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);display:flex;gap:8px;background:#ffffff77;backdrop-filter:blur(8px);padding:8px;border-radius:16px}
+.dock span{font-size:30px;cursor:pointer;transition:transform .15s}.dock span:hover{transform:translateY(-8px) scale(1.2)}
+@media(max-width:600px){.icones{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:14px;max-width:none}.ico span{font-size:34px}.ico small{word-break:break-word}.win{left:4vw!important;top:auto!important;bottom:84px}}
+</style></head><body>
+<div class="barre"><span>✦ Gwendoline OS</span><span id="h"></span></div>
+<div class="icones" id="ic"></div>
+<div class="dock" id="dock"></div>
+<script>
+const A={about:['🙋‍♀️','À propos','<b>Gwendoline</b>, développeuse full-stack. Web et mobile, de la base de données jusqu\'à l\'écran. Hors du code : tennis de table 🏓'],
+reunigo:['📅','ReuniGo','<div class="ecran">capture</div><b>2025 · React, Node</b><br>Gestion de réunions : invitations, équipes, fichiers, rôles, statistiques, mode sombre.'],
+sneakai:['👟','SneakAI','<div class="ecran">capture</div><b>2024 · Flutter, IA</b><br>Reconnaît la marque d\'une paire de baskets en photo.'],
+quizz:['🎮','QuizzMaster','<div class="ecran">capture</div><b>2025 · JavaScript</b><br>Quiz sur les personnages d\'anime.'],
+cv:['📄','Parcours.txt','<b>2024 · Alternance</b> — deux applis React + Node + PostgreSQL.<br><b>2024 · Stage France Télévisions</b> — portail de gestion d\'un jeu télé.'],
+mail:['✉️','Contact','Écris-moi à ton.adresse@exemple.fr']};
+let z=10,n=0;
+function ouvre(k){const a=A[k];const w=document.createElement('div');w.className='win';w.style.left=(60+n*30)%300+'px';w.style.top=(60+n*30)%220+'px';w.style.zIndex=++z;n++;
+ w.innerHTML=`<div class="bar"><i></i><i></i><i></i><span>${a[1]}</span></div><div class="c">${a[2]}</div>`;document.body.append(w);
+ w.querySelector('i').onclick=()=>w.remove();w.onmousedown=()=>w.style.zIndex=++z;
+ const b=w.querySelector('.bar');b.onpointerdown=e=>{const ox=e.clientX-w.offsetLeft,oy=e.clientY-w.offsetTop;const mv=e=>{w.style.left=e.clientX-ox+'px';w.style.top=e.clientY-oy+'px'};addEventListener('pointermove',mv);addEventListener('pointerup',()=>removeEventListener('pointermove',mv),{once:true})}}
+ic.innerHTML=Object.entries(A).map(([k,a])=>`<div class="ico" data-k="${k}"><span>${a[0]}</span><small>${a[1]}</small></div>`).join('');
+dock.innerHTML=Object.entries(A).map(([k,a])=>`<span data-k="${k}">${a[0]}</span>`).join('');
+document.querySelectorAll('[data-k]').forEach(e=>e.onclick=()=>ouvre(e.dataset.k));
+const t=()=>h.textContent=new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});t();setInterval(t,30000);
+ouvre('about');
+</script>
+</body></html>

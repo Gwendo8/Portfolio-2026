@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gwendoline — manga + cartes</title>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{font-family:'Comic Neue',sans-serif;background:#f3efe6;color:#111}
+.ton{background-image:radial-gradient(#0003 1.2px,transparent 1.3px);background-size:7px 7px}
+h1,h2,h3,.bg{font-family:Bangers;letter-spacing:1.5px;font-weight:400}
+nav{position:sticky;top:0;z-index:9;background:#111;color:#fff;display:flex;justify-content:space-between;align-items:center;padding:10px 16px;font-family:Bangers;font-size:20px;letter-spacing:1px}
+nav a{color:#fff;text-decoration:none;margin-left:14px;font-size:18px}
+@media(max-width:560px){nav span a:not(:last-child){display:none}}
+.page{max-width:1050px;margin:24px auto;padding:0 12px}
+.case{border:4px solid #111;background:#fff;position:relative;overflow:hidden;padding:18px}
+.speed{background:repeating-conic-gradient(from 0deg at 70% 50%,#111 0 1.5deg,#fff 1.5deg 7deg)}
+.hero{display:grid;grid-template-columns:1.6fr 1fr;gap:10px}
+@media(max-width:700px){.hero{grid-template-columns:1fr}}
+.hero h1{font-size:clamp(44px,9vw,96px);line-height:.9;background:#fff;border:4px solid #111;padding:6px 12px;display:inline-block}
+.bulle{background:#fff;border:3px solid #111;border-radius:50%/45%;padding:16px 22px;display:inline-block;font-weight:700;font-size:17px;margin-top:22px;position:relative}
+.bulle::after{content:'';position:absolute;bottom:-18px;left:40px;border:12px solid transparent;border-top:18px solid #111}
+.sfx{font-family:Bangers;color:#ff3b3b;-webkit-text-stroke:2px #111;position:absolute;transform:rotate(-12deg)}
+.titre{background:#111;color:#fff;padding:10px 16px;font-family:Bangers;font-size:28px;letter-spacing:2px;margin:34px 0 6px;scroll-margin-top:60px}
+.aide{font-weight:700;margin-bottom:16px}
+.grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:24px;justify-items:center}
+.carte{width:220px;height:330px;perspective:900px;cursor:pointer}
+.in{width:100%;height:100%;position:relative;transition:transform .6s;transform-style:preserve-3d}
+.carte.t .in{transform:rotateY(180deg)}
+.face,.dos{position:absolute;inset:0;backface-visibility:hidden;border:4px solid #111;background:#fff;padding:10px;box-shadow:6px 6px 0 #111}
+.face .nom{font-family:Bangers;font-size:24px;letter-spacing:1px;display:flex;justify-content:space-between}
+.face .nom span{color:#ff3b3b}
+.face .ill{height:140px;border:3px solid #111;margin:6px 0;position:relative;display:flex;align-items:center;justify-content:center;font-size:50px}
+.face .ill.s{background:repeating-conic-gradient(from 0deg at 50% 50%,#111 0 2deg,#fff 2deg 10deg)}
+.face .ill.d{background-image:radial-gradient(#111 1.5px,transparent 1.6px);background-size:8px 8px}
+.face .att{font-size:13px;border-top:2px solid #111;padding-top:5px;margin-top:4px;display:flex;justify-content:space-between}
+.face .rang{position:absolute;bottom:8px;right:10px;font-family:Bangers;font-size:16px;color:#ff3b3b}
+.dos{transform:rotateY(180deg);background:#fffbe0;font-size:14px;line-height:1.45}
+.dos h3{font-size:26px}
+.btn{display:inline-block;margin-top:10px;background:#ff3b3b;color:#fff;border:3px solid #111;padding:6px 14px;font-family:Bangers;font-size:18px;text-decoration:none;box-shadow:3px 3px 0 #111}
+.parcours{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px}
+.an{font-family:Bangers;font-size:40px;color:#ff3b3b;-webkit-text-stroke:1.5px #111}
+footer{background:#111;color:#fff;text-align:center;padding:40px 16px;font-family:Bangers;font-size:28px;letter-spacing:2px;margin-top:40px}
+</style></head><body>
+<nav><span>GWENDOLINE ⚡</span><span><a href="#deck">Le deck</a><a href="#parcours">Parcours</a><a href="#contact">Contact</a></span></nav>
+<div class="page">
+ <section class="hero">
+  <div class="case speed" style="min-height:340px"><h1>GWENDOLINE</h1><br><span class="bulle">Développeuse full-stack ! Viens voir mes cartes…</span><span class="sfx" style="font-size:64px;right:16px;bottom:20px">SHAKIN!</span></div>
+  <div class="case ton" style="display:flex;flex-direction:column;justify-content:center;gap:10px"><h2 style="font-size:30px">Ma collection</h2><p style="font-weight:700">6 projets, 1 légendaire.<br>Web et mobile, de la base de données jusqu'à l'écran.</p></div>
+ </section>
+ <div class="titre" id="deck">LE DECK — CHOISIS UNE CARTE</div>
+ <p class="aide">👆 Clique sur une carte pour la retourner</p>
+ <div class="grille" id="g"></div>
+ <div class="titre" id="parcours">LE PARCOURS</div>
+ <section class="parcours">
+  <div class="case"><div class="an">2024</div><h3 style="font-size:24px">Alternance · développeuse web</h3><p>Deux applis React + Node + PostgreSQL : un inventaire des applications d'usine et un outil de réunions sécurité.</p></div>
+  <div class="case ton"><div class="an">2024</div><h3 style="font-size:24px">Stage · France Télévisions</h3><p>Un portail de gestion des joueurs et des questions d'un jeu télé.</p></div>
+ </section>
+</div>
+<footer id="contact">À SUIVRE…<br><a class="btn" href="#">ME CONTACTER</a></footer>
+<script>
+const P=[['ReuniGo',2025,'📅','s','React · Node','LÉGENDAIRE','Gestion de réunions : invitations, équipes, fichiers, rôles, statistiques, mode sombre.'],
+['SneakAI',2024,'👟','d','Flutter · IA','RARE','Reconnaît la marque d\'une paire de baskets avec l\'IA, historique partagé entre amis.'],
+['QuizzMaster',2025,'🎮','s','JavaScript','COMMUNE','Quiz sur les personnages d\'anime : compte, points, chrono, modes de jeu.'],
+['ESC Website',2025,'🏓','d','Next.js · TS','RARE','Le nouveau site du club de tennis de table de Faulquemont, modifiable sans coder.'],
+['AnimeDeck',2024,'🃏','s','Ionic · Angular','COMMUNE','Gestion de cartes animées, avec photo de profil prise depuis l\'appareil.'],
+['Gestion des pannes',2024,'🔧','d','Symfony · PHP','COMMUNE','Planifier et suivre la maintenance des machines, avec statistiques.']];
+const g=document.getElementById('g');
+g.innerHTML=P.map(p=>`<div class="carte"><div class="in"><div class="face"><div class="nom">${p[0]}<span>${p[1]}</span></div>
+<div class="ill ${p[3]}"><span style="background:#fff;border:3px solid #111;border-radius:50%;padding:6px 12px">${p[2]}</span></div>
+<div class="att"><b>Stack</b><span>${p[4]}</span></div><div class="rang">★ ${p[5]}</div></div>
+<div class="dos"><h3>${p[0]}</h3><p>${p[6]}</p><a class="btn" href="#" onclick="event.stopPropagation()">VOIR →</a></div></div></div>`).join('');
+g.querySelectorAll('.carte').forEach(c=>c.onclick=()=>c.classList.toggle('t'));
+</script>
+</body></html>

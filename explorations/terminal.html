@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gwendoline — terminal</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{font-family:'JetBrains Mono',monospace;background:#0d0f0d;color:#d4d4d4;font-size:14px;min-height:100vh;padding:20px}
+.ecran{max-width:900px;margin:auto;border:1px solid #2a2f2a;border-radius:10px;overflow:hidden}
+.bar{background:#1b1f1b;padding:8px 12px;display:flex;gap:6px;align-items:center;font-size:12px;color:#888}
+.bar i{width:11px;height:11px;border-radius:50%;background:#f87171}.bar i+i{background:#fbbf24}.bar i+i+i{background:#4ade80}
+#out{padding:16px;min-height:60vh;line-height:1.6;white-space:pre-wrap;word-break:break-word}
+.p{color:#4ade80}.k{color:#facc15}.d{color:#7dd3fc}.g{color:#888}
+.ligne{display:flex;gap:8px;padding:0 16px 16px}.ligne input{flex:1;background:none;border:0;color:#d4d4d4;font:inherit;outline:none}
+.raccourcis{max-width:900px;margin:12px auto 0;display:flex;gap:8px;flex-wrap:wrap}
+.raccourcis button{background:#1b1f1b;border:1px solid #2a2f2a;color:#4ade80;border-radius:6px;padding:6px 10px;font:inherit;font-size:13px;cursor:pointer}
+</style></head><body>
+<div class="ecran"><div class="bar"><i></i><i></i><i></i><span style="margin-left:8px">gwendoline@portfolio: ~</span></div>
+<div id="out"></div><div class="ligne"><span class="p">gwendoline@portfolio:~$</span><input id="in" autocomplete="off" spellcheck="false" aria-label="commande"></div></div>
+<div class="raccourcis" id="rac"></div>
+<script>
+const C={
+ aide:()=>'Commandes : <span class="k">qui</span>, <span class="k">projets</span>, <span class="k">voir &lt;nom&gt;</span>, <span class="k">parcours</span>, <span class="k">competences</span>, <span class="k">contact</span>, <span class="k">clear</span>',
+ qui:()=>'Gwendoline — développeuse full-stack.\nWeb et mobile, de la base de données jusqu\'à l\'écran. Joueuse de tennis de table 🏓',
+ projets:()=>'<span class="d">reunigo/</span>  <span class="d">sneakai/</span>  <span class="d">quizzmaster/</span>  <span class="d">esc-website/</span>\n<span class="g">Tape « voir reunigo » pour lire un projet.</span>',
+ parcours:()=>'2024  Alternance · développeuse web (1 an)\n      Deux applis React + Node + PostgreSQL\n2024  Stage · France Télévisions (2 mois)\n      Portail de gestion d\'un jeu télé',
+ competences:()=>'React       █████████░\nNode.js     ████████░░\nPostgreSQL  ████████░░\nTypeScript  ██████░░░░\nFlutter     █████░░░░░',
+ contact:()=>'e-mail    ton.adresse@exemple.fr\ngithub    github.com/…\nlinkedin  linkedin.com/in/…'};
+const V={reunigo:'ReuniGo (2025) · React, Node\nGestion de réunions : invitations, équipes, fichiers, rôles, statistiques, mode sombre.',sneakai:'SneakAI (2024) · Flutter, IA\nReconnaît la marque d\'une paire de baskets en photo.',quizzmaster:'QuizzMaster (2025) · JavaScript\nQuiz sur les personnages d\'anime.','esc-website':'ESC Website (2025) · Next.js\nLe nouveau site du club de tennis de table de Faulquemont.'};
+const out=document.getElementById('out'),inp=document.getElementById('in');
+function ecrit(h){out.innerHTML+=h+'\n'}
+function run(cmd){cmd=cmd.trim().toLowerCase();ecrit(`<span class="p">gwendoline@portfolio:~$</span> ${cmd}`);if(!cmd)return;
+ if(cmd==='clear'){out.innerHTML='';return}
+ const [c,a]=cmd.split(/\s+/);
+ if(c==='voir')ecrit(V[a]||'Projet inconnu. Tape « projets » pour la liste.');else ecrit(C[c]?C[c]():`Commande inconnue : ${c}. Tape « aide ».`);
+ scrollTo(0,document.body.scrollHeight)}
+inp.onkeydown=e=>{if(e.key==='Enter'){run(inp.value);inp.value=''}};
+rac.innerHTML=['aide','qui','projets','voir reunigo','parcours','competences','contact'].map(c=>`<button>${c}</button>`).join('');
+rac.querySelectorAll('button').forEach(b=>b.onclick=()=>run(b.textContent));
+ecrit('<span class="g">Bienvenue ! Tape « aide », ou clique sur une commande sous le terminal.</span>');
+</script>
+</body></html>

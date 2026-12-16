@@ -1,0 +1,29 @@
+# Dépendances
+node_modules/
+
+# Builds
+dist/
+build/
+coverage/
+
+# Secrets : seuls les fichiers .example sont versionnés
+.env
+.env.*
+!.env.example
+!.env.test.example
+
+# Logs et fichiers système
+*.log
+.DS_Store
+
+# Tests de bout en bout (Playwright)
+test-results/
+playwright-report/
+
+# Éditeurs
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# Cache du plugin impeccable (outil local)
+.impeccable/

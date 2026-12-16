@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gwendoline — version magazine</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{font-family:Inter,sans-serif;background:#f5f0e6;color:#161616}
+.serif{font-family:'Playfair Display',serif}
+.bandeau{display:flex;justify-content:space-between;border-bottom:2px solid #161616;padding:12px 5vw;font-size:12px;text-transform:uppercase;letter-spacing:2px;flex-wrap:wrap;gap:6px}
+.une{padding:30px 5vw 50px;border-bottom:2px solid #161616;display:grid;grid-template-columns:1.4fr 1fr;gap:30px;align-items:end}
+@media(max-width:760px){.une{grid-template-columns:1fr}}
+.une h1{font-size:clamp(60px,15vw,190px);line-height:.82;letter-spacing:-4px}
+.une h1 em{color:#e4572e}
+.une .chapo{font-size:20px;line-height:1.4;border-left:4px solid #e4572e;padding-left:16px}
+.photo{aspect-ratio:4/5;background:#d6cdbb;display:flex;align-items:center;justify-content:center;color:#4a4338;font-size:13px;filter:grayscale(1)}
+.sommaire{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));border-bottom:2px solid #161616}
+.sommaire a{padding:20px 5vw;border-right:1px solid #161616;text-decoration:none;color:inherit}
+.sommaire b{font-family:'Playfair Display';font-size:40px;color:#e4572e;display:block}
+.article{padding:60px 5vw;display:grid;grid-template-columns:1fr 2fr;gap:40px;border-bottom:1px solid #161616}
+@media(max-width:760px){.article{grid-template-columns:1fr}}
+.article .rub{font-size:12px;text-transform:uppercase;letter-spacing:2px;color:#e4572e}
+.article h2{font-size:clamp(34px,6vw,64px);line-height:.95;margin:10px 0}
+.cols{columns:2 260px;column-gap:30px;line-height:1.65;font-size:16px}
+.cols p:first-child::first-letter{font-family:'Playfair Display';font-size:64px;float:left;line-height:.8;margin:6px 8px 0 0;color:#e4572e}
+.cols p{margin-bottom:12px}
+blockquote{font-family:'Playfair Display';font-style:italic;font-size:clamp(26px,4vw,40px);line-height:1.15;padding:40px 5vw;text-align:center;border-bottom:1px solid #161616}
+.breves{padding:50px 5vw;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:30px}
+.breves h3{font-family:'Playfair Display';font-size:24px;margin:6px 0}
+.breves p{font-size:14px;line-height:1.5;color:#444}
+footer{background:#161616;color:#f5f0e6;padding:50px 5vw;text-align:center}
+footer h2{font-size:clamp(30px,6vw,56px)}
+footer a{color:#e4572e}
+</style></head><body>
+<div class="bandeau"><span>Le Gwendoline</span><span>N°01 · Décembre 2026</span><span>Édition web &amp; mobile</span></div>
+<section class="une">
+ <div><h1 class="serif">Gwen<em>doline</em></h1><p class="chapo" style="margin-top:24px">Développeuse full-stack, elle construit des applications de la base de données jusqu'à l'écran. Portrait.</p></div>
+ <div class="photo">Portrait en noir et blanc</div>
+</section>
+<nav class="sommaire"><a href="#a1"><b>01</b>À la une : ReuniGo</a><a href="#a2"><b>02</b>Parcours</a><a href="#a3"><b>03</b>En bref</a><a href="#contact"><b>04</b>Contact</a></nav>
+<article class="article" id="a1"><div><span class="rub">À la une · 2025</span><h2 class="serif">ReuniGo, les réunions sans chaos</h2><p>React · Node · Tailwind</p></div>
+ <div class="cols"><p>Organiser une réunion ne devrait pas demander trois e-mails et un tableur. ReuniGo réunit tout au même endroit : les invitations, les équipes, les fichiers partagés.</p><p>Chaque personne a un rôle (administrateur, manager, utilisateur) qui lui ouvre les bons écrans. Une page de statistiques donne une vue d'ensemble, et le mode sombre ménage les yeux.</p><p>L'application fonctionne aussi bien sur téléphone que sur ordinateur.</p></div></article>
+<blockquote>« J'aime quand une application devient évidente pour la personne qui l'utilise. »</blockquote>
+<article class="article" id="a2"><div><span class="rub">Parcours</span><h2 class="serif">De l'usine à la télé</h2></div>
+ <div class="cols"><p>En alternance (2024, un an), elle développe deux applications React + Node + PostgreSQL : un inventaire des applications d'usine et un outil de réunions sécurité.</p><p>Avant ça, un stage de deux mois chez France Télévisions : un portail pour gérer les joueurs et les questions d'un jeu télé.</p></div></article>
+<section class="breves" id="a3">
+ <div><span class="article rub" style="padding:0;border:0;display:block">Mobile · 2024</span><h3>SneakAI</h3><p>L'IA reconnaît la marque d'une paire de baskets en photo.</p></div>
+ <div><span class="article rub" style="padding:0;border:0;display:block">Jeu · 2025</span><h3>QuizzMaster</h3><p>Un quiz sur les personnages d'anime, avec chrono et modes de jeu.</p></div>
+ <div><span class="article rub" style="padding:0;border:0;display:block">En cours · 2025</span><h3>ESC Website</h3><p>Le nouveau site du club de tennis de table de Faulquemont.</p></div>
+</section>
+<footer id="contact"><h2 class="serif">Écrire à la rédaction</h2><p style="margin-top:10px"><a href="#">Me contacter →</a></p></footer>
+</body></html>

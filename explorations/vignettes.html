@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>12 idées de portfolio — aperçus</title>
+<style>
+*{box-sizing:border-box;margin:0}
+body{font-family:system-ui,sans-serif;background:#eceae4;color:#222;padding:16px}
+h1{font-size:22px;margin-bottom:4px}p.sub{color:#666;margin-bottom:16px;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:16px}
+.card{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 2px 8px #0001}
+.card h2{font-size:15px;padding:10px 12px 2px}.card p{font-size:12px;color:#666;padding:0 12px 12px}
+.m{height:230px;position:relative;overflow:hidden}
+/* 1 manga */
+.manga{background:#fff;display:grid;grid-template-columns:1.3fr 1fr;grid-template-rows:1fr 1fr;gap:5px;padding:6px;font-family:'Comic Sans MS',cursive}
+.manga div{border:3px solid #000;position:relative;overflow:hidden;background:repeating-radial-gradient(circle at 30% 40%,#0000 0 3px,#0002 3px 4px)}
+.manga .a{grid-row:span 2;background:repeating-conic-gradient(from 0deg at 50% 60%,#000 0 2deg,#fff 2deg 9deg)}
+.manga .bulle{position:absolute;background:#fff;border:2px solid #000;border-radius:50%;padding:8px 10px;font-size:11px;font-weight:bold;top:10px;left:8px;max-width:80%}
+.manga .sfx{position:absolute;font-size:30px;font-weight:900;color:#e11;-webkit-text-stroke:1.5px #000;transform:rotate(-12deg);bottom:6px;right:6px}
+.manga .t{font-size:11px;font-weight:bold;padding:6px}
+/* 2 cartes */
+.cartes{background:radial-gradient(#2b1d4a,#0e0a1a);display:flex;align-items:center;justify-content:center;gap:-20px}
+.tcg{width:110px;height:160px;border-radius:10px;padding:6px;color:#fff;font-size:10px;position:relative;border:2px solid #ffd76a;
+background:linear-gradient(135deg,#ff6ec7,#7873f5,#4ade80,#facc15,#ff6ec7);background-size:300%;animation:holo 4s linear infinite;margin:0 -14px;box-shadow:0 6px 20px #0008}
+.tcg:nth-child(1){transform:rotate(-10deg)}.tcg:nth-child(3){transform:rotate(10deg)}.tcg:nth-child(2){z-index:2;transform:translateY(-10px)}
+.tcg .img{background:#0006;height:62px;border-radius:5px;margin:4px 0}.tcg b{font-size:12px}
+@keyframes holo{to{background-position:300% 0}}
+/* 3 sql */
+.sql{background:#0f172a;color:#cbd5e1;font-family:monospace;font-size:11px;padding:10px}
+.sql .q{background:#1e293b;padding:6px;border-radius:6px;margin-bottom:8px}.sql .k{color:#f472b6}.sql .s{color:#86efac}
+.sql table{border-collapse:collapse;width:100%}.sql td,.sql th{border:1px solid #334155;padding:3px 5px;text-align:left}.sql th{color:#38bdf8}
+.sql .chips{margin-top:8px;display:flex;gap:4px;flex-wrap:wrap}.sql .chips span{border:1px solid #38bdf8;border-radius:10px;padding:1px 6px;color:#38bdf8}
+/* 4 requête */
+.req{background:#fafafa;display:flex;align-items:center;justify-content:space-around;padding:10px;font-size:11px}
+.req .n{width:72px;height:72px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font-weight:bold;text-align:center}
+.req .line{flex:1;height:3px;background:#ccc;position:relative;margin:0 4px}
+.req .line::after{content:'';position:absolute;width:10px;height:10px;border-radius:50%;background:#f43f5e;top:-4px;animation:go 1.6s linear infinite}
+@keyframes go{from{left:0}to{left:100%}}
+/* 5 niveau */
+.jeu{background:linear-gradient(#7dd3fc,#e0f2fe);image-rendering:pixelated}
+.jeu .sol{position:absolute;bottom:0;left:0;right:0;height:40px;background:repeating-linear-gradient(90deg,#65a30d 0 20px,#4d7c0f 20px 40px);border-top:6px solid #84cc16}
+.jeu .perso{position:absolute;bottom:40px;left:40px;width:22px;height:30px;background:#f43f5e;border:3px solid #111;animation:saut 1s ease-in-out infinite}
+@keyframes saut{50%{transform:translateY(-34px)}}
+.jeu .bloc{position:absolute;width:70px;padding:4px;background:#fbbf24;border:3px solid #111;font:bold 9px monospace;text-align:center}
+.jeu .nuage{position:absolute;width:60px;height:18px;background:#fff;border-radius:10px;opacity:.9}
+/* 6 os */
+.os{background:linear-gradient(160deg,#fbc2eb,#a6c1ee);padding:10px}
+.win{position:absolute;background:#fff;border-radius:8px;box-shadow:0 6px 20px #0003;font-size:10px;overflow:hidden}
+.win .bar{background:#eee;padding:4px 6px;display:flex;gap:4px;align-items:center}.win .bar i{width:8px;height:8px;border-radius:50%;background:#f87171}
+.win .bar i+i{background:#fbbf24}.win .bar i+i+i{background:#4ade80}.win .c{padding:6px}
+.dock{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);display:flex;gap:6px;background:#fff8;padding:5px;border-radius:10px}
+.dock span{width:24px;height:24px;border-radius:6px;background:#fff}
+/* 7 terminal */
+.term{background:#111;color:#4ade80;font-family:monospace;font-size:12px;padding:12px;line-height:1.6}
+.term .c{color:#e5e5e5}.cur{display:inline-block;width:7px;height:13px;background:#4ade80;animation:cl 1s steps(1) infinite;vertical-align:middle}
+@keyframes cl{50%{opacity:0}}
+/* 8 ile 3d */
+.ile{background:linear-gradient(#1e3a8a,#60a5fa);perspective:500px}
+.ile .plat{position:absolute;left:50%;top:55%;width:200px;height:200px;margin:-100px;background:#a3e635;border-radius:40%;transform:rotateX(62deg) rotateZ(35deg);box-shadow:0 0 0 14px #fde68a,0 30px 0 10px #1d4ed8}
+.ile .b{position:absolute;width:30px;height:40px;background:#fff;border-radius:3px 3px 0 0;box-shadow:inset -8px 0 #ddd;font-size:8px;text-align:center}
+.ile .b::before{content:'';position:absolute;top:-14px;left:-3px;border:18px solid transparent;border-bottom:14px solid #ef4444;border-top:0}
+/* 9 magazine */
+.mag{background:#f5f0e6;padding:12px;font-family:Georgia,serif}
+.mag .big{font-size:64px;line-height:.85;font-weight:900;letter-spacing:-3px}
+.mag .big em{color:#e4572e;font-style:italic}.mag .col{columns:2;font-size:9px;margin-top:8px;color:#444;column-gap:12px}
+.mag .num{position:absolute;right:12px;top:10px;font-size:11px;border-top:2px solid #000;padding-top:2px}
+/* 10 ping-pong */
+.pong{background:#14532d;border:6px solid #fff}
+.pong .filet{position:absolute;left:50%;top:0;bottom:0;border-left:3px dashed #fff}
+.pong .balle{position:absolute;width:14px;height:14px;border-radius:50%;background:#fb923c;animation:rb 2.4s ease-in-out infinite}
+@keyframes rb{0%{left:15%;top:70%}25%{left:50%;top:20%}50%{left:80%;top:65%}75%{left:50%;top:25%}100%{left:15%;top:70%}}
+.pong .sec{position:absolute;color:#fff;font-weight:bold;font-size:12px;background:#0005;padding:4px 8px;border-radius:6px}
+/* 11 succès */
+.succ{background:#18181b;color:#fff;padding:12px;font-size:12px}
+.toast{display:flex;gap:8px;align-items:center;background:#27272a;border-left:4px solid #facc15;padding:8px;border-radius:6px;margin-bottom:8px;animation:in 3s ease infinite}
+.toast:nth-child(2){animation-delay:.4s}.toast:nth-child(3){animation-delay:.8s;opacity:.4;border-color:#555}
+.toast b{display:block}.toast small{color:#a1a1aa}.toast .ic{font-size:22px}
+@keyframes in{0%{transform:translateX(-110%)}15%,100%{transform:none}}
+/* 12 chat */
+.chat{background:#f4f4f5;padding:12px;font-size:12px;display:flex;flex-direction:column;gap:8px}
+.chat .u{align-self:flex-end;background:#6366f1;color:#fff;padding:7px 10px;border-radius:12px 12px 2px 12px;max-width:75%}
+.chat .g{background:#fff;padding:7px 10px;border-radius:12px 12px 12px 2px;max-width:80%;box-shadow:0 1px 3px #0001}
+.chat .sug{display:flex;gap:4px;flex-wrap:wrap;margin-top:auto}.chat .sug span{border:1px solid #6366f1;color:#6366f1;border-radius:12px;padding:2px 8px;font-size:11px}
+</style></head><body>
+<h1>12 idées de portfolio, en aperçu</h1>
+<p class="sub">Des esquisses rapides pour sentir l'ambiance. Le vrai site serait bien plus travaillé. Note les numéros qui te plaisent.</p>
+<div class="grid">
+
+<div class="card"><div class="m manga">
+ <div class="a"><span class="bulle">Moi, c'est Gwendoline !</span><span class="sfx">DOKI!</span></div>
+ <div><span class="t">Chap. 1<br>ReuniGo</span></div>
+ <div><span class="sfx" style="font-size:22px">BAM!</span><span class="t">Chap. 2<br>SneakAI</span></div>
+</div><h2>1. Planches de manga</h2><p>Le site se lit comme un manga. Chaque projet est un chapitre.</p></div>
+
+<div class="card"><div class="m cartes">
+ <div class="tcg"><b>SneakAI</b><div class="img"></div>Flutter · IA<br>★★★</div>
+ <div class="tcg"><b>ReuniGo</b><div class="img"></div>React · Node<br>★★★★ Légendaire</div>
+ <div class="tcg"><b>QuizzMaster</b><div class="img"></div>JS · Jeu<br>★★</div>
+</div><h2>2. Cartes à collectionner</h2><p>Les projets sont des cartes holographiques qu'on retourne pour lire le détail.</p></div>
+
+<div class="card"><div class="m sql">
+ <div class="q"><span class="k">SELECT</span> * <span class="k">FROM</span> projets <span class="k">WHERE</span> techno = <span class="s">'React'</span>;</div>
+ <table><tr><th>nom</th><th>année</th><th>stack</th></tr><tr><td>ReuniGo</td><td>2025</td><td>React, Node</td></tr><tr><td>Saint-Gobain</td><td>2024</td><td>React, PG</td></tr></table>
+ <div class="chips"><span>projets</span><span>experiences</span><span>competences</span><span>contact</span></div>
+</div><h2>3. Explorateur de base de données</h2><p>On navigue avec des requêtes SQL qu'on clique.</p></div>
+
+<div class="card"><div class="m req">
+ <div class="n" style="background:#6366f1">🖥️<br>Front</div><div class="line"></div>
+ <div class="n" style="background:#f43f5e">⚙️<br>API</div><div class="line"></div>
+ <div class="n" style="background:#0ea5e9">🗄️<br>Base</div>
+</div><h2>4. Le voyage d'une requête</h2><p>On suit un point du navigateur jusqu'à la base. Chaque étape présente une facette de ton travail.</p></div>
+
+<div class="card"><div class="m jeu">
+ <div class="nuage" style="top:20px;left:30px"></div><div class="nuage" style="top:40px;left:200px"></div>
+ <div class="bloc" style="top:70px;left:110px">? BTS 2022</div><div class="bloc" style="top:50px;left:210px">? ALTERNANCE</div>
+ <div class="perso"></div><div class="sol"></div>
+</div><h2>5. Un niveau de jeu</h2><p>Faire défiler la page fait avancer le personnage. Chaque bloc ouvre une étape de ton parcours.</p></div>
+
+<div class="card"><div class="m os">
+ <div class="win" style="top:14px;left:14px;width:170px"><div class="bar"><i></i><i></i><i></i> ReuniGo.app</div><div class="c">Gestion de réunions…<br><br><br></div></div>
+ <div class="win" style="top:70px;left:120px;width:160px"><div class="bar"><i></i><i></i><i></i> about.txt</div><div class="c">Développeuse full-stack…<br><br></div></div>
+ <div class="dock"><span></span><span></span><span></span><span></span></div>
+</div><h2>6. Bureau d'ordinateur ⚠️ déjà très vu</h2><p>Chaque projet est une fenêtre qu'on ouvre.</p></div>
+
+<div class="card"><div class="m term">
+ <div>gwendoline@portfolio:~$ <span class="c">ls projets</span></div>
+ <div class="c">reunigo/ sneakai/ quizzmaster/ animedeck/</div>
+ <div>gwendoline@portfolio:~$ <span class="c">cat about.md</span></div>
+ <div class="c">Développeuse full-stack, React + Node…</div>
+ <div>gwendoline@portfolio:~$ <span class="cur"></span></div>
+</div><h2>7. Terminal ⚠️ déjà très vu</h2><p>On tape des commandes pour explorer.</p></div>
+
+<div class="card"><div class="m ile"><div class="plat">
+ <div class="b" style="left:40px;top:60px">Reuni<br>Go</div><div class="b" style="left:120px;top:50px">Sneak<br>AI</div><div class="b" style="left:80px;top:120px">Quizz</div>
+</div></div><h2>8. Île en 3D ⚠️ lourde</h2><p>Un petit monde à explorer, avec un bâtiment par projet. Elle est lente sur téléphone.</p></div>
+
+<div class="card"><div class="m mag">
+ <span class="num">N°01 — 2026</span>
+ <div class="big">Gwen<em>doline</em></div>
+ <div class="col">Développeuse full-stack, elle conçoit des applications web et mobiles, de la base de données jusqu'à l'écran. Retour sur ReuniGo, son projet phare, et sur son alternance chez Saint-Gobain…</div>
+</div><h2>9. Magazine</h2><p>Une grande typographie et une mise en page de magazine. C'est élégant et sobre.</p></div>
+
+<div class="card"><div class="m pong"><div class="filet"></div><div class="balle"></div>
+ <span class="sec" style="left:10px;top:10px">Projets</span><span class="sec" style="right:10px;bottom:10px">Parcours</span>
+</div><h2>10. Partie de tennis de table</h2><p>Une balle fait le lien entre les sections. C'est un clin d'œil à l'ESC.</p></div>
+
+<div class="card"><div class="m succ">
+ <div class="toast"><span class="ic">🏆</span><span><b>Curieux·se</b><small>Tu as vu tous les projets</small></span></div>
+ <div class="toast"><span class="ic">🔍</span><span><b>Détective</b><small>Tu as trouvé le secret caché</small></span></div>
+ <div class="toast"><span class="ic">🔒</span><span><b>???</b><small>Encore 2 succès à débloquer</small></span></div>
+</div><h2>11. Succès à débloquer</h2><p>Des badges apparaissent pendant la visite. Ça se combine avec une autre idée.</p></div>
+
+<div class="card"><div class="m chat">
+ <div class="g">Salut 👋 Pose-moi une question sur mon parcours !</div>
+ <div class="u">Tu as fait quoi en alternance ?</div>
+ <div class="g">Deux applis React + Node pour Saint-Gobain…</div>
+ <div class="sug"><span>Tes projets ?</span><span>Ton CV</span><span>Te contacter</span></div>
+</div><h2>12. « Pose-moi une question »</h2><p>Une conversation avec des réponses prêtes. Avec une vraie IA, il faudrait un serveur.</p></div>
+
+</div>
+<p class="sub" style="margin-top:16px">13. Un mélange : une idée principale, plus les succès (11) en bonus.</p>
+</body></html>
