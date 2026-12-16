@@ -177,10 +177,12 @@
   .quetes { position: relative; background: var(--panneau); border: 3px solid var(--encre); border-radius: 14px; box-shadow: 0 6px 0 var(--encre); padding: clamp(20px, 4vw, 34px); display: flex; flex-direction: column; gap: 16px; }
   .quetes .note { margin: 0; }
   .quetes h3 { margin: 0; font-size: 26px; line-height: 1.2; color: var(--encre); }
-  .stat { background: var(--emplacement); border-radius: 12px; padding: 12px 18px; display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+  .stat { background: var(--emplacement); border-radius: 12px; padding: 12px 18px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
   .stat span { color: var(--doux); }
   .stat strong { font-size: clamp(30px, 4vw, 42px); line-height: 1.1; color: var(--encre); letter-spacing: -.02em; }
   .stat strong.club { font-size: 22px; }
+  .stat sup { font-size: .5em; }
+  .stat small { font-size: 20px; font-weight: 700; letter-spacing: 0; }
   .pastilles { display: flex; gap: 10px; flex-wrap: wrap; }
   .pastilles span { border: 2px solid var(--encre); border-radius: 999px; padding: 5px 14px; font-weight: 600; color: var(--encre); }
   .tampon { position: absolute; right: 16px; top: -20px; transform: rotate(9deg); border: 3px solid var(--menthe-texte); color: var(--menthe-texte); border-radius: 8px; padding: 4px 10px; font: 800 15px/1.2 "Bricolage Grotesque"; text-align: center; background: var(--panneau); }
@@ -318,8 +320,8 @@
         <p class="note">quêtes annexes</p>
         <h3>Tennis de table, en compétition</h3>
         <div class="stat"><span>Points</span><strong>1653</strong></div>
-        <div class="stat"><span>Classement féminin</span><strong>280e</strong></div>
-        <div class="stat"><span>Club</span><strong class="club">ESC Faulquemont</strong></div>
+        <div class="stat"><span>Classement</span><strong>280<sup>e</sup> <small>française</small></strong></div>
+        <div class="stat"><span>Club</span><strong class="club">SAV TT Verdun</strong></div>
         <div class="pastilles"><span>Animés</span><span>Jeux vidéo</span></div>
       </div>
     </div>
