@@ -117,6 +117,12 @@
   /* Un autocollant posé au centre de l'emplacement, légèrement penché */
   .v-logo { min-height: 0; padding: 18px; background: var(--emplacement); }
   .v-logo img { width: 62%; height: auto; transform: rotate(-6deg); filter: drop-shadow(0 4px 6px rgba(20, 33, 61, .3)); }
+  /* Plusieurs captures d'ordinateur posées en cascade, comme des photos empilées */
+  .v-pile { position: relative; overflow: hidden; min-height: 0; background: var(--emplacement); }
+  .v-pile img { position: absolute; width: 84%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; border-radius: 6px; box-shadow: 0 3px 10px rgba(20, 33, 61, .35); }
+  .v-pile img:nth-child(1) { top: 6%; left: 4%; transform: rotate(-3deg); }
+  .v-pile img:nth-child(2) { top: 27%; left: 12%; transform: rotate(2deg); }
+  .v-pile img:nth-child(3) { top: 48%; left: 6%; transform: rotate(-1deg); }
   .v-capture img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .v-menthe { background: #00a88f; color: #14213d; }
   .v-or { background: #ffc233; color: #14213d; }
@@ -280,13 +286,13 @@
     <div class="projets">
       <article class="carte">
         <div class="carte-interieur">
-          <button class="face face-avant" aria-label="Retourner la carte Platine"><span class="visuel v-capture"><img src="img/platine.jpg" alt="Accueil de Platine : le titre en cours et les ajouts récents"></span><span class="nom">Platine <small>musique</small></span></button>
+          <button class="face face-avant" aria-label="Retourner la carte Platine"><span class="visuel v-pile"><img src="img/platine-ajouter.jpg" alt="Platine : ajouter de la musique depuis une playlist Spotify"><img src="img/platine-catalogue.jpg" alt="Platine : le catalogue des artistes et des titres"><img src="img/platine.jpg" alt="Accueil de Platine : le titre en cours et les ajouts récents"></span><span class="nom">Platine <small>musique</small></span></button>
           <div class="face face-arriere"><h3>Platine</h3><p>Une appli de musique installable sur téléphone, sans pub, qui marche même hors connexion.</p><div class="techno">React, Node.js, PostgreSQL</div><div class="liens"><a href="https://platine.gwendo.fr">Voir en ligne</a><button class="retour">Retourner</button></div></div>
         </div>
       </article>
       <article class="carte">
         <div class="carte-interieur">
-          <button class="face face-avant" aria-label="Retourner la carte Mijote"><span class="visuel v-capture"><img src="img/mijote.jpg" alt="Mijote : des recettes avec leurs calories et l'aperçu d'une recette"></span><span class="nom">Mijote <small>cuisine</small></span></button>
+          <button class="face face-avant" aria-label="Retourner la carte Mijote"><span class="visuel v-pile"><img src="img/mijote-recette.jpg" alt="Mijote : modifier une recette, calories et macros par part"><img src="img/mijote-planning.jpg" alt="Mijote : le planning des repas de la semaine"><img src="img/mijote.jpg" alt="Mijote : des recettes avec leurs calories et l'aperçu d'une recette"></span><span class="nom">Mijote <small>cuisine</small></span></button>
           <div class="face face-arriere"><h3>Mijote</h3><p>Recettes, calories, planning de la semaine et liste de courses, pensé pour le téléphone.</p><div class="techno">React, Node.js, PostgreSQL</div><div class="liens"><a href="https://mijote.gwendo.fr">Voir en ligne</a><button class="retour">Retourner</button></div></div>
         </div>
       </article>
@@ -356,7 +362,7 @@
       <div class="etape"><div class="date">2022 à 2023, 11 mois</div><h3>Technicienne support informatique, Econocom</h3><p>En mission au Département de la Moselle</p><ul class="missions"><li>Aide aux utilisateurs, à distance et sur site.</li><li>Préparation et mise à jour des postes, suivi des tickets.</li></ul></div>
     </div>
     <h3 class="sous-titre">Formation</h3>
-    <ul class="diplomes"><li class="diplome"><span class="niveau">Bac</span><div class="date">2018 à 2020</div><h4>Bac STI2D, systèmes d'information et numérique</h4><p>Lycée Charles Jully, Saint-Avold</p></li><li class="diplome"><span class="niveau">Bac+2</span><div class="date">2020 à 2022</div><h4>BTS Systèmes numériques, informatique et réseaux</h4><p>Lycée Charles de Foucauld, Nancy ; stage de technicienne informatique à la SNCF</p></li><li class="diplome"><span class="niveau">Bac+2</span><div class="date">2023 à 2024</div><h4>DUT Informatique, passerelle en 1 an</h4><p>Université de Lorraine, Metz</p></li><li class="diplome"><span class="niveau">Bac+3</span><div class="date">2024 à 2025</div><h4>BUT Informatique, 3<sup>e</sup> année</h4><p>Université de Lorraine, Metz, en alternance</p></li><li class="diplome"><span class="niveau">Bac+5</span><div class="date">2025 à 2027</div><h4>Mastère Manager en architecture et applications logicielles des SI</h4><p>CESI Nancy, en alternance</p></li></ul>
+    <ul class="diplomes"><li class="diplome"><span class="niveau">Bac</span><div class="date">2018 à 2020</div><h4>Bac STI2D, systèmes d'information et numérique</h4><p>Lycée Charles Jully, Saint-Avold</p></li><li class="diplome"><span class="niveau">Bac+2</span><div class="date">2020 à 2022</div><h4>BTS Systèmes numériques, informatique et réseaux</h4><p>Lycée Charles de Foucauld, Nancy ; stage de technicienne informatique à la SNCF</p></li><li class="diplome"><span class="niveau">Bac+2</span><div class="date">2023 à 2024</div><h4>DUT Informatique, passerelle en 1 an</h4><p>Université de Lorraine, Metz</p></li><li class="diplome"><span class="niveau">Bac+3</span><div class="date">2024 à 2025</div><h4>BUT Informatique, parcours Réalisation d'applications, 3<sup>e</sup> année</h4><p>Université de Lorraine, Metz, en alternance</p></li><li class="diplome"><span class="niveau">Bac+5</span><div class="date">2025 à 2027</div><h4>Mastère Manager en architecture et applications logicielles des SI</h4><p>CESI Nancy, en alternance</p></li></ul>
   </section>
 
   <section id="hors">
