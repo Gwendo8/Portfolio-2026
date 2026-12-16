@@ -68,18 +68,18 @@
   @media (max-width: 860px) { .menu { display: none; } }
   @media (max-width: 360px) { .entete .main { gap: 8px; } .signature { font-size: 24px; } .bouton-outil { padding: 7px 9px; } }
 
-  section { padding: 72px 0; }
+  section { padding: 44px 0; }
   .titre-section { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; margin: 0 0 6px; }
   h2 { font-size: clamp(34px, 5vw, 54px); font-weight: 800; line-height: 1.05; color: var(--encre); margin: 0; letter-spacing: -.02em; }
   .note { font-family: "Caveat", cursive; font-weight: 700; color: var(--menthe-texte); font-size: 25px; line-height: 1.2; }
-  .chapeau { color: var(--doux); max-width: 60ch; margin: 0 0 36px; }
+  .chapeau { color: var(--doux); max-width: 60ch; margin: 0 0 28px; }
 
   /* Accueil : trois cases de manga. Nom et bulle à gauche, portrait en pleine hauteur à droite. */
-  .accueil { display: grid; grid-template-columns: 1.55fr 1fr; grid-template-rows: auto auto; gap: 14px; padding-top: 40px; }
-  .case-nom { padding: clamp(24px, 4vw, 48px); display: flex; flex-direction: column; justify-content: flex-end; min-height: 380px; }
-  .case-nom h1 { font-size: clamp(40px, 7.6vw, 104px); font-weight: 800; line-height: 1; letter-spacing: -.035em; color: var(--encre); margin: 0 0 20px; }
+  .accueil { display: grid; grid-template-columns: 1.9fr 1fr; grid-template-rows: auto auto; gap: 14px; padding-top: 28px; }
+  .case-nom { padding: clamp(22px, 3vw, 36px); display: flex; flex-direction: column; justify-content: flex-end; }
+  .case-nom h1 { font-size: clamp(36px, 5vw, 66px); font-weight: 800; line-height: 1; letter-spacing: -.03em; color: var(--encre); margin: 0 0 14px; }
   .case-nom h1 span { display: block; color: var(--menthe-texte); }
-  .situation { list-style: none; padding: 0; margin: 0 0 26px; }
+  .situation { list-style: none; padding: 0; margin: 0 0 20px; }
   .situation li { font-family: "Caveat", cursive; font-weight: 700; font-size: clamp(22px, 2.2vw, 26px); color: var(--menthe-texte); line-height: 1.3; }
   .actions { display: flex; flex-wrap: wrap; gap: 14px; }
   .btn { font: 700 17px/1 "Bricolage Grotesque", sans-serif; padding: 15px 22px; border-radius: 10px; text-decoration: none; border: 2px solid var(--encre); transition: transform .15s, box-shadow .15s; }
@@ -87,14 +87,14 @@
   .btn-plein:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--encre); }
   .btn-trait { background: var(--panneau); color: var(--encre); }
   .btn-trait:hover { background: var(--or); color: var(--sur-or); }
-  .case-bulle { display: grid; place-items: center; padding: 28px 22px 42px; }
-  .case-bulle .bulle { font-size: clamp(19px, 2vw, 23px); line-height: 1.35; max-width: 30ch; padding: 26px 40px; }
-  .case-portrait { grid-column: 2; grid-row: 1 / span 2; margin: 0; min-height: 520px; transform: rotate(1deg); }
+  .case-bulle { display: grid; place-items: center; padding: 18px 22px 34px; }
+  .case-bulle .bulle { font-size: clamp(18px, 1.7vw, 21px); line-height: 1.35; max-width: 32ch; padding: 20px 36px; }
+  .case-portrait { grid-column: 2; grid-row: 1 / span 2; margin: 0; transform: rotate(1deg); }
   .case-portrait img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
   @media (max-width: 760px) {
     .accueil { grid-template-columns: 1fr; padding-top: 24px; }
     .case-nom { min-height: 0; }
-    .case-portrait { grid-column: auto; grid-row: auto; order: -1; min-height: 0; aspect-ratio: 4 / 5; max-height: 460px; }
+    .case-portrait { grid-column: auto; grid-row: auto; order: -1; min-height: 0; aspect-ratio: 4 / 5; max-height: 300px; }
   }
 
   /* Projets : quatre polaroïds qui se retournent, sur une ligne en ordinateur */
@@ -112,6 +112,8 @@
   .face-avant { cursor: pointer; border: 0; font: inherit; color: inherit; text-align: left; }
   .visuel { flex: 1; display: grid; place-items: center; font: 800 30px/1 "Bricolage Grotesque"; letter-spacing: -.02em; }
   .v-capture { position: relative; overflow: hidden; min-height: 0; background: var(--emplacement); }
+  .v-ecrans { display: flex; justify-content: center; align-items: center; gap: 6px; padding: 10px 6px; min-height: 0; background: var(--emplacement); }
+  .v-ecrans img { width: 31%; height: auto; border-radius: 8px; box-shadow: 0 2px 6px rgba(20, 33, 61, .25); }
   .v-capture img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .v-menthe { background: #00a88f; color: #14213d; }
   .v-or { background: #ffc233; color: #14213d; }
@@ -259,13 +261,13 @@
     <div class="projets">
       <article class="carte">
         <div class="carte-interieur">
-          <button class="face face-avant" aria-label="Retourner la carte Platine"><span class="visuel v-menthe">Platine</span><span class="nom">Platine <small>musique</small></span></button>
+          <button class="face face-avant" aria-label="Retourner la carte Platine"><span class="visuel v-capture"><img src="img/platine.jpg" alt="Accueil de Platine : le titre en cours et les ajouts récents"></span><span class="nom">Platine <small>musique</small></span></button>
           <div class="face face-arriere"><h3>Platine</h3><p>Une appli de musique installable sur téléphone, sans pub, qui marche même hors connexion.</p><div class="techno">React, Node.js, PostgreSQL</div><div class="liens"><a href="https://platine.gwendo.fr">Voir en ligne</a><button class="retour">Retourner</button></div></div>
         </div>
       </article>
       <article class="carte">
         <div class="carte-interieur">
-          <button class="face face-avant" aria-label="Retourner la carte Mijote"><span class="visuel v-or">Mijote</span><span class="nom">Mijote <small>cuisine</small></span></button>
+          <button class="face face-avant" aria-label="Retourner la carte Mijote"><span class="visuel v-capture"><img src="img/mijote.jpg" alt="Mijote : des recettes avec leurs calories et l'aperçu d'une recette"></span><span class="nom">Mijote <small>cuisine</small></span></button>
           <div class="face face-arriere"><h3>Mijote</h3><p>Recettes, calories, planning de la semaine et liste de courses, pensé pour le téléphone.</p><div class="techno">React, Node.js, PostgreSQL</div><div class="liens"><a href="https://mijote.gwendo.fr">Voir en ligne</a><button class="retour">Retourner</button></div></div>
         </div>
       </article>
@@ -277,7 +279,7 @@
       </article>
       <article class="carte">
         <div class="carte-interieur">
-          <button class="face face-avant" aria-label="Retourner la carte SneakAI"><span class="visuel v-capture"><img src="img/sneakai.jpg" alt="SneakAI analyse la photo d'une paire de baskets"></span><span class="nom">SneakAI <small>vision</small></span></button>
+          <button class="face face-avant" aria-label="Retourner la carte SneakAI"><span class="visuel v-ecrans"><img src="img/sneakai-home.jpg" alt="SneakAI, écran d'accueil"><img src="img/sneakai-analyse.jpg" alt="SneakAI, écran d'analyse d'une photo"><img src="img/sneakai-histo.jpg" alt="SneakAI, historique des analyses"></span><span class="nom">SneakAI <small>vision</small></span></button>
           <div class="face face-arriere"><h3>SneakAI</h3><p>Prends une chaussure en photo : l'appli reconnaît sa marque.</p><div class="techno">Reconnaissance d'image</div><div class="liens"><a href="https://github.com/Gwendo8/ia-chaussure">Voir le code</a><button class="retour">Retourner</button></div></div>
         </div>
       </article>
