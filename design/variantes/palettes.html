@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Palettes autour du bleu clair — portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  /* Page de choix : trois palettes autour du bleu clair #e6f2ff, chacune montrée
+     en situation (morceaux de la future variante A+), en clair et en sombre. */
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 400 16px/1.55 "Bricolage Grotesque", sans-serif; background: #f3f4f7; color: #1c1f26; }
+  .page { max-width: 1280px; margin: 0 auto; padding: 28px 18px 60px; }
+  .page > h1 { font-size: clamp(28px, 4vw, 40px); margin: 0 0 6px; letter-spacing: -.02em; }
+  .page > p { margin: 0 0 30px; color: #4a5060; max-width: 70ch; }
+  .palette { margin: 0 0 56px; }
+  .palette > h2 { font-size: clamp(24px, 3vw, 32px); margin: 0 0 4px; letter-spacing: -.02em; }
+  .palette > p { margin: 0 0 14px; color: #4a5060; max-width: 70ch; }
+  .nuancier { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; padding: 0; list-style: none; }
+  .nuancier li { display: flex; align-items: center; gap: 8px; background: #fff; border: 1px solid #d8dbe2; border-radius: 8px; padding: 6px 10px 6px 6px; font-size: 13px; }
+  .nuancier i { width: 28px; height: 28px; border-radius: 6px; border: 1px solid rgba(0, 0, 0, .15); flex: none; }
+  .nuancier b { display: block; font-size: 12px; font-family: ui-monospace, monospace; font-weight: 500; color: #555b66; }
+  .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 900px) { .duo { grid-template-columns: 1fr; } }
+
+  /* ----- Aperçu : utilise seulement les variables de la palette ----- */
+  .apercu {
+    --carreau: color-mix(in srgb, var(--encre) 9%, transparent);
+    color: var(--texte); background-color: var(--fond); border-radius: 12px; padding: 18px; overflow: hidden;
+    background-image: linear-gradient(var(--carreau) 1px, transparent 1px), linear-gradient(90deg, var(--carreau) 1px, transparent 1px);
+    background-size: 20px 20px; border: 1px solid rgba(0, 0, 0, .12);
+  }
+  .etiquette { font: 700 12px/1 ui-monospace, monospace; text-transform: uppercase; letter-spacing: .08em; color: var(--doux); margin: 0 0 12px; }
+  .case { position: relative; background: var(--panneau); border: 3px solid var(--encre); overflow: hidden; }
+  .trame { background-image: radial-gradient(color-mix(in srgb, var(--encre) 18%, transparent) 1.5px, transparent 1.7px); background-size: 8px 8px; }
+  .vitesse { background-image: repeating-conic-gradient(from 0deg at 0% 100%, color-mix(in srgb, var(--encre) 7%, transparent) 0 1.4deg, transparent 1.4deg 5deg); }
+
+  /* Accueil en trois cases */
+  /* Le nom et la bulle à gauche ; la photo, verticale, prend toute la hauteur à droite pour garder la tête entière */
+  .accueil { display: grid; grid-template-columns: 1.5fr 1fr; grid-template-rows: auto auto; gap: 10px; }
+  .case-nom { padding: 22px; display: flex; flex-direction: column; justify-content: flex-end; }
+  .case-nom h3 { font-size: clamp(34px, 4.4vw, 50px); line-height: .92; font-weight: 800; letter-spacing: -.035em; margin: 0 0 10px; color: var(--encre); }
+  .case-nom h3 span { color: var(--accent-texte); display: block; }
+  .situation { font-family: "Caveat", cursive; font-weight: 700; font-size: 21px; line-height: 1.2; color: var(--second-texte); margin: 0 0 14px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn { font: 700 14px/1 "Bricolage Grotesque", sans-serif; padding: 11px 15px; border-radius: 8px; border: 2px solid var(--encre); text-decoration: none; }
+  .btn-plein { background: var(--accent); color: var(--sur-accent); box-shadow: 3px 3px 0 var(--encre); }
+  .btn-trait { background: var(--panneau); color: var(--encre); }
+  .case-portrait { grid-column: 2; grid-row: 1 / span 2; min-height: 300px; transform: rotate(1deg); }
+  .case-portrait img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
+  .case-bulle { display: grid; place-items: center; padding: 16px 14px 26px; }
+  .bulle { position: relative; margin: 0; background: var(--panneau); border: 3px solid var(--encre); border-radius: 50% / 46%; padding: 14px 18px; text-align: center; font-weight: 700; font-size: 15px; line-height: 1.3; color: var(--texte); }
+  .bulle::after { content: ""; position: absolute; bottom: -15px; left: 26%; width: 20px; height: 18px; background: var(--panneau); border-right: 3px solid var(--encre); border-bottom: 3px solid var(--encre); transform: skewX(-35deg) rotate(12deg); }
+  @media (max-width: 520px) {
+    .accueil { grid-template-columns: 1fr; }
+    .case-portrait { grid-column: auto; grid-row: auto; order: -1; min-height: 0; aspect-ratio: 4 / 5; }
+  }
+
+  /* Ligne du bas : carte projet, autres projets, parcours, hors du code */
+  .bas { display: grid; grid-template-columns: 150px 1fr; gap: 14px; margin-top: 16px; align-items: start; }
+  .carte { background: var(--panneau); padding: 8px 8px 0; box-shadow: 0 6px 14px -8px rgba(0, 0, 0, .45); transform: rotate(-1.5deg); }
+  .carte .visuel { height: 110px; display: grid; place-items: center; background: var(--second); color: var(--sur-second); font: 800 20px/1 "Bricolage Grotesque"; }
+  .carte .nom { font-family: "Caveat", cursive; font-weight: 700; font-size: 22px; color: var(--encre); padding: 4px 2px 6px; }
+  .autres { margin: 0; padding: 0; list-style: none; font-size: 14px; }
+  .autres li { display: flex; justify-content: space-between; gap: 10px; padding: 7px 0; border-top: 2px solid var(--encre); }
+  .autres li:last-child { border-bottom: 2px solid var(--encre); }
+  .autres span { color: var(--doux); flex: 1; }
+  .autres a { color: var(--lien); font-weight: 700; }
+  .marqueurs { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 14px; font-size: 14px; }
+  .surligne { background: linear-gradient(transparent 45%, var(--surligneur) 45%, var(--surligneur) 90%, transparent 90%); color: var(--texte); font-weight: 700; padding: 0 .15em; }
+  .apercu.sombre .surligne { background: var(--surligneur); color: var(--sur-surligneur); border-radius: 2px; }
+  .stat { background: var(--emplacement); border-radius: 10px; padding: 6px 12px; display: flex; gap: 10px; align-items: baseline; }
+  .stat span { color: var(--doux); }
+  .stat strong { font-size: 24px; color: var(--encre); line-height: 1; }
+  .pastille { border: 2px solid var(--encre); border-radius: 999px; padding: 3px 12px; font-weight: 600; color: var(--encre); }
+  .date { font-family: "Caveat", cursive; font-weight: 700; font-size: 21px; color: var(--accent-texte); }
+  .balle { width: 22px; height: 22px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff 0 16%, var(--balle) 62%); box-shadow: 0 3px 6px rgba(0, 0, 0, .3); }
+  @media (max-width: 520px) { .bas { grid-template-columns: 1fr; } .carte { max-width: 180px; } }
+
+  /* ----- Les trois palettes (clair, puis sombre) ----- */
+  .p1 { --fond: #e6f2ff; --panneau: #ffffff; --encre: #14213d; --texte: #14213d; --doux: #4a5878; --emplacement: #d4e6fb;
+        --accent: #ff7a1a; --sur-accent: #14213d; --accent-texte: #a8460a; --second: #2f5bea; --sur-second: #ffffff; --second-texte: #2f5bea;
+        --lien: #2f5bea; --surligneur: #ffd84a; --sur-surligneur: #14213d; --balle: #ff7a1a; }
+  .p1.sombre { --fond: #0f1a2e; --panneau: #17243d; --encre: #e8f0ff; --texte: #e8f0ff; --doux: #a8b9d6; --emplacement: #22345a;
+        --accent: #ff8a3d; --sur-accent: #0f1a2e; --accent-texte: #ff8a3d; --second: #2f5bea; --second-texte: #7fa2ff; --lien: #7fa2ff; }
+  .p2 { --fond: #e6f2ff; --panneau: #ffffff; --encre: #14213d; --texte: #14213d; --doux: #4a5878; --emplacement: #d4e6fb;
+        --accent: #ff4f7b; --sur-accent: #14213d; --accent-texte: #c01e51; --second: #14213d; --sur-second: #ffffff; --second-texte: #c01e51;
+        --lien: #c01e51; --surligneur: #ffd84a; --sur-surligneur: #14213d; --balle: #ff8a1f; }
+  .p2.sombre { --fond: #0f1a2e; --panneau: #17243d; --encre: #e8f0ff; --texte: #e8f0ff; --doux: #a8b9d6; --emplacement: #22345a;
+        --accent: #ff6b93; --sur-accent: #0f1a2e; --accent-texte: #ff6b93; --second: #ff6b93; --sur-second: #0f1a2e; --second-texte: #ff6b93; --lien: #ff6b93; }
+  .p3 { --fond: #e6f2ff; --panneau: #ffffff; --encre: #14213d; --texte: #14213d; --doux: #4a5878; --emplacement: #d4e6fb;
+        --accent: #00a88f; --sur-accent: #14213d; --accent-texte: #007a68; --second: #ffc233; --sur-second: #14213d; --second-texte: #007a68;
+        --lien: #007a68; --surligneur: #ffc233; --sur-surligneur: #14213d; --balle: #ff8a1f; }
+  .p3.sombre { --fond: #0f1a2e; --panneau: #17243d; --encre: #e8f0ff; --texte: #e8f0ff; --doux: #a8b9d6; --emplacement: #22345a;
+        --accent: #2fd3b4; --sur-accent: #0f1a2e; --accent-texte: #5fe3c9; --second: #ffc233; --second-texte: #5fe3c9; --lien: #5fe3c9; }
+</style>
+</head>
+<body>
+<div class="page">
+  <h1>Trois palettes autour du bleu clair</h1>
+  <p>Même fond bleu clair (#e6f2ff) et même encre bleu nuit pour les trois. Ce qui change : la couleur vive qui donne l'énergie. Chaque palette est montrée sur des morceaux de la future page, en clair et en sombre.</p>
+
+  <!-- Le gabarit d'aperçu est recopié par le script pour chaque palette et chaque thème -->
+  <template id="gabarit">
+    <div class="apercu">
+      <p class="etiquette"></p>
+      <div class="accueil">
+        <div class="case case-nom vitesse">
+          <h3>Gwendoline <span>Dardari</span></h3>
+          <p class="situation">Développeuse DevOps en alternance chez M-Energies<br>En mastère au CESI</p>
+          <div class="actions"><a class="btn btn-plein" href="#">Voir mes projets</a><a class="btn btn-trait" href="#">Me contacter</a></div>
+        </div>
+        <figure class="case case-portrait" style="margin:0"><img src="img/portrait.jpg" alt=""></figure>
+        <div class="case case-bulle trame"><p class="bulle">Je code des applis, et les agents IA qui m'aident à les coder.</p></div>
+      </div>
+      <div class="bas">
+        <div class="carte"><div class="visuel">Platine</div><div class="nom">Platine</div></div>
+        <div>
+          <ul class="autres">
+            <li><b>ReuniGo</b><span>Gestion de réunions</span><a href="#">Code</a></li>
+            <li><b>AnimeDeck</b><span>Cartes d'animés</span><a href="#">Code</a></li>
+          </ul>
+          <div class="marqueurs">
+            <span class="date">depuis mars 2026</span><span class="balle" aria-hidden="true"></span>
+            <span class="surligne">c'est moi qui vérifie</span>
+            <span class="stat"><span>Points</span><strong>1653</strong></span>
+            <span class="pastille">Animés</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </template>
+
+  <section class="palette" data-palette="p1">
+    <h2>1 · Balle orange</h2>
+    <p>L'orange de la balle de ping devient la couleur vive, avec un bleu franc en second. Énergique et sportif, le plus « ping » des trois.</p>
+    <ul class="nuancier">
+      <li><i style="background:#e6f2ff"></i><span>Fond<b>#e6f2ff</b></span></li>
+      <li><i style="background:#14213d"></i><span>Encre<b>#14213d</b></span></li>
+      <li><i style="background:#ff7a1a"></i><span>Orange<b>#ff7a1a</b></span></li>
+      <li><i style="background:#2f5bea"></i><span>Bleu franc<b>#2f5bea</b></span></li>
+      <li><i style="background:#ffd84a"></i><span>Surligneur<b>#ffd84a</b></span></li>
+    </ul>
+    <div class="duo"></div>
+  </section>
+
+  <section class="palette" data-palette="p2">
+    <h2>2 · Rose manga</h2>
+    <p>Un rose vif, clin d'œil au manga, sur le bleu nuit. Plus pop et plus personnel.</p>
+    <ul class="nuancier">
+      <li><i style="background:#e6f2ff"></i><span>Fond<b>#e6f2ff</b></span></li>
+      <li><i style="background:#14213d"></i><span>Encre<b>#14213d</b></span></li>
+      <li><i style="background:#ff4f7b"></i><span>Rose<b>#ff4f7b</b></span></li>
+      <li><i style="background:#ffd84a"></i><span>Surligneur<b>#ffd84a</b></span></li>
+      <li><i style="background:#ff8a1f"></i><span>Balle<b>#ff8a1f</b></span></li>
+    </ul>
+    <div class="duo"></div>
+  </section>
+
+  <section class="palette" data-palette="p3">
+    <h2>3 · Menthe et or</h2>
+    <p>Le vert menthe et le jaune or de la variante D, autour de son bleu clair. Frais et lumineux, un peu « écran de jeu ».</p>
+    <ul class="nuancier">
+      <li><i style="background:#e6f2ff"></i><span>Fond<b>#e6f2ff</b></span></li>
+      <li><i style="background:#14213d"></i><span>Encre<b>#14213d</b></span></li>
+      <li><i style="background:#00a88f"></i><span>Menthe<b>#00a88f</b></span></li>
+      <li><i style="background:#ffc233"></i><span>Or<b>#ffc233</b></span></li>
+      <li><i style="background:#ff8a1f"></i><span>Balle<b>#ff8a1f</b></span></li>
+    </ul>
+    <div class="duo"></div>
+  </section>
+</div>
+<script>
+  // Recopie le gabarit en clair et en sombre pour chaque palette.
+  const gabarit = document.getElementById('gabarit');
+  document.querySelectorAll('[data-palette]').forEach(section => {
+    ['clair', 'sombre'].forEach(theme => {
+      const copie = gabarit.content.cloneNode(true);
+      const apercu = copie.querySelector('.apercu');
+      apercu.classList.add(section.dataset.palette);
+      if (theme === 'sombre') apercu.classList.add('sombre');
+      apercu.querySelector('.etiquette').textContent = theme;
+      section.querySelector('.duo').appendChild(copie);
+    });
+  });
+</script>
+</body>
+</html>

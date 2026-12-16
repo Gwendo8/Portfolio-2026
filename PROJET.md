@@ -16,7 +16,12 @@ Statut : faite
 
 ### Design
 
-Statut : à faire — `DESIGN.md` et maquettes Figma.
+Statut : en cours — variante « A+ » et palette « Menthe et or » validées ; prochaine étape : écrire la page `a-plus.html`, puis `DESIGN.md` et maquettes Figma.
+
+- `design/variantes/a-carnet.html`, `b-table.html`, `c-manga.html`, `d-jeu.html`, `e-autocollants.html` : une page d'aperçu autonome par variante (tout le site, clair et sombre).
+- `design/variantes/apercu.html` : affiche une variante en téléphone (375 / 320 px) et en ordinateur, côte à côte.
+- `design/variantes/palettes.html` : les 3 palettes proposées autour de `#e6f2ff`, en situation, en clair et en sombre.
+- `design/variantes/img/` : copies allégées des photos, ignorées par Git.
 
 ### Langues FR / EN
 
@@ -58,9 +63,16 @@ Statut : à faire — à la main, ia-kit n'a pas de commande pour Cloudflare Pag
 - **FR + EN dès la V1** (2026-12-16) : candidatures possibles au Luxembourg.
 - **Qui fait quoi** (2026-12-16) : design et audit faits dans la conversation principale (même modèle Opus que leurs agents) ; front confié à l'agent `front` (Sonnet) en 3 blocs ; sous-agents plutôt qu'équipe, un seul agent travaillant à la fois.
 - `explorations/` et `.impeccable/` sont ignorés par Prettier ; `.impeccable/` (cache d'un outil local) n'est pas versionné.
-- **Photos personnelles hors Git** (2026-12-16) : `explorations/photos/` est ignoré par Git (`.gitignore`) ; les photos d'origine restent en local et ne sont jamais publiées.
+- **Photos personnelles hors Git** (2026-12-16) : `explorations/photos/` et `design/variantes/img/` sont ignorés par Git (`.gitignore`) ; les photos restent en local et ne sont jamais publiées.
+- **Design fait dans la conversation principale** (2026-12-16) : l'utilisatrice préférait l'agent `design` ; vérifié qu'il n'a ni outils ni skills en plus (même modèle Opus), elle a accepté.
+- **Goûts de design** (2026-12-16, réponses de l'utilisatrice sur 10 portfolios) : ambiance énergique et pétillante, clair et sombre, couleurs libres ; base lisible avec du ludique en touches (autocollants, post-it, photos scotchées), objets concrets, pas trop criard ni enfantin. Les 5 concepts (carnet de match, table de ping, manga, écran de jeu, autocollants) sont tous demandés.
+- **Variante A+** (2026-12-16, validée par l'utilisatrice) : base A (carnet, carreaux, écriture manuscrite, photos scotchées), tout redessiné dans ce style. Accueil en cases avec l'effet manga de C (bulle, trame de points, traits de vitesse) ; 4 cartes projets sur une ligne en ordinateur ; « autres projets » de E (traits pleins et nets) ; IA : tableau et phrase côte à côte ; parcours de B (étapes en alternance gauche/droite, balle qui va d'un côté à l'autre) ; hors du code de D (photo + panneau « quêtes annexes », chiffres en cases, pastilles), sans police pixel ; contact : liste + note manuscrite ; contenu ~1200 px qui occupe toute la largeur.
+- **Palette « Menthe et or »** (2026-12-16, choisie par l'utilisatrice parmi 3 ; « Rose manga » rejetée) : fond `#e6f2ff`, panneaux `#ffffff`, encre `#14213d`, texte doux `#4a5878`, menthe `#00a88f` (boutons, texte foncé dessus) et `#007a68` (texte et liens), or `#ffc233`, balle `#ff8a1f`. Sombre : fond `#0f1a2e`, panneaux `#17243d`, texte `#e8f0ff`, doux `#a8b9d6`, menthe `#2fd3b4` / `#5fe3c9`. Contrastes vérifiés (≥ 4,5).
+- **Portrait en entier** (2026-12-16, demande de l'utilisatrice) : la photo est verticale ; dans l'accueil elle occupe une case haute sur toute la hauteur (ordinateur) ou au format 4/5 (téléphone), pour ne jamais couper la tête.
 
 ## Pièges
+
+- À 320 px, « M-Energies » se coupe au trait d'union : utiliser un trait d'union insécable dans le texte du site.
 
 - Le modèle ia-kit `templates/client/README.md` a un titre `# **NOM_PROJET** — client` (Prettier a transformé `__NOM_PROJET__`) : le remplacement automatique du nom ne s'y fait pas. Corrigé à la main ici.
 
@@ -69,5 +81,8 @@ Statut : à faire — à la main, ia-kit n'a pas de commande pour Cloudflare Pag
 - 2026-12-16 — Cadrage terminé, `CAHIER-DES-CHARGES.md` validé par l'utilisatrice ; plan validé (design, front en 3 blocs, audit, mise en ligne).
 - 2026-12-16 — Squelette client posé (`/ia-kit:squelette-client portfolio mono`) et adapté à un site sans API ; lint, tests, build, Prettier et liste Playwright vérifiés.
 - 2026-12-16 — `.gitignore` : `explorations/photos/` exclu du dépôt (photos personnelles gardées en local).
+- 2026-12-16 — Design : goûts recueillis sur 10 portfolios ciblés (One Page Love, Awwwards), 5 variantes écrites dans `design/variantes/` ; vérification à l'écran en attente (serveur local refusé, à autoriser).
+- 2026-12-16 — Retours de l'utilisatrice sur les 5 variantes (ses mots) : A préférée et la plus propre, mais « un peu vide, surtout sur les côtés » ; aime le parcours de B (balle qui va de gauche à droite), le hors du code de D (écran de jeu), le découpage du début façon manga (C), la liste « autres projets » de E ; n'aime pas vraiment les couleurs des variantes, sauf le bleu clair de D (`#e6f2ff`). Prochaine étape : faire valider la reformulation (mélange sur la base de A), puis proposer 2 ou 3 palettes autour du bleu clair.
+- 2026-12-16 — Variante A+ validée ; 3 palettes proposées (`palettes.html`, vérifiées en 1440 et 320 px), « Menthe et or » choisie ; portrait remis en case haute pour garder la tête entière. Dossier `.playwright-mcp/` supprimé ; agent design d'ia-kit modifié (étape 1 : exemples du même type que le projet, « j'aime / j'aime pas »).
 
-<!-- ia-kit:synchro arbre=f1960eec358934f01ffc2bea1fd9a46a63bc9f77 projet=f3c4d9fa83961a9233f8952b2b77d14f219b30ab : point de synchro des hooks ia-kit, ne pas modifier -->
+<!-- ia-kit:synchro arbre=60390eaac9bfb934b5b3c0c9147b38fa79277951 projet=ab722b2189ebc0a4a5e50f0612197dd7f8e113b0 : point de synchro des hooks ia-kit, ne pas modifier -->

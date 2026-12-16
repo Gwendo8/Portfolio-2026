@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>B · Table de ping — Gwendoline Dardari</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<style>
+  /* Variante B : la table de ping comme mise en page. Bleu de table, lignes blanches,
+     filet au milieu, raquettes rouge et noire pour les cartes, balle orange. */
+  :root {
+    --salle: #eef3f9; --table: #1c4e9e; --table-fonce: #163f82; --ligne: #ffffff;
+    --texte: #0f1e3d; --doux: #46587a; --sur-table: #ffffff; --sur-table-doux: #c9d8f3;
+    --rouge: #d42a2a; --rouge-texte: #c42424; --noir: #000000; --balle: #ff8a1f; --sol: #2b8796; --carte-texte: #ffffff;
+  }
+  [data-theme="dark"] {
+    --salle: #0a1730; --table: #1c4e9e; --table-fonce: #143a78; --ligne: #e9f0ff;
+    --texte: #e9f0ff; --doux: #a9badb; --sol: #4fb3c2; --rouge-texte: #ff7a7a;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--salle); color: var(--texte); font: 400 17px/1.55 "Archivo", sans-serif; font-variation-settings: "wdth" 100; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--balle); outline-offset: 3px; }
+  .cadre { max-width: 1160px; margin: 0 auto; padding: 0 20px; }
+  .titre { font-weight: 900; font-stretch: 70%; font-variation-settings: "wdth" 66; text-transform: none; letter-spacing: -.01em; line-height: .88; }
+
+  /* En-tête : le bord de la table */
+  .entete { position: sticky; top: 0; z-index: 5; background: var(--table); color: var(--sur-table); border-bottom: 4px solid var(--ligne); }
+  .entete .cadre { display: flex; align-items: center; gap: 18px; min-height: 58px; }
+  .marque { font-weight: 900; font-variation-settings: "wdth" 70; font-size: 24px; text-decoration: none; margin-right: auto; display: flex; align-items: center; gap: 10px; }
+  .marque i { width: 14px; height: 14px; border-radius: 50%; background: var(--balle); display: inline-block; }
+  .menu { display: flex; gap: 20px; }
+  .menu a { text-decoration: none; font-weight: 600; font-size: 15px; color: var(--sur-table-doux); }
+  .menu a:hover { color: var(--sur-table); }
+  .outil { font: 700 14px/1 "Archivo"; color: var(--sur-table); background: transparent; border: 2px solid var(--sur-table); border-radius: 6px; padding: 7px 10px; cursor: pointer; }
+  .outil[aria-pressed="true"], .outil b { color: var(--balle); }
+  @media (max-width: 880px) { .menu { display: none; } }
+
+  section { padding: 80px 0; }
+  h2 { font-size: clamp(46px, 8vw, 92px); margin: 0 0 14px; color: var(--texte); }
+  .chapeau { color: var(--doux); max-width: 56ch; margin: 0 0 40px; font-size: 18px; }
+
+  /* Accueil : une demi-table de chaque côté du filet */
+  .accueil { padding: 36px 0 70px; }
+  .table { position: relative; background: var(--table); color: var(--sur-table); border: 6px solid var(--ligne); border-radius: 6px; display: grid; grid-template-columns: 1fr 1fr; min-height: 560px; overflow: hidden; }
+  .table::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 3px; background: var(--ligne); opacity: .85; } /* ligne médiane */
+  .filet { position: absolute; top: -6px; bottom: -6px; left: 50%; width: 10px; transform: translateX(-50%); background: repeating-linear-gradient(0deg, rgba(255,255,255,.95) 0 2px, transparent 2px 7px), repeating-linear-gradient(90deg, rgba(255,255,255,.95) 0 2px, rgba(0,0,0,.6) 2px 5px); z-index: 2; }
+  .moitie { position: relative; z-index: 1; padding: clamp(24px, 5vw, 56px); display: flex; flex-direction: column; justify-content: center; }
+  .moitie h1 { font-size: clamp(60px, 10vw, 132px); margin: 0 0 22px; }
+  .accroche { font-size: clamp(20px, 2.2vw, 26px); line-height: 1.3; font-weight: 600; max-width: 21ch; margin: 0 0 18px; }
+  .situation { margin: 0 0 30px; color: var(--sur-table-doux); font-size: 17px; }
+  .situation span { display: block; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn { font: 800 17px/1 "Archivo"; padding: 16px 22px; border-radius: 999px; text-decoration: none; transition: transform .15s; }
+  .btn-rouge { background: var(--rouge); color: #fff; }
+  .btn-blanc { background: var(--ligne); color: var(--table); }
+  .btn:hover { transform: translateY(-2px); }
+  .portrait { position: relative; margin: 0; align-self: stretch; }
+  .portrait img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; mix-blend-mode: normal; }
+  .portrait::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--table) 0, transparent 18%); }
+  .balle-accueil { position: absolute; z-index: 3; width: 26px; height: 26px; border-radius: 50%; left: calc(50% + 40px); top: 22%; background: radial-gradient(circle at 35% 30%, #fff 0 16%, var(--balle) 62%); box-shadow: 0 10px 14px -6px rgba(0,0,0,.5); animation: rebond 1.6s cubic-bezier(.5, 0, .5, 1) infinite alternate; }
+  @keyframes rebond { from { transform: translate(0, 0); } to { transform: translate(-120px, 190px); } }
+  @media (max-width: 760px) {
+    .table { grid-template-columns: 1fr; min-height: 0; }
+    .table::before { display: none; }
+    .filet { top: auto; left: -6px; right: -6px; width: auto; height: 10px; transform: none; bottom: auto; }
+    .portrait { order: -1; height: 300px; }
+    .portrait::after { background: linear-gradient(0deg, var(--table) 0, transparent 30%); }
+    .filet { top: 300px; }
+    .balle-accueil { left: 70%; top: 330px; animation-name: rebond-tel; }
+    @keyframes rebond-tel { to { transform: translate(-90px, 60px); } }
+  }
+
+  /* Projets : des raquettes qui se retournent (revêtement rouge, revêtement noir) */
+  .raquettes { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 28px; }
+  .carte { perspective: 1200px; height: 360px; }
+  .carte-interieur { position: relative; height: 100%; transition: transform .55s cubic-bezier(.4, 1.5, .5, 1); transform-style: preserve-3d; }
+  .carte.retournee .carte-interieur { transform: rotateY(180deg); }
+  .face { position: absolute; inset: 0; backface-visibility: hidden; border-radius: 46% 46% 22px 22px / 34% 34% 22px 22px; color: var(--carte-texte); padding: 34px 26px 24px; display: flex; flex-direction: column; border: 0; font: inherit; text-align: left;
+    background-image: radial-gradient(rgba(255,255,255,.09) 1.2px, transparent 1.4px); background-size: 7px 7px; transition: visibility 0s .27s; }
+  .face-avant { cursor: pointer; justify-content: flex-end; }
+  .carte:nth-child(odd) .face-avant, .carte:nth-child(even) .face-arriere { background-color: var(--rouge); }
+  .carte:nth-child(even) .face-avant, .carte:nth-child(odd) .face-arriere { background-color: var(--noir); }
+  .face-avant .nom { font-weight: 900; font-variation-settings: "wdth" 66; font-size: 56px; line-height: .9; }
+  .face-avant .type { font-size: 16px; margin-top: 6px; }
+  .face-avant .indice { position: absolute; top: 30px; left: 0; right: 0; text-align: center; font-size: 14px; }
+  .face-arriere { transform: rotateY(180deg); }
+  .face-arriere h3 { margin: 0 0 8px; font-size: 28px; font-weight: 900; font-variation-settings: "wdth" 70; }
+  .face-arriere p { margin: 0 0 12px; font-size: 16px; line-height: 1.45; }
+  .techno { font-size: 14px; margin-bottom: auto; }
+  .liens { display: flex; align-items: center; gap: 14px; }
+  .liens a { font-weight: 800; }
+  .retour { margin-left: auto; background: none; border: 0; color: inherit; font: 600 14px "Archivo"; text-decoration: underline; cursor: pointer; }
+  .carte:not(.retournee) .face-arriere, .carte.retournee .face-avant { visibility: hidden; }
+  .autres { margin-top: 64px; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 0 28px; }
+  .autres h3 { grid-column: 1 / -1; font-size: 30px; margin: 0 0 10px; }
+  .autres a { display: block; padding: 14px 0; border-top: 3px solid var(--table); text-decoration: none; }
+  .autres b { display: block; font-size: 19px; }
+  .autres span { color: var(--doux); font-size: 15px; }
+  .autres a:hover b { color: var(--rouge-texte); }
+
+  /* Spécialité IA : un échange, la balle passe d'un agent à l'autre */
+  .echange { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; counter-reset: passe; }
+  .echange li { position: relative; background: var(--table); color: var(--sur-table); padding: 22px 16px 20px; border-top: 5px solid var(--ligne); counter-increment: passe; }
+  .echange li:nth-child(even) { transform: translateY(34px); }
+  .echange b { display: block; font-size: 20px; font-variation-settings: "wdth" 75; font-weight: 900; margin-bottom: 6px; }
+  .echange span { font-size: 15px; color: var(--sur-table-doux); line-height: 1.4; display: block; }
+  .echange li::before { content: counter(passe); position: absolute; top: -18px; right: 12px; width: 30px; height: 30px; border-radius: 50%; background: var(--balle); color: #000; font-weight: 900; display: grid; place-items: center; font-size: 15px; }
+  .message { margin: 76px 0 0; font-size: clamp(24px, 3vw, 34px); font-weight: 800; font-variation-settings: "wdth" 80; line-height: 1.15; max-width: 28ch; }
+  @media (max-width: 900px) { .echange { grid-template-columns: 1fr 1fr; } .echange li:nth-child(even) { transform: translateY(24px); } }
+
+  /* Parcours : la balle fait l'échange de gauche à droite en descendant */
+  .piste { position: relative; max-width: 900px; margin: 0 auto; }
+  .piste::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 4px; transform: translateX(-50%); background: var(--table); }
+  .balle { position: absolute; z-index: 2; width: 28px; height: 28px; border-radius: 50%; top: calc(var(--p, 0) * (100% - 28px)); left: calc(50% - 14px + var(--x, 0) * 70px);
+    background: radial-gradient(circle at 35% 30%, #fff 0 16%, var(--balle) 62%); box-shadow: 0 8px 12px -6px rgba(0,0,0,.45); }
+  .etape { position: relative; width: calc(50% - 50px); padding: 0 0 46px; }
+  .etape:nth-of-type(odd) { margin-right: auto; text-align: right; }
+  .etape:nth-of-type(even) { margin-left: auto; }
+  .date { font-weight: 900; font-variation-settings: "wdth" 66; font-size: 30px; color: var(--rouge-texte); line-height: 1; }
+  .etape h3 { margin: 6px 0 2px; font-size: 21px; line-height: 1.25; }
+  .etape p { margin: 0; color: var(--doux); }
+  @media (max-width: 700px) {
+    .piste::before { left: 12px; }
+    .balle { left: calc(-2px + var(--x, 0) * 8px); }
+    .etape, .etape:nth-of-type(odd), .etape:nth-of-type(even) { width: auto; margin: 0 0 0 48px; text-align: left; }
+  }
+
+  /* Hors du code : photo et tableau de marque */
+  .hors { display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: center; }
+  .hors img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; border-radius: 6px; border: 6px solid var(--ligne); }
+  .marquoir { display: grid; gap: 14px; }
+  .chiffre { display: flex; align-items: center; gap: 18px; }
+  .volets { display: flex; gap: 4px; }
+  .volets span { width: clamp(46px, 6vw, 64px); height: clamp(68px, 9vw, 92px); background: var(--noir); color: #fff; display: grid; place-items: center; font: 900 clamp(44px, 6vw, 66px)/1 "Archivo"; font-variation-settings: "wdth" 70; border-radius: 6px; position: relative; }
+  .volets span::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 2px; background: var(--salle); }
+  .chiffre p { margin: 0; font-weight: 700; line-height: 1.2; }
+  .chiffre p small { display: block; color: var(--doux); font-weight: 400; font-size: 15px; }
+  .passions { margin-top: 18px; color: var(--doux); }
+  .passions b { color: var(--texte); }
+  @media (max-width: 760px) { .hors { grid-template-columns: 1fr; } }
+
+  /* Contact */
+  .contact { background: var(--table); color: var(--sur-table); border: 6px solid var(--ligne); border-radius: 6px; padding: clamp(24px, 5vw, 50px); display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 40px; }
+  .contact a { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 16px 0; border-bottom: 2px solid rgba(255,255,255,.35); text-decoration: none; font-weight: 700; font-size: 19px; }
+  .contact a span { font-weight: 400; color: var(--sur-table-doux); font-size: 16px; }
+  .contact a:hover { color: var(--balle); }
+  @media (max-width: 700px) { .contact { grid-template-columns: 1fr; } }
+  footer { padding: 30px 0 60px; color: var(--doux); font-size: 14px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .balle-accueil { animation: none; }
+    .carte-interieur, .btn { transition: none; }
+  }
+</style>
+</head>
+<body>
+<header class="entete">
+  <div class="cadre">
+    <a class="marque" href="#accueil"><i aria-hidden="true"></i>Gwendoline Dardari</a>
+    <nav class="menu" aria-label="Sections"><a href="#projets">Projets</a><a href="#ia">Spécialité IA</a><a href="#parcours">Parcours</a><a href="#hors">Hors du code</a><a href="#contact">Contact</a></nav>
+    <button class="outil" aria-label="Langue : français. Passer en anglais"><b>FR</b> / EN</button>
+    <button class="outil" data-theme-toggle aria-label="Changer de thème">Thème</button>
+  </div>
+</header>
+
+<main class="cadre">
+  <section class="accueil" id="accueil">
+    <div class="table">
+      <div class="moitie">
+        <h1 class="titre">Gwendoline Dardari</h1>
+        <p class="accroche">Je code des applis, et les agents IA qui m'aident à les coder.</p>
+        <p class="situation"><span>Développeuse DevOps en alternance chez M-Energies</span><span>En mastère au CESI</span></p>
+        <div class="actions"><a class="btn btn-rouge" href="#projets">Voir mes projets</a><a class="btn btn-blanc" href="#contact">Me contacter</a></div>
+      </div>
+      <figure class="portrait"><img src="img/portrait.jpg" alt="Portrait de Gwendoline"></figure>
+      <div class="filet" aria-hidden="true"></div>
+      <div class="balle-accueil" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <section id="projets">
+    <h2 class="titre">Projets</h2>
+    <p class="chapeau">Chaque raquette a deux faces. Clique pour voir l'autre : ce que fait l'appli, et où la voir.</p>
+    <div class="raquettes">
+      <article class="carte"><div class="carte-interieur">
+        <button class="face face-avant" aria-label="Retourner la carte Platine"><span class="indice">clique pour retourner</span><span class="nom">Platine</span><span class="type">Appli de musique</span></button>
+        <div class="face face-arriere"><h3>Platine</h3><p>Une appli de musique installable sur téléphone, sans pub, qui marche même hors connexion.</p><div class="techno">React, Node.js, PostgreSQL</div><div class="liens"><a href="https://platine.gwendo.fr">Voir en ligne</a><button class="retour">Retourner</button></div></div>
+      </div></article>
+      <article class="carte"><div class="carte-interieur">
+        <button class="face face-avant" aria-label="Retourner la carte Mijote"><span class="indice">clique pour retourner</span><span class="nom">Mijote</span><span class="type">Cuisine et calories</span></button>
+        <div class="face face-arriere"><h3>Mijote</h3><p>Recettes, calories, planning de la semaine et liste de courses, pensé pour le téléphone.</p><div class="techno">React, Node.js, PostgreSQL</div><div class="liens"><a href="https://mijote.gwendo.fr">Voir en ligne</a><button class="retour">Retourner</button></div></div>
+      </div></article>
+      <article class="carte"><div class="carte-interieur">
+        <button class="face face-avant" aria-label="Retourner la carte ia-kit"><span class="indice">clique pour retourner</span><span class="nom">ia-kit</span><span class="type">Mon équipe d'agents IA</span></button>
+        <div class="face face-arriere"><h3>ia-kit</h3><p>Chef de projet, base, back, front, design, audit : les agents qui m'aident à construire mes applis.</p><div class="techno">Claude Code, agents, skills</div><div class="liens"><a href="https://github.com/Gwendo8/ia">Voir le code</a><button class="retour">Retourner</button></div></div>
+      </div></article>
+      <article class="carte"><div class="carte-interieur">
+        <button class="face face-avant" aria-label="Retourner la carte SneakAI"><span class="indice">clique pour retourner</span><span class="nom">SneakAI</span><span class="type">Reconnaissance d'image</span></button>
+        <div class="face face-arriere"><h3>SneakAI</h3><p>Prends une chaussure en photo : l'appli reconnaît sa marque.</p><div class="techno">Reconnaissance d'image</div><div class="liens"><a href="#">Voir le code</a><button class="retour">Retourner</button></div></div>
+      </div></article>
+    </div>
+    <div class="autres">
+      <h3 class="titre">Autres projets</h3>
+      <a href="#"><b>ReuniGo</b><span>Gestion de réunions, créée chez Saint-Gobain</span></a>
+      <a href="#"><b>AnimeDeck</b><span>Appli mobile pour gérer ses cartes d'animés</span></a>
+      <a href="#"><b>Bubble Up</b><span>Un petit jeu où l'on éclate des bulles</span></a>
+      <a href="#"><b>Piano</b><span>Une appli pour jouer du piano</span></a>
+    </div>
+  </section>
+
+  <section id="ia">
+    <h2 class="titre">Ma spécialité IA</h2>
+    <p class="chapeau">Une équipe d'agents IA que j'ai construite. Chaque agent renvoie la balle au suivant, dans cet ordre.</p>
+    <ol class="echange">
+      <li><b>Chef de projet</b><span>Cadre le besoin et distribue le travail.</span></li>
+      <li><b>Base de données</b><span>Dessine le schéma, crée les tables.</span></li>
+      <li><b>Design</b><span>Cherche l'inspiration, propose les styles.</span></li>
+      <li><b>Back</b><span>Écrit l'API et ses tests.</span></li>
+      <li><b>Front</b><span>Construit les écrans.</span></li>
+      <li><b>Auditeur</b><span>Relit tout : sécurité, qualité, accessibilité.</span></li>
+    </ol>
+    <p class="message">L'IA va vite. C'est moi qui fixe la méthode et qui vérifie le résultat.</p>
+  </section>
+
+  <section id="parcours">
+    <h2 class="titre">Parcours</h2>
+    <p class="chapeau">Du plus récent au plus ancien. Fais défiler : la balle suit.</p>
+    <div class="piste" data-piste>
+      <div class="balle" aria-hidden="true"></div>
+      <div class="etape"><div class="date">Depuis mars 2026</div><h3>Développeuse DevOps en alternance, M-Energies</h3></div>
+      <div class="etape"><div class="date">2025 à 2027</div><h3>Mastère Manager en architecture et applications logicielles des SI, CESI</h3></div>
+      <div class="etape"><div class="date">2024, 1 an</div><h3>Développeuse web en alternance, Saint-Gobain</h3></div>
+      <div class="etape"><div class="date">2024, 2 mois</div><h3>Stage développeuse logiciel, VAD Concept</h3><p>Pour France Télévisions</p></div>
+      <div class="etape"><div class="date">2022, 11 mois</div><h3>Technicienne support, Département de la Moselle</h3></div>
+    </div>
+  </section>
+
+  <section id="hors">
+    <h2 class="titre">Hors du code</h2>
+    <div class="hors">
+      <img src="img/ping.jpg" alt="Gwendoline au service pendant un match de tennis de table">
+      <div>
+        <div class="marquoir" aria-label="1653 points, 280e française au classement féminin">
+          <div class="chiffre"><div class="volets" aria-hidden="true"><span>1</span><span>6</span><span>5</span><span>3</span></div><p>points<small>classement officiel</small></p></div>
+          <div class="chiffre"><div class="volets" aria-hidden="true"><span>2</span><span>8</span><span>0</span></div><p>e française<small>classement féminin</small></p></div>
+        </div>
+        <p class="passions">En compétition avec l'ESC Faulquemont. Le reste du temps : <b>animés</b> et <b>jeux vidéo</b>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2 class="titre">Contact</h2>
+    <div class="contact">
+      <a href="#">adresse@gmail.com<span>E-mail</span></a>
+      <a href="#">06 00 00 00 00<span>Téléphone</span></a>
+      <a href="#">Gwendoline Dardari<span>LinkedIn</span></a>
+      <a href="https://github.com/Gwendo8">Gwendo8<span>GitHub</span></a>
+    </div>
+  </section>
+  <footer>Variante B · Table de ping</footer>
+</main>
+
+<script>
+  const racine = document.documentElement;
+  racine.dataset.theme = new URLSearchParams(location.search).get('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  document.querySelector('[data-theme-toggle]').onclick = () => { racine.dataset.theme = racine.dataset.theme === 'dark' ? 'light' : 'dark'; };
+  document.querySelectorAll('.carte').forEach(carte => {
+    carte.querySelector('.face-avant').onclick = () => { carte.classList.add('retournee'); carte.querySelector('.retour').focus({ preventScroll: true }); };
+    carte.querySelector('.retour').onclick = () => { carte.classList.remove('retournee'); carte.querySelector('.face-avant').focus({ preventScroll: true }); };
+  });
+  // Balle : descend avec le défilement et va de gauche à droite, comme un échange.
+  const piste = document.querySelector('[data-piste]');
+  const suivre = () => {
+    const b = piste.getBoundingClientRect();
+    const p = Math.min(1, Math.max(0, (innerHeight * .55 - b.top) / b.height));
+    piste.style.setProperty('--p', p.toFixed(3));
+    piste.style.setProperty('--x', Math.sin(p * Math.PI * 5).toFixed(3));
+  };
+  addEventListener('scroll', suivre, { passive: true }); addEventListener('resize', suivre); suivre();
+</script>
+</body>
+</html>

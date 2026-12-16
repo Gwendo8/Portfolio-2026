@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C · Manga — Gwendoline Dardari</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  /* Variante C : une planche de manga. Cases à bords épais, trame de points,
+     traits de vitesse, bulles, un rose vif et un jaune d'impact. */
+  :root {
+    --page: #ffffff; --encre: #000000; --doux: #3d3d3d; --trame: rgba(0, 0, 0, .16);
+    --rose: #e8185a; --rose-texte: #c8104b; --jaune: #ffd60a; --sur-rose: #ffffff; --case: #ffffff;
+  }
+  [data-theme="dark"] {
+    --page: #000000; --encre: #ffffff; --doux: #c9c9c9; --trame: rgba(255, 255, 255, .16);
+    --rose: #ff3d7a; --rose-texte: #ff6b9a; --jaune: #ffd60a; --sur-rose: #000000; --case: #000000;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--page); color: var(--encre); font: 400 17px/1.6 "Zen Kaku Gothic New", sans-serif; }
+  a { color: inherit; }
+  :focus-visible { outline: 4px solid var(--rose); outline-offset: 3px; }
+  .planche { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+  .gros { font-family: "Dela Gothic One", sans-serif; font-weight: 400; line-height: .95; letter-spacing: -.01em; }
+  .case { position: relative; background: var(--case); border: 4px solid var(--encre); overflow: hidden; }
+  .trame { background-image: radial-gradient(var(--trame) 1.6px, transparent 1.8px); background-size: 9px 9px; }
+  .vitesse { background: repeating-conic-gradient(from 0deg at 50% 50%, var(--trame) 0 1.2deg, transparent 1.2deg 6deg); }
+  .bulle { position: relative; background: var(--case); border: 3px solid var(--encre); border-radius: 50% / 46%; padding: 22px 30px; text-align: center; font-weight: 700; }
+  .bulle::after { content: ""; position: absolute; bottom: -22px; left: 26%; width: 30px; height: 26px; background: var(--case); border-right: 3px solid var(--encre); border-bottom: 3px solid var(--encre); transform: skewX(-35deg) rotate(12deg); }
+
+  /* En-tête */
+  .entete { position: sticky; top: 0; z-index: 5; background: var(--page); border-bottom: 4px solid var(--encre); }
+  .entete .planche { display: flex; align-items: center; gap: 16px; min-height: 58px; }
+  .marque { font-family: "Dela Gothic One"; font-size: 22px; text-decoration: none; margin-right: auto; }
+  .menu { display: flex; gap: 18px; }
+  .menu a { text-decoration: none; font-weight: 700; font-size: 15px; }
+  .menu a:hover { color: var(--rose-texte); }
+  .outil { font: 900 14px/1 "Zen Kaku Gothic New"; background: var(--page); color: var(--encre); border: 3px solid var(--encre); padding: 6px 10px; cursor: pointer; box-shadow: 3px 3px 0 var(--encre); }
+  .outil b { color: var(--rose-texte); }
+  @media (max-width: 880px) { .menu { display: none; } }
+
+  section { padding: 64px 0; }
+  h2 { font-size: clamp(40px, 7vw, 76px); margin: 0 0 12px; }
+  .chapeau { color: var(--doux); max-width: 56ch; margin: 0 0 32px; }
+
+  /* Accueil : une planche de trois cases */
+  .accueil { display: grid; grid-template-columns: 1.35fr 1fr; grid-template-rows: auto auto; gap: 12px; padding-top: 28px; }
+  .case-nom { grid-row: span 2; padding: clamp(24px, 5vw, 52px); display: flex; flex-direction: column; justify-content: flex-end; min-height: 520px; }
+  .case-nom h1 { font-size: clamp(56px, 9.5vw, 124px); margin: 0 0 24px; position: relative; }
+  .case-nom h1 span { display: block; }
+  .case-nom h1 span:last-child { color: var(--rose); -webkit-text-stroke: 0; }
+  .situation { margin: 0 0 28px; font-weight: 700; }
+  .situation span { display: inline-block; background: var(--encre); color: var(--page); padding: 2px 10px; margin: 0 6px 6px 0; }
+  .actions { display: flex; flex-wrap: wrap; gap: 14px; }
+  .btn { font: 900 17px/1 "Zen Kaku Gothic New"; padding: 15px 22px; border: 3px solid var(--encre); text-decoration: none; box-shadow: 5px 5px 0 var(--encre); transition: transform .12s, box-shadow .12s; }
+  .btn:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--encre); }
+  .btn-rose { background: var(--rose); color: var(--sur-rose); }
+  .btn-blanc { background: var(--case); color: var(--encre); }
+  .case-portrait { min-height: 330px; transform: rotate(1deg); }
+  .case-portrait img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; filter: grayscale(1) contrast(1.15); }
+  .case-portrait::after { content: ""; position: absolute; inset: 0; background-image: radial-gradient(rgba(0,0,0,.22) 1.3px, transparent 1.5px); background-size: 6px 6px; mix-blend-mode: multiply; }
+  .case-bulle { display: grid; place-items: center; padding: 26px 22px 40px; }
+  .case-bulle .bulle { font-size: clamp(19px, 2.1vw, 23px); line-height: 1.35; max-width: 23ch; }
+  @media (max-width: 760px) {
+    .accueil { grid-template-columns: 1fr; }
+    .case-nom { grid-row: auto; min-height: 0; }
+    .case-portrait { min-height: 280px; order: -1; }
+  }
+
+  /* Projets : des cases qui se retournent */
+  .cases-projets { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+  .carte { perspective: 1200px; height: 340px; }
+  .carte-interieur { position: relative; height: 100%; transition: transform .5s cubic-bezier(.5, 1.6, .5, 1); transform-style: preserve-3d; }
+  .carte.retournee .carte-interieur { transform: rotateY(180deg); }
+  .face { position: absolute; inset: 0; backface-visibility: hidden; border: 4px solid var(--encre); background-color: var(--case); color: var(--encre); padding: 22px; display: flex; flex-direction: column; font: inherit; text-align: left; transition: visibility 0s .25s; }
+  .face-avant { cursor: pointer; justify-content: flex-end; }
+  .face-avant .nom { font-family: "Dela Gothic One"; font-size: 46px; line-height: .95; position: relative; }
+  .face-avant .type { font-weight: 700; position: relative; }
+  .face-avant .onomatopee { position: absolute; top: 18px; right: 18px; font-family: "Dela Gothic One"; font-size: 30px; color: var(--rose); transform: rotate(10deg); }
+  .face-arriere { transform: rotateY(180deg); }
+  .face-arriere .bulle { font-weight: 400; font-size: 15px; line-height: 1.45; padding: 18px 20px; margin-bottom: 30px; border-radius: 28px; }
+  .face-arriere h3 { font-family: "Dela Gothic One"; font-weight: 400; font-size: 26px; margin: 0 0 12px; }
+  .techno { font-weight: 700; font-size: 14px; margin-bottom: auto; }
+  .liens { display: flex; align-items: center; gap: 14px; }
+  .liens a { font-weight: 900; color: var(--rose-texte); }
+  .retour { margin-left: auto; background: none; border: 0; color: var(--encre); font: 700 14px "Zen Kaku Gothic New"; text-decoration: underline; cursor: pointer; }
+  .carte:not(.retournee) .face-arriere, .carte.retournee .face-avant { visibility: hidden; }
+  .autres { margin-top: 12px; border: 4px solid var(--encre); padding: 22px 24px; }
+  .autres h3 { font-family: "Dela Gothic One"; font-weight: 400; font-size: 26px; margin: 0 0 8px; }
+  .autres ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 4px 28px; }
+  .autres li { padding: 8px 0; }
+  .autres a { font-weight: 900; }
+  .autres span { display: block; color: var(--doux); font-size: 15px; }
+
+  /* Spécialité IA : un strip de six cases */
+  .strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .strip .case { padding: 20px 18px; min-height: 170px; display: flex; flex-direction: column; justify-content: space-between; }
+  .strip .case:nth-child(1) { background: var(--rose); color: var(--sur-rose); }
+  .strip b { font-family: "Dela Gothic One"; font-weight: 400; font-size: 24px; line-height: 1; }
+  .strip .dit { font-size: 16px; line-height: 1.4; border-top: 3px solid currentColor; padding-top: 10px; margin-top: 18px; }
+  .message { margin: 34px 0 0; font-family: "Dela Gothic One"; font-size: clamp(24px, 3.3vw, 38px); line-height: 1.15; max-width: 26ch; }
+  .message mark { background: var(--jaune); color: #000; padding: 0 .15em; }
+  @media (max-width: 760px) { .strip { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 420px) { .strip { grid-template-columns: 1fr; } }
+
+  /* Parcours : la balle descend dans la gouttière entre les cases */
+  .chapitres { position: relative; display: grid; grid-template-columns: 1fr 1fr; column-gap: 56px; row-gap: 14px; }
+  .goutte { position: absolute; left: 50%; top: 0; bottom: 0; width: 0; }
+  .balle { position: absolute; left: -15px; top: calc(var(--p, 0) * (100% - 30px)); width: 30px; height: 30px; border-radius: 50%; background: #fff; border: 3px solid #000; box-shadow: 0 0 0 5px var(--page); }
+  .balle::before, .balle::after { content: ""; position: absolute; width: 22px; height: 3px; background: var(--encre); right: 34px; top: 4px; box-shadow: -8px 8px 0 var(--encre), 0 16px 0 var(--encre); opacity: var(--vite, 0); }
+  .etape { padding: 18px 20px; }
+  .etape:nth-of-type(even) { transform: translateY(70px); }
+  .date { font-family: "Dela Gothic One"; color: var(--rose-texte); font-size: 22px; line-height: 1.1; }
+  .etape h3 { margin: 6px 0 2px; font-size: 19px; line-height: 1.3; font-weight: 900; }
+  .etape p { margin: 0; color: var(--doux); }
+  .fin-chapitres { height: 70px; }
+  @media (max-width: 700px) {
+    .chapitres { grid-template-columns: 1fr; padding-left: 40px; }
+    .goutte { left: 14px; }
+    .etape:nth-of-type(even) { transform: none; }
+    .fin-chapitres { display: none; }
+  }
+
+  /* Hors du code */
+  .hors { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .case-ping { min-height: 460px; }
+  .case-ping img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.2); }
+  .case-ping::after { content: ""; position: absolute; inset: 0; background-image: radial-gradient(rgba(0,0,0,.2) 1.3px, transparent 1.5px); background-size: 6px 6px; }
+  .case-impact { display: grid; place-items: center; padding: 30px; text-align: center; }
+  .impact { background: var(--jaune); color: #000; padding: 60px 50px; clip-path: polygon(50% 0, 61% 16%, 79% 6%, 78% 27%, 100% 30%, 85% 47%, 98% 66%, 77% 68%, 80% 92%, 60% 80%, 49% 100%, 39% 80%, 19% 93%, 21% 69%, 0 66%, 14% 48%, 1% 29%, 22% 27%, 21% 5%, 39% 17%); }
+  .impact .gros { font-size: clamp(54px, 8vw, 92px); display: block; }
+  .impact span { font-weight: 900; font-size: 18px; }
+  .case-impact p { margin: 22px 0 0; font-weight: 700; font-size: 18px; }
+  .gouts { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; padding: 18px 22px; }
+  .gouts b { font-family: "Dela Gothic One"; font-weight: 400; font-size: 22px; }
+  .gouts span { border: 3px solid var(--encre); padding: 4px 14px; font-weight: 900; }
+  @media (max-width: 760px) { .hors { grid-template-columns: 1fr; } .case-ping { min-height: 340px; } }
+
+  /* Contact : dernière case du chapitre */
+  .derniere { padding: clamp(24px, 5vw, 48px); display: grid; grid-template-columns: 1fr 1fr; gap: 26px; align-items: center; }
+  .derniere h2 { margin: 0; }
+  .contact { list-style: none; margin: 0; padding: 0; }
+  .contact li { border-bottom: 3px solid var(--encre); }
+  .contact a { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; padding: 13px 0; text-decoration: none; font-weight: 900; font-size: 18px; }
+  .contact a span { font-weight: 400; color: var(--doux); }
+  .contact a:hover { color: var(--rose-texte); }
+  .a-suivre { text-align: right; font-family: "Dela Gothic One"; margin: 14px 0 0; font-size: 20px; }
+  @media (max-width: 700px) { .derniere { grid-template-columns: 1fr; } }
+  footer { padding: 30px 0 60px; color: var(--doux); font-size: 14px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .carte-interieur, .btn { transition: none; }
+  }
+</style>
+</head>
+<body>
+<header class="entete">
+  <div class="planche">
+    <a class="marque" href="#accueil">Gwendoline Dardari</a>
+    <nav class="menu" aria-label="Sections"><a href="#projets">Projets</a><a href="#ia">Spécialité IA</a><a href="#parcours">Parcours</a><a href="#hors">Hors du code</a><a href="#contact">Contact</a></nav>
+    <button class="outil" aria-label="Langue : français. Passer en anglais"><b>FR</b> / EN</button>
+    <button class="outil" data-theme-toggle aria-label="Changer de thème">Thème</button>
+  </div>
+</header>
+
+<main class="planche">
+  <section class="accueil" id="accueil">
+    <div class="case case-nom vitesse">
+      <h1 class="gros"><span>Gwendoline</span><span>Dardari</span></h1>
+      <p class="situation"><span>Développeuse DevOps en alternance chez M-Energies</span><span>En mastère au CESI</span></p>
+      <div class="actions"><a class="btn btn-rose" href="#projets">Voir mes projets</a><a class="btn btn-blanc" href="#contact">Me contacter</a></div>
+    </div>
+    <figure class="case case-portrait" style="margin:0"><img src="img/portrait.jpg" alt="Portrait de Gwendoline"></figure>
+    <div class="case case-bulle trame"><p class="bulle">Je code des applis, et les agents IA qui m'aident à les coder.</p></div>
+  </section>
+
+  <section id="projets">
+    <h2 class="gros">Projets</h2>
+    <p class="chapeau">Clique sur une case pour la retourner : derrière, ce que fait l'appli et où la voir.</p>
+    <div class="cases-projets">
+      <article class="carte"><div class="carte-interieur">
+        <button class="face face-avant trame" aria-label="Retourner la carte Platine"><span class="onomatopee" aria-hidden="true">♪♪</span><span class="nom">Platine</span><span class="type">Appli de musique</span></button>
+        <div class="face face-arriere"><h3>Platine</h3><p class="bulle">Une appli de musique installable sur téléphone, sans pub, qui marche même hors connexion.</p><div class="techno">React, Node.js, PostgreSQL</div><div class="liens"><a href="https://platine.gwendo.fr">Voir en ligne</a><button class="retour">Retourner</button></div></div>
+      </div></article>
+      <article class="carte"><div class="carte-interieur">
+        <button class="face face-avant vitesse" aria-label="Retourner la carte Mijote"><span class="onomatopee" aria-hidden="true">Miam</span><span class="nom">Mijote</span><span class="type">Cuisine et calories</span></button>
+        <div class="face face-arriere"><h3>Mijote</h3><p class="bulle">Recettes, calories, planning de la semaine et liste de courses, pensé pour le téléphone.</p><div class="techno">React, Node.js, PostgreSQL</div><div class="liens"><a href="https://mijote.gwendo.fr">Voir en ligne</a><button class="retour">Retourner</button></div></div>
+      </div></article>
+      <article class="carte"><div class="carte-interieur">
+        <button class="face face-avant trame" aria-label="Retourner la carte ia-kit"><span class="onomatopee" aria-hidden="true">Bzz</span><span class="nom">ia-kit</span><span class="type">Mon équipe d'agents IA</span></button>
+        <div class="face face-arriere"><h3>ia-kit</h3><p class="bulle">Chef de projet, base, back, front, design, audit : les agents qui m'aident à construire mes applis.</p><div class="techno">Claude Code, agents, skills</div><div class="liens"><a href="https://github.com/Gwendo8/ia">Voir le code</a><button class="retour">Retourner</button></div></div>
+      </div></article>
+      <article class="carte"><div class="carte-interieur">
+        <button class="face face-avant vitesse" aria-label="Retourner la carte SneakAI"><span class="onomatopee" aria-hidden="true">Clic</span><span class="nom">SneakAI</span><span class="type">Reconnaissance d'image</span></button>
+        <div class="face face-arriere"><h3>SneakAI</h3><p class="bulle">Prends une chaussure en photo : l'appli reconnaît sa marque.</p><div class="techno">Reconnaissance d'image</div><div class="liens"><a href="#">Voir le code</a><button class="retour">Retourner</button></div></div>
+      </div></article>
+    </div>
+    <div class="autres">
+      <h3>Autres projets</h3>
+      <ul>
+        <li><a href="#">ReuniGo</a><span>Gestion de réunions, créée chez Saint-Gobain</span></li>
+        <li><a href="#">AnimeDeck</a><span>Appli mobile pour gérer ses cartes d'animés</span></li>
+        <li><a href="#">Bubble Up</a><span>Un petit jeu où l'on éclate des bulles</span></li>
+        <li><a href="#">Piano</a><span>Une appli pour jouer du piano</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="ia">
+    <h2 class="gros">Ma spécialité IA</h2>
+    <p class="chapeau">Mon équipe d'agents IA. Chacun a son rôle, et c'est moi qui écris le scénario.</p>
+    <div class="strip">
+      <div class="case"><b>Chef de projet</b><p class="dit">Cadre le besoin et distribue le travail.</p></div>
+      <div class="case trame"><b>Base de données</b><p class="dit">Dessine le schéma, crée les tables.</p></div>
+      <div class="case"><b>Design</b><p class="dit">Cherche l'inspiration, propose les styles.</p></div>
+      <div class="case"><b>Back</b><p class="dit">Écrit l'API et ses tests.</p></div>
+      <div class="case vitesse"><b>Front</b><p class="dit">Construit les écrans.</p></div>
+      <div class="case"><b>Auditeur</b><p class="dit">Relit tout : sécurité, qualité, accessibilité.</p></div>
+    </div>
+    <p class="message">L'IA va vite. <mark>C'est moi qui fixe la méthode</mark> et qui vérifie le résultat.</p>
+  </section>
+
+  <section id="parcours">
+    <h2 class="gros">Parcours</h2>
+    <p class="chapeau">Du plus récent au plus ancien. La balle descend dans la gouttière.</p>
+    <div class="chapitres" data-piste>
+      <div class="goutte" aria-hidden="true"><div class="balle"></div></div>
+      <div class="case etape"><div class="date">Depuis mars 2026</div><h3>Développeuse DevOps en alternance, M-Energies</h3></div>
+      <div class="case etape"><div class="date">2025 à 2027</div><h3>Mastère Manager en architecture et applications logicielles des SI, CESI</h3></div>
+      <div class="case etape"><div class="date">2024, 1 an</div><h3>Développeuse web en alternance, Saint-Gobain</h3></div>
+      <div class="case etape"><div class="date">2024, 2 mois</div><h3>Stage développeuse logiciel, VAD Concept</h3><p>Pour France Télévisions</p></div>
+      <div class="case etape"><div class="date">2022, 11 mois</div><h3>Technicienne support, Département de la Moselle</h3></div>
+      <div class="fin-chapitres"></div>
+    </div>
+  </section>
+
+  <section id="hors">
+    <h2 class="gros">Hors du code</h2>
+    <div class="hors">
+      <figure class="case case-ping" style="margin:0"><img src="img/ping.jpg" alt="Gwendoline au service pendant un match de tennis de table"></figure>
+      <div class="case case-impact vitesse">
+        <div class="impact"><span class="gros">1653</span><span>points</span></div>
+        <p>280e française au classement féminin, avec l'ESC Faulquemont.</p>
+      </div>
+      <div class="case gouts"><b>Et aussi</b><span>Animés</span><span>Jeux vidéo</span></div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="case derniere trame">
+      <h2 class="gros">On en parle ?</h2>
+      <ul class="contact">
+        <li><a href="#">adresse@gmail.com<span>E-mail</span></a></li>
+        <li><a href="#">06 00 00 00 00<span>Téléphone</span></a></li>
+        <li><a href="#">Gwendoline Dardari<span>LinkedIn</span></a></li>
+        <li><a href="https://github.com/Gwendo8">Gwendo8<span>GitHub</span></a></li>
+      </ul>
+    </div>
+    <p class="a-suivre">À suivre…</p>
+  </section>
+  <footer>Variante C · Manga</footer>
+</main>
+
+<script>
+  const racine = document.documentElement;
+  racine.dataset.theme = new URLSearchParams(location.search).get('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  document.querySelector('[data-theme-toggle]').onclick = () => { racine.dataset.theme = racine.dataset.theme === 'dark' ? 'light' : 'dark'; };
+  document.querySelectorAll('.carte').forEach(carte => {
+    carte.querySelector('.face-avant').onclick = () => { carte.classList.add('retournee'); carte.querySelector('.retour').focus({ preventScroll: true }); };
+    carte.querySelector('.retour').onclick = () => { carte.classList.remove('retournee'); carte.querySelector('.face-avant').focus({ preventScroll: true }); };
+  });
+  // Balle : suit le défilement ; des traits de vitesse apparaissent quand on défile vite.
+  const piste = document.querySelector('[data-piste]');
+  let avant = scrollY, minuterie;
+  const suivre = () => {
+    const b = piste.getBoundingClientRect();
+    const p = Math.min(1, Math.max(0, (innerHeight * .55 - b.top) / b.height));
+    piste.style.setProperty('--p', p.toFixed(3));
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      piste.style.setProperty('--vite', Math.min(1, Math.abs(scrollY - avant) / 40).toFixed(2));
+      clearTimeout(minuterie); minuterie = setTimeout(() => piste.style.setProperty('--vite', 0), 120);
+    }
+    avant = scrollY;
+  };
+  addEventListener('scroll', suivre, { passive: true }); addEventListener('resize', suivre); suivre();
+</script>
+</body>
+</html>

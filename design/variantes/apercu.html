@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aperçu des variantes — portfolio</title>
+<style>
+  /* Page outil : affiche chaque variante en téléphone et en ordinateur, côte à côte. */
+  body { margin: 0; font: 15px/1.4 system-ui, sans-serif; background: #e6e8ec; color: #1c1f26; }
+  header { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; padding: 12px 20px; background: #fff; border-bottom: 1px solid #cfd3da; position: sticky; top: 0; z-index: 2; }
+  header strong { margin-right: 8px; }
+  .group { display: flex; gap: 4px; flex-wrap: wrap; }
+  button { font: inherit; padding: 6px 12px; border: 1px solid #b9bec8; background: #fff; border-radius: 6px; cursor: pointer; }
+  button[aria-pressed="true"] { background: #1c1f26; color: #fff; border-color: #1c1f26; }
+  main { display: flex; gap: 28px; padding: 24px 20px; align-items: flex-start; overflow-x: auto; }
+  figure { margin: 0; flex: none; }
+  figcaption { font-size: 13px; color: #555b66; margin-bottom: 6px; }
+  .phone iframe { box-sizing: border-box; width: var(--w, 395px); height: 760px; border: 10px solid #1c1f26; border-radius: 28px; background: #fff; }
+  .desk { --s: .62; }
+  .desk .frame { width: calc(1280px * var(--s)); height: calc(820px * var(--s)); overflow: hidden; border: 1px solid #b9bec8; border-radius: 8px; background: #fff; }
+  .desk iframe { width: 1280px; height: 820px; border: 0; transform: scale(var(--s)); transform-origin: 0 0; }
+  a { color: inherit; }
+</style>
+</head>
+<body>
+<header>
+  <strong>Variantes</strong>
+  <div class="group" id="variantes"></div>
+  <div class="group" id="themes">
+    <button data-theme="light" aria-pressed="true">Clair</button>
+    <button data-theme="dark" aria-pressed="false">Sombre</button>
+  </div>
+  <div class="group" id="largeurs">
+    <button data-w="375" aria-pressed="true">Téléphone 375</button>
+    <button data-w="320" aria-pressed="false">Téléphone 320</button>
+  </div>
+  <a id="ouvrir" href="#" target="_blank">Ouvrir seule</a>
+</header>
+<main>
+  <figure class="phone"><figcaption>Téléphone</figcaption><iframe id="tel" title="Version téléphone"></iframe></figure>
+  <figure class="desk"><figcaption>Ordinateur (1280 px, réduit)</figcaption><div class="frame"><iframe id="ordi" title="Version ordinateur"></iframe></div></figure>
+</main>
+<script>
+  const variantes = [
+    ['a-carnet', 'A · Carnet de match'],
+    ['b-table', 'B · Table de ping'],
+    ['c-manga', 'C · Manga'],
+    ['d-jeu', 'D · Écran de jeu'],
+    ['e-autocollants', 'E · Autocollants'],
+  ];
+  const etat = { v: location.hash.slice(1) || variantes[0][0], theme: 'light', w: 375 };
+  const zone = document.getElementById('variantes');
+  variantes.forEach(([id, nom]) => {
+    const b = document.createElement('button');
+    b.textContent = nom; b.dataset.v = id;
+    b.onclick = () => { etat.v = id; location.hash = id; maj(); };
+    zone.append(b);
+  });
+  document.querySelectorAll('#themes button').forEach(b => b.onclick = () => { etat.theme = b.dataset.theme; maj(); });
+  document.querySelectorAll('#largeurs button').forEach(b => b.onclick = () => { etat.w = +b.dataset.w; maj(); });
+  function maj() {
+    const url = `${etat.v}.html?theme=${etat.theme}`;
+    for (const id of ['tel', 'ordi']) {
+      const f = document.getElementById(id);
+      if (f.dataset.url !== url) { f.src = url; f.dataset.url = url; }
+    }
+    document.querySelector('.phone iframe').style.setProperty('--w', etat.w + 20 + 'px');
+    document.getElementById('ouvrir').href = url;
+    document.querySelectorAll('#variantes button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === etat.v));
+    document.querySelectorAll('#themes button').forEach(b => b.setAttribute('aria-pressed', b.dataset.theme === etat.theme));
+    document.querySelectorAll('#largeurs button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.w === etat.w));
+  }
+  maj();
+</script>
+</body>
+</html>

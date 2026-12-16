@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>D · Écran de jeu — Gwendoline Dardari</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600;700&family=Silkscreen&display=swap" rel="stylesheet">
+<style>
+  /* Variante D : l'écran d'un jeu vidéo. Fiche de personnage à l'accueil, inventaire
+     pour les projets, équipe pour les agents, carte des niveaux pour le parcours. */
+  :root {
+    --fond: #e6f2ff; --panneau: #ffffff; --contour: #14213d; --texte: #14213d; --doux: #4a5878;
+    --vert: #00a88f; --vert-texte: #00715f; --corail: #ff5a4e; --or: #ffc233; --emplacement: #d4e6fb;
+    --ombre: 0 6px 0 var(--contour);
+  }
+  [data-theme="dark"] {
+    --fond: #0d182b; --panneau: #16253f; --contour: #74e0cd; --texte: #eaf2ff; --doux: #a8b9d6;
+    --vert: #2fd3b4; --vert-texte: #5fe3c9; --corail: #ff7a70; --or: #ffcf5a; --emplacement: #1e3253;
+    --ombre: 0 6px 0 #081020;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--fond); color: var(--texte); font: 400 17px/1.55 "Chakra Petch", sans-serif;
+    background-image: linear-gradient(color-mix(in srgb, var(--contour) 6%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--contour) 6%, transparent) 1px, transparent 1px); background-size: 40px 40px; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--corail); outline-offset: 3px; }
+  .ecran { max-width: 1140px; margin: 0 auto; padding: 0 18px; }
+  .pixel { font-family: "Silkscreen", monospace; font-weight: 400; letter-spacing: .02em; }
+  .panneau { background: var(--panneau); border: 3px solid var(--contour); border-radius: 14px; box-shadow: var(--ombre); }
+
+  /* En-tête : barre de menu du jeu */
+  .entete { position: sticky; top: 0; z-index: 5; background: var(--panneau); border-bottom: 3px solid var(--contour); }
+  .entete .ecran { display: flex; align-items: center; gap: 14px; min-height: 60px; }
+  .marque { font-weight: 700; font-size: 20px; text-decoration: none; margin-right: auto; }
+  .menu { display: flex; gap: 6px; }
+  .menu a { text-decoration: none; font-weight: 600; font-size: 15px; padding: 6px 12px; border-radius: 8px; }
+  .menu a:hover { background: var(--emplacement); }
+  .outil { font: 700 14px/1 "Chakra Petch"; color: var(--texte); background: var(--emplacement); border: 2px solid var(--contour); border-radius: 8px; padding: 7px 10px; cursor: pointer; }
+  .outil b { color: var(--vert-texte); }
+  @media (max-width: 900px) { .menu { display: none; } }
+
+  section { padding: 70px 0; }
+  .titre-section { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; margin-bottom: 10px; }
+  .titre-section h2 { font-size: clamp(36px, 5.5vw, 60px); line-height: 1; margin: 0; font-weight: 700; }
+  .titre-section .pixel { color: var(--vert-texte); font-size: 15px; }
+  .chapeau { color: var(--doux); max-width: 56ch; margin: 0 0 32px; }
+
+  /* Accueil : fiche de personnage */
+  .fiche { display: grid; grid-template-columns: 340px 1fr; gap: 0; overflow: hidden; margin-top: 30px; }
+  .avatar { position: relative; margin: 0; background: var(--emplacement); border-right: 3px solid var(--contour); min-height: 460px; }
+  .avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; }
+  .avatar figcaption { position: absolute; left: 14px; bottom: 14px; background: var(--or); color: #14213d; border: 2px solid #14213d; border-radius: 6px; padding: 4px 10px; font-size: 13px; }
+  .infos { padding: clamp(22px, 4vw, 44px); display: flex; flex-direction: column; }
+  .infos h1 { font-size: clamp(44px, 6.5vw, 82px); line-height: .95; margin: 0 0 16px; font-weight: 700; letter-spacing: -.01em; }
+  .accroche { font-size: clamp(19px, 2vw, 23px); font-weight: 600; line-height: 1.35; margin: 0 0 22px; max-width: 30ch; }
+  .attributs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 0 0 28px; }
+  .attributs div { background: var(--emplacement); border-radius: 10px; padding: 10px 14px; }
+  .attributs dt { font-size: 13px; color: var(--doux); }
+  .attributs dd { margin: 0; font-weight: 700; line-height: 1.3; }
+  .actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: auto; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; font: 700 17px/1 "Chakra Petch"; padding: 14px 20px 14px 14px; border: 3px solid var(--contour); border-radius: 12px; text-decoration: none; box-shadow: 0 5px 0 var(--contour); transition: transform .1s, box-shadow .1s; }
+  .btn:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--contour); }
+  .btn kbd { font: 400 13px "Silkscreen"; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; border: 2px solid currentColor; }
+  .btn-vert { background: var(--vert); color: #06231e; }
+  .btn-neutre { background: var(--panneau); color: var(--texte); }
+  @media (max-width: 800px) {
+    .fiche { grid-template-columns: 1fr; }
+    .avatar { min-height: 300px; border-right: 0; border-bottom: 3px solid var(--contour); }
+  }
+  @media (max-width: 420px) { .attributs { grid-template-columns: 1fr; } }
+
+  /* Projets : inventaire, les objets se retournent */
+  .inventaire { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 20px; }
+  .carte { perspective: 1200px; height: 330px; }
+  .carte-interieur { position: relative; height: 100%; transition: transform .45s cubic-bezier(.4, 1.4, .5, 1); transform-style: preserve-3d; }
+  .carte.retournee .carte-interieur { transform: rotateY(180deg); }
+  .face { position: absolute; inset: 0; backface-visibility: hidden; background: var(--panneau); color: var(--texte); border: 3px solid var(--contour); border-radius: 14px; box-shadow: var(--ombre); padding: 16px; display: flex; flex-direction: column; font: inherit; text-align: left; transition: visibility 0s .22s; }
+  .face-avant { cursor: pointer; }
+  .objet { flex: 1; border-radius: 10px; background: var(--emplacement); display: grid; place-items: center; position: relative; }
+  .objet b { font-size: 40px; font-weight: 700; }
+  .rarete { position: absolute; top: 10px; left: 10px; font-size: 12px; padding: 3px 8px; border-radius: 6px; background: var(--or); color: #14213d; }
+  .face-avant .bas { display: flex; justify-content: space-between; align-items: baseline; padding-top: 12px; }
+  .face-avant .bas span { color: var(--doux); font-size: 15px; }
+  .face-avant .bas strong { font-size: 20px; }
+  .face-arriere { transform: rotateY(180deg); padding: 20px; }
+  .face-arriere h3 { margin: 0 0 8px; font-size: 24px; }
+  .face-arriere p { margin: 0 0 12px; font-size: 16px; line-height: 1.45; }
+  .techno { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: auto; }
+  .techno span { font-size: 13px; background: var(--emplacement); border-radius: 6px; padding: 3px 8px; }
+  .liens { display: flex; align-items: center; gap: 14px; }
+  .liens a { font-weight: 700; color: var(--vert-texte); }
+  .retour { margin-left: auto; background: none; border: 0; color: var(--doux); font: 600 14px "Chakra Petch"; text-decoration: underline; cursor: pointer; }
+  .carte:not(.retournee) .face-arriere, .carte.retournee .face-avant { visibility: hidden; }
+  .sac { margin-top: 34px; padding: 20px 22px; }
+  .sac h3 { margin: 0 0 12px; font-size: 22px; }
+  .sac ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+  .sac a { display: block; background: var(--emplacement); border-radius: 10px; padding: 10px 14px; text-decoration: none; }
+  .sac a:hover { outline: 2px solid var(--contour); }
+  .sac b { display: block; }
+  .sac span { font-size: 15px; color: var(--doux); }
+
+  /* Spécialité IA : l'équipe */
+  .equipe { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .membre { padding: 18px; display: grid; grid-template-columns: 54px 1fr; gap: 14px; align-items: start; }
+  .membre .initiale { width: 54px; height: 54px; border-radius: 12px; background: var(--emplacement); border: 2px solid var(--contour); display: grid; place-items: center; font: 400 20px "Silkscreen"; }
+  .membre:first-child .initiale { background: var(--or); color: #14213d; }
+  .membre b { display: block; font-size: 19px; }
+  .membre span { color: var(--doux); font-size: 15px; line-height: 1.4; display: block; }
+  .message { margin: 34px 0 0; padding: 20px 24px; font-size: clamp(20px, 2.4vw, 26px); font-weight: 700; line-height: 1.3; border-left: 8px solid var(--vert); }
+  @media (max-width: 860px) { .equipe { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 520px) { .equipe { grid-template-columns: 1fr; } }
+
+  /* Parcours : carte des niveaux, la balle avance sur le chemin */
+  .carte-niveaux { position: relative; padding: 10px 0; }
+  .chemin { position: absolute; left: 50%; top: 20px; bottom: 20px; width: 6px; transform: translateX(-50%); background: repeating-linear-gradient(var(--contour) 0 14px, transparent 14px 24px); border-radius: 3px; }
+  .balle { position: absolute; z-index: 2; left: calc(50% - 16px); top: calc(20px + var(--p, 0) * (100% - 72px)); width: 32px; height: 32px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff 0 16%, #ff8a1f 62%); border: 3px solid var(--contour); }
+  .niveau { position: relative; width: calc(50% - 46px); padding: 16px 18px; margin-bottom: 26px; }
+  .niveau:nth-of-type(odd) { margin-right: auto; }
+  .niveau:nth-of-type(even) { margin-left: auto; }
+  .niveau .pixel { font-size: 13px; color: var(--vert-texte); }
+  .niveau h3 { margin: 4px 0 2px; font-size: 20px; line-height: 1.25; }
+  .niveau p { margin: 0; color: var(--doux); font-size: 15px; }
+  .niveau.en-cours { border-color: var(--vert); }
+  .niveau.en-cours .pixel { background: var(--vert); color: #06231e; padding: 2px 8px; border-radius: 4px; }
+  @media (max-width: 720px) {
+    .chemin { left: 16px; transform: none; }
+    .balle { left: 3px; }
+    .niveau, .niveau:nth-of-type(odd), .niveau:nth-of-type(even) { width: auto; margin-left: 52px; margin-right: 0; }
+  }
+
+  /* Hors du code */
+  .hors { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: stretch; }
+  .hors figure { margin: 0; overflow: hidden; position: relative; min-height: 420px; }
+  .hors img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .stats { padding: clamp(20px, 4vw, 34px); display: flex; flex-direction: column; gap: 18px; }
+  .stats h3 { margin: 0; font-size: 26px; }
+  .stat { background: var(--emplacement); border-radius: 12px; padding: 14px 18px; display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+  .stat span { color: var(--doux); }
+  .stat strong { font-size: clamp(30px, 4vw, 42px); line-height: 1; }
+  .autres-quetes { display: flex; gap: 10px; flex-wrap: wrap; margin-top: auto; }
+  .autres-quetes span { border: 2px solid var(--contour); border-radius: 999px; padding: 5px 14px; font-weight: 600; }
+  @media (max-width: 760px) { .hors { grid-template-columns: 1fr; } .hors figure { min-height: 320px; } }
+
+  /* Contact */
+  .contact { padding: clamp(20px, 4vw, 34px); display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .contact a { background: var(--emplacement); border-radius: 12px; padding: 14px 18px; text-decoration: none; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; font-weight: 700; font-size: 18px; }
+  .contact a span { color: var(--doux); font-weight: 400; font-size: 15px; }
+  .contact a:hover { outline: 3px solid var(--vert); }
+  @media (max-width: 640px) { .contact { grid-template-columns: 1fr; } }
+  footer { padding: 30px 0 60px; color: var(--doux); font-size: 14px; }
+
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .carte-interieur, .btn { transition: none; } }
+</style>
+</head>
+<body>
+<header class="entete">
+  <div class="ecran">
+    <a class="marque" href="#accueil">Gwendoline Dardari</a>
+    <nav class="menu" aria-label="Sections"><a href="#projets">Projets</a><a href="#ia">Spécialité IA</a><a href="#parcours">Parcours</a><a href="#hors">Hors du code</a><a href="#contact">Contact</a></nav>
+    <button class="outil" aria-label="Langue : français. Passer en anglais"><b>FR</b> / EN</button>
+    <button class="outil" data-theme-toggle aria-label="Changer de thème">Thème</button>
+  </div>
+</header>
+
+<main class="ecran">
+  <section id="accueil" style="padding-top:20px">
+    <div class="fiche panneau">
+      <figure class="avatar"><img src="img/portrait.jpg" alt="Portrait de Gwendoline"><figcaption class="pixel">Joueuse 1</figcaption></figure>
+      <div class="infos">
+        <h1>Gwendoline Dardari</h1>
+        <p class="accroche">Je code des applis, et les agents IA qui m'aident à les coder.</p>
+        <dl class="attributs">
+          <div><dt>Classe</dt><dd>Développeuse DevOps</dd></div>
+          <div><dt>Guilde</dt><dd>M-Energies, en alternance</dd></div>
+          <div><dt>Formation</dt><dd>Mastère au CESI</dd></div>
+          <div><dt>Pouvoir spécial</dt><dd>Agents IA</dd></div>
+        </dl>
+        <div class="actions"><a class="btn btn-vert" href="#projets"><kbd>A</kbd>Voir mes projets</a><a class="btn btn-neutre" href="#contact"><kbd>B</kbd>Me contacter</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projets">
+    <div class="titre-section"><h2>Inventaire</h2><span class="pixel">mes projets</span></div>
+    <p class="chapeau">Clique sur un objet pour le retourner : ce qu'il fait, et où le voir.</p>
+    <div class="inventaire">
+      <article class="carte"><div class="carte-interieur">
+        <button class="face face-avant" aria-label="Retourner la carte Platine"><span class="objet"><span class="rarete pixel">en ligne</span><b>Platine</b></span><span class="bas"><strong>Platine</strong><span>musique</span></span></button>
+        <div class="face face-arriere"><h3>Platine</h3><p>Une appli de musique installable sur téléphone, sans pub, qui marche même hors connexion.</p><div class="techno"><span>React</span><span>Node.js</span><span>PostgreSQL</span></div><div class="liens"><a href="https://platine.gwendo.fr">Voir en ligne</a><button class="retour">Retourner</button></div></div>
+      </div></article>
+      <article class="carte"><div class="carte-interieur">
+        <button class="face face-avant" aria-label="Retourner la carte Mijote"><span class="objet"><span class="rarete pixel">en ligne</span><b>Mijote</b></span><span class="bas"><strong>Mijote</strong><span>cuisine</span></span></button>
+        <div class="face face-arriere"><h3>Mijote</h3><p>Recettes, calories, planning de la semaine et liste de courses, pensé pour le téléphone.</p><div class="techno"><span>React</span><span>Node.js</span><span>PostgreSQL</span></div><div class="liens"><a href="https://mijote.gwendo.fr">Voir en ligne</a><button class="retour">Retourner</button></div></div>
+      </div></article>
+      <article class="carte"><div class="carte-interieur">
+        <button class="face face-avant" aria-label="Retourner la carte ia-kit"><span class="objet"><span class="rarete pixel">open source</span><b>ia-kit</b></span><span class="bas"><strong>ia-kit</strong><span>agents IA</span></span></button>
+        <div class="face face-arriere"><h3>ia-kit</h3><p>Chef de projet, base, back, front, design, audit : les agents qui m'aident à construire mes applis.</p><div class="techno"><span>Claude Code</span><span>agents</span><span>skills</span></div><div class="liens"><a href="https://github.com/Gwendo8/ia">Voir le code</a><button class="retour">Retourner</button></div></div>
+      </div></article>
+      <article class="carte"><div class="carte-interieur">
+        <button class="face face-avant" aria-label="Retourner la carte SneakAI"><span class="objet"><b>SneakAI</b></span><span class="bas"><strong>SneakAI</strong><span>vision</span></span></button>
+        <div class="face face-arriere"><h3>SneakAI</h3><p>Prends une chaussure en photo : l'appli reconnaît sa marque.</p><div class="techno"><span>Reconnaissance d'image</span></div><div class="liens"><a href="#">Voir le code</a><button class="retour">Retourner</button></div></div>
+      </div></article>
+    </div>
+    <div class="sac panneau">
+      <h3>Autres objets du sac</h3>
+      <ul>
+        <li><a href="#"><b>ReuniGo</b><span>Gestion de réunions, créée chez Saint-Gobain</span></a></li>
+        <li><a href="#"><b>AnimeDeck</b><span>Appli mobile pour gérer ses cartes d'animés</span></a></li>
+        <li><a href="#"><b>Bubble Up</b><span>Un petit jeu où l'on éclate des bulles</span></a></li>
+        <li><a href="#"><b>Piano</b><span>Une appli pour jouer du piano</span></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="ia">
+    <div class="titre-section"><h2>Mon équipe</h2><span class="pixel">spécialité IA</span></div>
+    <p class="chapeau">Six agents IA que j'ai construits. Je suis la cheffe de groupe : je choisis la stratégie.</p>
+    <div class="equipe">
+      <div class="membre panneau"><span class="initiale">CP</span><div><b>Chef de projet</b><span>Cadre le besoin et distribue le travail.</span></div></div>
+      <div class="membre panneau"><span class="initiale">BD</span><div><b>Base de données</b><span>Dessine le schéma, crée les tables.</span></div></div>
+      <div class="membre panneau"><span class="initiale">DS</span><div><b>Design</b><span>Cherche l'inspiration, propose les styles.</span></div></div>
+      <div class="membre panneau"><span class="initiale">BK</span><div><b>Back</b><span>Écrit l'API et ses tests.</span></div></div>
+      <div class="membre panneau"><span class="initiale">FR</span><div><b>Front</b><span>Construit les écrans.</span></div></div>
+      <div class="membre panneau"><span class="initiale">AU</span><div><b>Auditeur</b><span>Relit tout : sécurité, qualité, accessibilité.</span></div></div>
+    </div>
+    <p class="message panneau">L'IA va vite, mais c'est moi qui fixe la méthode et qui vérifie le résultat.</p>
+  </section>
+
+  <section id="parcours">
+    <div class="titre-section"><h2>Carte des niveaux</h2><span class="pixel">parcours</span></div>
+    <p class="chapeau">Du plus récent au plus ancien. Fais défiler : la balle avance sur le chemin.</p>
+    <div class="carte-niveaux" data-piste>
+      <div class="chemin" aria-hidden="true"></div><div class="balle" aria-hidden="true"></div>
+      <div class="niveau panneau en-cours"><span class="pixel">niveau en cours</span><h3>Développeuse DevOps en alternance, M-Energies</h3><p>Depuis mars 2026</p></div>
+      <div class="niveau panneau"><span class="pixel">2025 à 2027</span><h3>Mastère Manager en architecture et applications logicielles des SI, CESI</h3></div>
+      <div class="niveau panneau"><span class="pixel">2024, 1 an</span><h3>Développeuse web en alternance, Saint-Gobain</h3></div>
+      <div class="niveau panneau"><span class="pixel">2024, 2 mois</span><h3>Stage développeuse logiciel, VAD Concept</h3><p>Pour France Télévisions</p></div>
+      <div class="niveau panneau"><span class="pixel">2022, 11 mois</span><h3>Technicienne support, Département de la Moselle</h3></div>
+    </div>
+  </section>
+
+  <section id="hors">
+    <div class="titre-section"><h2>Hors du code</h2><span class="pixel">quêtes annexes</span></div>
+    <div class="hors">
+      <figure class="panneau"><img src="img/ping.jpg" alt="Gwendoline au service pendant un match de tennis de table"></figure>
+      <div class="stats panneau">
+        <h3>Tennis de table, en compétition</h3>
+        <div class="stat"><span>Points</span><strong>1653</strong></div>
+        <div class="stat"><span>Classement féminin</span><strong>280e</strong></div>
+        <div class="stat"><span>Club</span><strong style="font-size:22px">ESC Faulquemont</strong></div>
+        <div class="autres-quetes"><span>Animés</span><span>Jeux vidéo</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="titre-section"><h2>Contact</h2></div>
+    <div class="contact panneau">
+      <a href="#">adresse@gmail.com<span>E-mail</span></a>
+      <a href="#">06 00 00 00 00<span>Téléphone</span></a>
+      <a href="#">Gwendoline Dardari<span>LinkedIn</span></a>
+      <a href="https://github.com/Gwendo8">Gwendo8<span>GitHub</span></a>
+    </div>
+  </section>
+  <footer>Variante D · Écran de jeu</footer>
+</main>
+
+<script>
+  const racine = document.documentElement;
+  racine.dataset.theme = new URLSearchParams(location.search).get('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  document.querySelector('[data-theme-toggle]').onclick = () => { racine.dataset.theme = racine.dataset.theme === 'dark' ? 'light' : 'dark'; };
+  document.querySelectorAll('.carte').forEach(carte => {
+    carte.querySelector('.face-avant').onclick = () => { carte.classList.add('retournee'); carte.querySelector('.retour').focus({ preventScroll: true }); };
+    carte.querySelector('.retour').onclick = () => { carte.classList.remove('retournee'); carte.querySelector('.face-avant').focus({ preventScroll: true }); };
+  });
+  const piste = document.querySelector('[data-piste]');
+  const suivre = () => { const b = piste.getBoundingClientRect(); const p = Math.min(1, Math.max(0, (innerHeight * .55 - b.top) / b.height)); piste.style.setProperty('--p', p.toFixed(3)); };
+  addEventListener('scroll', suivre, { passive: true }); addEventListener('resize', suivre); suivre();
+</script>
+</body>
+</html>

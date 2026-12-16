@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E · Autocollants — Gwendoline Dardari</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700;800&family=Unbounded:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  /* Variante E : une page sobre et lisible, sur laquelle on a collé des autocollants
+     (ping, IA, animés, jeux). Sur ordinateur, on peut les déplacer à la souris. */
+  :root {
+    --fond: #ffffff; --texte: #16171c; --doux: #5a5e6b; --trait: #e3e5eb; --surface: #f4f5f8;
+    --rouge: #cf2436; --bleu: #1c4e9e; --jaune: #ffc93c; --vert: #24b893; --rose: #ff7eb6; --orange: #ff8a1f;
+    --bord-sticker: #ffffff; --ombre-sticker: 0 2px 3px rgba(22, 23, 28, .18), 0 10px 18px -8px rgba(22, 23, 28, .35);
+    --lien: #1c4e9e;
+  }
+  [data-theme="dark"] {
+    --fond: #17181d; --texte: #eeeff3; --doux: #a6aab8; --trait: #2c2e36; --surface: #202229;
+    --bord-sticker: #f4f4f6; --ombre-sticker: 0 2px 3px rgba(0, 0, 0, .5), 0 12px 20px -8px rgba(0, 0, 0, .8);
+    --lien: #8fb2ff;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--fond); color: var(--texte); font: 400 17px/1.6 "Onest", sans-serif; }
+  a { color: var(--lien); }
+  :focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; border-radius: 4px; }
+  .page { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+
+  /* Un autocollant : couleur vive, bord blanc découpé, ombre portée */
+  .sticker { display: inline-grid; place-items: center; font: 900 15px/1.1 "Unbounded", sans-serif; color: #fff; padding: 10px 16px; border-radius: 999px; border: 4px solid var(--bord-sticker); box-shadow: var(--ombre-sticker); text-align: center; transform: rotate(var(--r, -4deg)); user-select: none; transition: transform .2s cubic-bezier(.3, 1.6, .5, 1); }
+  .sticker.rond { width: var(--t, 112px); height: var(--t, 112px); padding: 8px; border-radius: 50%; }
+  .sticker.balle { background: radial-gradient(circle at 35% 30%, #fff 0 14%, var(--orange) 60%); }
+  .s-rouge { background: var(--rouge); } .s-bleu { background: var(--bleu); } .s-vert { background: var(--vert); color: #06261d; }
+  .s-jaune { background: var(--jaune); color: #2a1f00; } .s-rose { background: var(--rose); color: #3a0b22; } .s-orange { background: var(--orange); color: #2b1200; }
+  .sticker small { display: block; font: 700 11px "Onest"; opacity: .95; }
+
+  /* En-tête */
+  .entete { position: sticky; top: 0; z-index: 10; background: var(--fond); border-bottom: 1px solid var(--trait); }
+  .entete .page { display: flex; align-items: center; gap: 16px; min-height: 60px; }
+  .marque { font-weight: 800; font-size: 18px; text-decoration: none; color: var(--texte); margin-right: auto; }
+  .menu { display: flex; gap: 22px; }
+  .menu a { text-decoration: none; color: var(--doux); font-weight: 500; font-size: 15px; }
+  .menu a:hover { color: var(--texte); }
+  .outil { font: 700 14px/1 "Onest"; color: var(--texte); background: var(--surface); border: 1px solid var(--trait); border-radius: 999px; padding: 8px 12px; cursor: pointer; }
+  .outil b { color: var(--rouge); }
+  @media (max-width: 860px) { .menu { display: none; } }
+
+  section { padding: 84px 0; border-bottom: 1px solid var(--trait); }
+  h2 { font-size: clamp(34px, 5vw, 54px); font-weight: 800; line-height: 1.02; letter-spacing: -.03em; margin: 0 0 10px; }
+  .chapeau { color: var(--doux); max-width: 56ch; margin: 0 0 36px; }
+  .titre-et-sticker { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+  .titre-et-sticker h2 { margin: 0; }
+  .titre-et-sticker + .chapeau { margin-top: 12px; }
+
+  /* Accueil : sobre, avec des autocollants posés dessus */
+  .accueil { position: relative; display: grid; grid-template-columns: 1.25fr .75fr; gap: 48px; align-items: center; padding: 70px 0 96px; }
+  .accueil h1 { font-size: clamp(50px, 8.5vw, 104px); font-weight: 800; line-height: .92; letter-spacing: -.045em; margin: 0 0 24px; }
+  .accroche { font-size: clamp(21px, 2.3vw, 27px); line-height: 1.3; font-weight: 500; margin: 0 0 16px; max-width: 24ch; }
+  .situation { color: var(--doux); margin: 0 0 32px; }
+  .situation span { display: block; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn { font: 700 17px/1 "Onest"; padding: 16px 24px; border-radius: 999px; text-decoration: none; transition: background .15s; }
+  .btn-plein { background: var(--texte); color: var(--fond); }
+  .btn-plein:hover { background: var(--bleu); color: #fff; }
+  .btn-trait { border: 2px solid var(--texte); color: var(--texte); }
+  .btn-trait:hover { background: var(--surface); }
+  .portrait { position: relative; margin: 0; aspect-ratio: 4 / 5; border-radius: 22px; overflow: hidden; background: var(--surface); }
+  .portrait img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; display: block; }
+  .colles { position: absolute; inset: 0; pointer-events: none; }
+  .colles .sticker { position: absolute; pointer-events: auto; cursor: grab; touch-action: none; }
+  .colles .sticker:hover { transform: rotate(var(--r)) scale(1.07); }
+  .colles .sticker.tenu { cursor: grabbing; transform: rotate(0) scale(1.12); transition: none; z-index: 3; }
+  .astuce { position: absolute; left: 0; bottom: 34px; font-size: 14px; color: var(--doux); }
+  @media (max-width: 760px) {
+    .accueil { grid-template-columns: 1fr; padding-top: 36px; gap: 34px; }
+    .portrait { max-width: 260px; order: -1; }
+    .astuce { display: none; }
+  }
+
+  /* Projets : cartes sobres qui se retournent, chacune avec son autocollant */
+  .projets { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 22px; }
+  .carte { position: relative; perspective: 1200px; height: 320px; }
+  .carte > .sticker { position: absolute; z-index: 2; top: -14px; right: 14px; pointer-events: none; font-size: 12px; padding: 7px 12px; }
+  .carte-interieur { position: relative; height: 100%; transition: transform .5s cubic-bezier(.4, 1.3, .5, 1); transform-style: preserve-3d; }
+  .carte.retournee .carte-interieur { transform: rotateY(180deg); }
+  .face { position: absolute; inset: 0; backface-visibility: hidden; background: var(--surface); color: var(--texte); border-radius: 20px; padding: 22px; display: flex; flex-direction: column; border: 1px solid var(--trait); font: inherit; text-align: left; transition: visibility 0s .25s; }
+  .face-avant { cursor: pointer; justify-content: flex-end; }
+  .face-avant:hover { border-color: var(--texte); }
+  .face-avant .nom { font-size: 40px; font-weight: 800; letter-spacing: -.03em; line-height: 1; }
+  .face-avant .type { color: var(--doux); }
+  .face-avant .pastille { position: absolute; top: 22px; left: 22px; width: 54px; height: 54px; border-radius: 16px; }
+  .face-arriere { transform: rotateY(180deg); background: var(--fond); border-color: var(--texte); }
+  .face-arriere h3 { margin: 0 0 8px; font-size: 24px; font-weight: 800; }
+  .face-arriere p { margin: 0 0 12px; font-size: 16px; line-height: 1.5; }
+  .techno { color: var(--doux); font-size: 14px; margin-bottom: auto; }
+  .liens { display: flex; align-items: center; gap: 14px; }
+  .liens a { font-weight: 700; }
+  .retour { margin-left: auto; background: none; border: 0; color: var(--doux); font: 500 14px "Onest"; text-decoration: underline; cursor: pointer; }
+  .carte:not(.retournee) .face-arriere, .carte.retournee .face-avant { visibility: hidden; }
+  .autres { margin-top: 54px; }
+  .autres h3 { font-size: 20px; margin: 0 0 6px; }
+  .autres ul { list-style: none; margin: 0; padding: 0; }
+  .autres li { display: grid; grid-template-columns: 150px 1fr auto; gap: 14px; padding: 12px 0; border-top: 1px solid var(--trait); align-items: baseline; }
+  .autres li span { color: var(--doux); }
+  @media (max-width: 540px) { .autres li { grid-template-columns: 1fr auto; } .autres li span { grid-column: 1 / -1; order: 3; } }
+
+  /* Spécialité IA : chaque agent a son autocollant */
+  .agents { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 34px 28px; }
+  .agents li { display: grid; gap: 12px; justify-items: start; }
+  .agents .sticker { font-size: 13px; }
+  .agents p { margin: 0; color: var(--doux); }
+  .message { margin: 54px 0 0; font-size: clamp(22px, 2.6vw, 30px); font-weight: 700; letter-spacing: -.02em; line-height: 1.25; max-width: 30ch; }
+  @media (max-width: 760px) { .agents { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 420px) { .agents { grid-template-columns: 1fr; } }
+
+  /* Parcours : la balle-autocollant suit le défilement */
+  .parcours { position: relative; padding-left: 70px; max-width: 760px; }
+  .parcours::before { content: ""; position: absolute; left: 26px; top: 10px; bottom: 10px; width: 2px; background: var(--trait); }
+  .parcours .sticker.balle { position: absolute; left: 4px; top: calc(var(--p, 0) * (100% - 48px)); --t: 48px; border-width: 3px; --r: calc(var(--p, 0) * 720deg); transition: none; }
+  .etape { padding: 0 0 40px; }
+  .date { font-weight: 700; color: var(--doux); font-size: 15px; }
+  .etape h3 { margin: 2px 0 0; font-size: 22px; font-weight: 700; letter-spacing: -.01em; line-height: 1.3; }
+  .etape p { margin: 2px 0 0; color: var(--doux); }
+
+  /* Hors du code : la photo, avec les chiffres collés dessus */
+  .hors { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+  .photo-ping { position: relative; margin: 0; }
+  .photo-ping img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 22px; display: block; }
+  .photo-ping .sticker { position: absolute; }
+  .hors p { margin: 0 0 18px; font-size: 19px; max-width: 36ch; }
+  .gouts { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 26px; }
+  @media (max-width: 760px) { .hors { grid-template-columns: 1fr; } }
+
+  /* Contact */
+  .contact { list-style: none; margin: 0; padding: 0; max-width: 640px; }
+  .contact li { border-top: 1px solid var(--trait); }
+  .contact a { display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; padding: 16px 0; text-decoration: none; color: var(--texte); font-weight: 700; font-size: 19px; }
+  .contact a span { color: var(--doux); font-weight: 400; }
+  .contact a:hover { color: var(--lien); }
+  footer { padding: 30px 0 60px; color: var(--doux); font-size: 14px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .sticker, .carte-interieur { transition: none; }
+    .parcours .sticker.balle { --r: -4deg; }
+  }
+</style>
+</head>
+<body>
+<header class="entete">
+  <div class="page">
+    <a class="marque" href="#accueil">Gwendoline Dardari</a>
+    <nav class="menu" aria-label="Sections"><a href="#projets">Projets</a><a href="#ia">Spécialité IA</a><a href="#parcours">Parcours</a><a href="#hors">Hors du code</a><a href="#contact">Contact</a></nav>
+    <button class="outil" aria-label="Langue : français. Passer en anglais"><b>FR</b> / EN</button>
+    <button class="outil" data-theme-toggle aria-label="Changer de thème">Thème</button>
+  </div>
+</header>
+
+<main class="page">
+  <section class="accueil" id="accueil">
+    <div>
+      <h1>Gwendoline Dardari</h1>
+      <p class="accroche">Je code des applis, et les agents IA qui m'aident à les coder.</p>
+      <p class="situation"><span>Développeuse DevOps en alternance chez M-Energies</span><span>En mastère au CESI</span></p>
+      <div class="actions"><a class="btn btn-plein" href="#projets">Voir mes projets</a><a class="btn btn-trait" href="#contact">Me contacter</a></div>
+    </div>
+    <figure class="portrait"><img src="img/portrait.jpg" alt="Portrait de Gwendoline"></figure>
+    <div class="colles" aria-hidden="true">
+      <span class="sticker s-bleu" style="--r:-7deg; right:31%; top:9%">agents IA</span>
+      <span class="sticker rond balle" style="--r:0deg; --t:62px; right:3%; top:5%"></span>
+      <span class="sticker rond s-rouge" style="--r:9deg; right:-1%; top:56%">1653<small>points au ping</small></span>
+      <span class="sticker s-rose" style="--r:5deg; right:24%; bottom:13%">fan d'animés</span>
+      <span class="sticker s-vert" style="--r:-6deg; right:6%; bottom:4%">manette en main</span>
+    </div>
+    <p class="astuce">Les autocollants se décollent : attrape-les à la souris.</p>
+  </section>
+
+  <section id="projets">
+    <h2>Projets</h2>
+    <p class="chapeau">Clique sur une carte pour la retourner : ce que fait l'appli, et où la voir.</p>
+    <div class="projets">
+      <article class="carte"><span class="sticker s-vert" style="--r:6deg" aria-hidden="true">en ligne</span><div class="carte-interieur">
+        <button class="face face-avant" aria-label="Retourner la carte Platine"><span class="pastille s-bleu"></span><span class="nom">Platine</span><span class="type">Appli de musique</span></button>
+        <div class="face face-arriere"><h3>Platine</h3><p>Une appli de musique installable sur téléphone, sans pub, qui marche même hors connexion.</p><div class="techno">React, Node.js, PostgreSQL</div><div class="liens"><a href="https://platine.gwendo.fr">Voir en ligne</a><button class="retour">Retourner</button></div></div>
+      </div></article>
+      <article class="carte"><span class="sticker s-vert" style="--r:-5deg" aria-hidden="true">en ligne</span><div class="carte-interieur">
+        <button class="face face-avant" aria-label="Retourner la carte Mijote"><span class="pastille s-rouge"></span><span class="nom">Mijote</span><span class="type">Cuisine et calories</span></button>
+        <div class="face face-arriere"><h3>Mijote</h3><p>Recettes, calories, planning de la semaine et liste de courses, pensé pour le téléphone.</p><div class="techno">React, Node.js, PostgreSQL</div><div class="liens"><a href="https://mijote.gwendo.fr">Voir en ligne</a><button class="retour">Retourner</button></div></div>
+      </div></article>
+      <article class="carte"><span class="sticker s-jaune" style="--r:4deg" aria-hidden="true">fait maison</span><div class="carte-interieur">
+        <button class="face face-avant" aria-label="Retourner la carte ia-kit"><span class="pastille s-jaune"></span><span class="nom">ia-kit</span><span class="type">Mon équipe d'agents IA</span></button>
+        <div class="face face-arriere"><h3>ia-kit</h3><p>Chef de projet, base, back, front, design, audit : les agents qui m'aident à construire mes applis.</p><div class="techno">Claude Code, agents, skills</div><div class="liens"><a href="https://github.com/Gwendo8/ia">Voir le code</a><button class="retour">Retourner</button></div></div>
+      </div></article>
+      <article class="carte"><div class="carte-interieur">
+        <button class="face face-avant" aria-label="Retourner la carte SneakAI"><span class="pastille s-orange"></span><span class="nom">SneakAI</span><span class="type">Reconnaissance d'image</span></button>
+        <div class="face face-arriere"><h3>SneakAI</h3><p>Prends une chaussure en photo : l'appli reconnaît sa marque.</p><div class="techno">Reconnaissance d'image</div><div class="liens"><a href="#">Voir le code</a><button class="retour">Retourner</button></div></div>
+      </div></article>
+    </div>
+    <div class="autres">
+      <h3>Autres projets</h3>
+      <ul>
+        <li><b>ReuniGo</b><span>Gestion de réunions, créée chez Saint-Gobain</span><a href="#">Code</a></li>
+        <li><b>AnimeDeck</b><span>Appli mobile pour gérer ses cartes d'animés</span><a href="#">Code</a></li>
+        <li><b>Bubble Up</b><span>Un petit jeu où l'on éclate des bulles</span><a href="#">Code</a></li>
+        <li><b>Piano</b><span>Une appli pour jouer du piano</span><a href="#">Code</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="ia">
+    <h2>Ma spécialité IA</h2>
+    <p class="chapeau">Je travaille avec une équipe d'agents IA que j'ai construite. Chacun a son rôle.</p>
+    <ul class="agents">
+      <li><span class="sticker s-rouge" style="--r:-3deg">Chef de projet</span><p>Cadre le besoin et distribue le travail.</p></li>
+      <li><span class="sticker s-bleu" style="--r:4deg">Base de données</span><p>Dessine le schéma, crée les tables.</p></li>
+      <li><span class="sticker s-rose" style="--r:-5deg">Design</span><p>Cherche l'inspiration, propose les styles.</p></li>
+      <li><span class="sticker s-jaune" style="--r:3deg">Back</span><p>Écrit l'API et ses tests.</p></li>
+      <li><span class="sticker s-vert" style="--r:-4deg">Front</span><p>Construit les écrans.</p></li>
+      <li><span class="sticker s-orange" style="--r:5deg">Auditeur</span><p>Relit tout : sécurité, qualité, accessibilité.</p></li>
+    </ul>
+    <p class="message">L'IA va vite, mais c'est moi qui fixe la méthode et qui vérifie le résultat.</p>
+  </section>
+
+  <section id="parcours">
+    <h2>Parcours</h2>
+    <p class="chapeau">Du plus récent au plus ancien.</p>
+    <div class="parcours" data-piste>
+      <span class="sticker rond balle" aria-hidden="true"></span>
+      <div class="etape"><div class="date">Depuis mars 2026</div><h3>Développeuse DevOps en alternance, M-Energies</h3></div>
+      <div class="etape"><div class="date">2025 à 2027</div><h3>Mastère Manager en architecture et applications logicielles des SI, CESI</h3></div>
+      <div class="etape"><div class="date">2024, 1 an</div><h3>Développeuse web en alternance, Saint-Gobain</h3></div>
+      <div class="etape"><div class="date">2024, 2 mois</div><h3>Stage développeuse logiciel, VAD Concept</h3><p>Pour France Télévisions</p></div>
+      <div class="etape"><div class="date">2022, 11 mois</div><h3>Technicienne support, Département de la Moselle</h3></div>
+    </div>
+  </section>
+
+  <section id="hors">
+    <h2>Hors du code</h2>
+    <div class="hors">
+      <figure class="photo-ping">
+        <img src="img/ping.jpg" alt="Gwendoline au service pendant un match de tennis de table">
+        <span class="sticker rond s-rouge" style="--r:-8deg; --t:118px; left:-14px; top:-18px" aria-hidden="true">1653<small>points</small></span>
+        <span class="sticker s-bleu" style="--r:5deg; right:-10px; bottom:26px" aria-hidden="true">280e française</span>
+      </figure>
+      <div>
+        <p>Je joue au tennis de table en compétition, avec l'ESC Faulquemont : 1653 points, 280e au classement féminin français.</p>
+        <p>Le reste du temps, je regarde des animés et je joue aux jeux vidéo.</p>
+        <div class="gouts" aria-hidden="true"><span class="sticker s-rose" style="--r:-4deg">animés</span><span class="sticker s-vert" style="--r:3deg">jeux vidéo</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" style="border-bottom:0">
+    <div class="titre-et-sticker"><h2>Contact</h2><span class="sticker s-jaune" style="--r:-6deg" aria-hidden="true">réponse rapide</span></div>
+    <p class="chapeau">Un mail, un appel, ou un message sur LinkedIn.</p>
+    <ul class="contact">
+      <li><a href="#">adresse@gmail.com<span>E-mail</span></a></li>
+      <li><a href="#">06 00 00 00 00<span>Téléphone</span></a></li>
+      <li><a href="#">Gwendoline Dardari<span>LinkedIn</span></a></li>
+      <li><a href="https://github.com/Gwendo8">Gwendo8<span>GitHub</span></a></li>
+    </ul>
+  </section>
+  <footer>Variante E · Autocollants</footer>
+</main>
+
+<script>
+  const racine = document.documentElement;
+  racine.dataset.theme = new URLSearchParams(location.search).get('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  document.querySelector('[data-theme-toggle]').onclick = () => { racine.dataset.theme = racine.dataset.theme === 'dark' ? 'light' : 'dark'; };
+  document.querySelectorAll('.carte').forEach(carte => {
+    carte.querySelector('.face-avant').onclick = () => { carte.classList.add('retournee'); carte.querySelector('.retour').focus({ preventScroll: true }); };
+    carte.querySelector('.retour').onclick = () => { carte.classList.remove('retournee'); carte.querySelector('.face-avant').focus({ preventScroll: true }); };
+  });
+  // Autocollants de l'accueil : on peut les attraper et les déplacer à la souris.
+  document.querySelectorAll('.colles .sticker').forEach(s => {
+    let x0, y0, dx = 0, dy = 0;
+    s.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') return; s.setPointerCapture(e.pointerId); s.classList.add('tenu'); x0 = e.clientX - dx; y0 = e.clientY - dy; });
+    s.addEventListener('pointermove', e => { if (!s.classList.contains('tenu')) return; dx = e.clientX - x0; dy = e.clientY - y0; s.style.translate = `${dx}px ${dy}px`; });
+    s.addEventListener('pointerup', () => s.classList.remove('tenu'));
+  });
+  const piste = document.querySelector('[data-piste]');
+  const suivre = () => { const b = piste.getBoundingClientRect(); const p = Math.min(1, Math.max(0, (innerHeight * .55 - b.top) / b.height)); piste.style.setProperty('--p', p.toFixed(3)); };
+  addEventListener('scroll', suivre, { passive: true }); addEventListener('resize', suivre); suivre();
+</script>
+</body>
+</html>
