@@ -58,6 +58,7 @@ Statut : à faire — à la main, ia-kit n'a pas de commande pour Cloudflare Pag
 - **FR + EN dès la V1** (2026-12-16) : candidatures possibles au Luxembourg.
 - **Qui fait quoi** (2026-12-16) : design et audit faits dans la conversation principale (même modèle Opus que leurs agents) ; front confié à l'agent `front` (Sonnet) en 3 blocs ; sous-agents plutôt qu'équipe, un seul agent travaillant à la fois.
 - `explorations/` et `.impeccable/` sont ignorés par Prettier ; `.impeccable/` (cache d'un outil local) n'est pas versionné.
+- **Photos personnelles hors Git** (2026-12-16) : `explorations/photos/` est ignoré par Git (`.gitignore`) ; les photos d'origine restent en local et ne sont jamais publiées.
 
 ## Pièges
 
@@ -67,5 +68,6 @@ Statut : à faire — à la main, ia-kit n'a pas de commande pour Cloudflare Pag
 
 - 2026-12-16 — Cadrage terminé, `CAHIER-DES-CHARGES.md` validé par l'utilisatrice ; plan validé (design, front en 3 blocs, audit, mise en ligne).
 - 2026-12-16 — Squelette client posé (`/ia-kit:squelette-client portfolio mono`) et adapté à un site sans API ; lint, tests, build, Prettier et liste Playwright vérifiés.
+- 2026-12-16 — `.gitignore` : `explorations/photos/` exclu du dépôt (photos personnelles gardées en local).
 
-<!-- ia-kit:synchro arbre=9a0c8c90f14404f53f466dbfdbc7aeef37fe19a2 projet=941191e6eb44e155fc5c54ea932f1bc0030d9ba2 : point de synchro des hooks ia-kit, ne pas modifier -->
+<!-- ia-kit:synchro arbre=f1960eec358934f01ffc2bea1fd9a46a63bc9f77 projet=f3c4d9fa83961a9233f8952b2b77d14f219b30ab : point de synchro des hooks ia-kit, ne pas modifier -->
