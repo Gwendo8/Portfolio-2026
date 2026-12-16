@@ -67,3 +67,5 @@ Statut : à faire — à la main, ia-kit n'a pas de commande pour Cloudflare Pag
 
 - 2026-12-16 — Cadrage terminé, `CAHIER-DES-CHARGES.md` validé par l'utilisatrice ; plan validé (design, front en 3 blocs, audit, mise en ligne).
 - 2026-12-16 — Squelette client posé (`/ia-kit:squelette-client portfolio mono`) et adapté à un site sans API ; lint, tests, build, Prettier et liste Playwright vérifiés.
+
+<!-- ia-kit:synchro arbre=9a0c8c90f14404f53f466dbfdbc7aeef37fe19a2 projet=941191e6eb44e155fc5c54ea932f1bc0030d9ba2 : point de synchro des hooks ia-kit, ne pas modifier -->
