@@ -193,18 +193,21 @@
     .etape:nth-of-type(odd)::before, .etape:nth-of-type(even)::before { left: -42px; right: auto; }
   }
 
-  /* Postes à gauche (la piste), formation à droite en grand écran, dessous sinon */
-  .parcours { display: grid; grid-template-columns: 1fr; gap: 40px; }
-  @media (min-width: 1100px) { .parcours { grid-template-columns: 2fr 1fr; gap: 48px; align-items: start; } }
   .missions { list-style: none; margin: 6px 0 0; padding: 0; color: var(--doux); font-size: 15px; line-height: 1.45; display: flex; flex-direction: column; gap: 4px; }
-  .formation { background: var(--panneau); box-shadow: var(--ombre); padding: 24px clamp(16px, 3vw, 28px); }
-  .formation h3 { margin: 0 0 6px; font-size: 22px; color: var(--encre); }
-  .formation ul { list-style: none; margin: 0; padding: 0; }
-  .formation li { display: flex; flex-direction: column; padding: 12px 0; border-top: 2px solid var(--encre); }
-  .formation li:first-child { border-top: 0; }
-  .formation .date { font-size: 22px; }
-  .formation b { color: var(--encre); line-height: 1.3; }
-  .formation li span:last-child { color: var(--doux); font-size: 15px; line-height: 1.4; }
+
+  /* Formation : les diplômes épinglés en rangée sous la piste, du plus ancien au plus récent */
+  .sous-titre { margin: 8px 0 18px; font-size: 26px; color: var(--encre); }
+  .diplomes { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; }
+  .diplome { position: relative; background: var(--panneau); box-shadow: var(--ombre); padding: 22px 14px 16px; display: flex; flex-direction: column; gap: 2px; }
+  .diplome:nth-child(odd) { transform: rotate(-1.4deg); }
+  .diplome:nth-child(even) { transform: rotate(1.1deg); }
+  .diplome::before { content: ""; position: absolute; top: -9px; left: 50%; width: 70px; height: 20px; transform: translateX(-50%) rotate(-3deg); background: var(--scotch); }
+  .niveau { align-self: flex-start; font-weight: 800; font-size: 15px; padding: 2px 10px; border-radius: 6px; background: var(--menthe); color: var(--sur-menthe); margin-bottom: 6px; }
+  .diplome .date { font-size: 22px; }
+  .diplome h4 { margin: 2px 0; font-size: 20px; line-height: 1.25; color: var(--encre); }
+  .diplome p { margin: 0; color: var(--doux); font-size: 15px; line-height: 1.4; }
+  @media (max-width: 1000px) { .diplomes { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 520px) { .diplomes { grid-template-columns: 1fr; } }
 
   /* Hors du code : la photo scotchée, et le panneau « quêtes annexes » de D */
   .hors { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
@@ -345,25 +348,15 @@
   <section id="parcours">
     <h2>Parcours</h2>
     <p class="chapeau">Mes postes, du plus récent au plus ancien. Fais défiler : la balle suit l'échange.</p>
-    <div class="parcours">
-      <div class="piste" data-piste>
-        <div class="balle" aria-hidden="true"></div>
-        <div class="etape"><div class="date">depuis mars 2026</div><h3>Alternante DevOps, <span class="insecable">M-Energies</span></h3><ul class="missions"><li>Missions à venir</li></ul></div>
-        <div class="etape"><div class="date">2024 à 2025, 1 an</div><h3>Développeuse web en alternance, <span class="insecable">Saint-Gobain</span> PAM</h3><ul class="missions"><li>Une appli web qui recense les applications du groupe dans chaque pays.</li><li>Une appli web et mobile de gestion des réunions, avec rôles et statistiques.</li><li>React, Node.js, PostgreSQL</li></ul></div>
-        <div class="etape"><div class="date">2024, 8 semaines</div><h3>Stage développeuse logiciel, VAD Concept</h3><ul class="missions"><li>Pour France Télévisions : un portail Unity (C#) pour gérer les joueurs et les questions des jeux télé.</li><li>Le site pour le télécharger et lire sa documentation.</li></ul></div>
-        <div class="etape"><div class="date">2022 à 2023, 11 mois</div><h3>Technicienne support informatique, Econocom</h3><p>En mission au Département de la Moselle</p><ul class="missions"><li>Aide aux utilisateurs, à distance et sur site.</li><li>Préparation et mise à jour des postes, suivi des tickets.</li></ul></div>
-      </div>
-      <div class="formation">
-        <h3>Formation</h3>
-        <ul>
-          <li><span class="date">2025 à 2027</span><b>Mastère Manager en architecture et applications logicielles des SI</b><span>CESI Nancy, en alternance</span></li>
-          <li><span class="date">2024 à 2025</span><b>BUT Informatique, 3<sup>e</sup> année</b><span>Université de Lorraine, Metz, en alternance</span></li>
-          <li><span class="date">2023 à 2024</span><b>DUT Informatique, passerelle en 1 an</b><span>Université de Lorraine, Metz</span></li>
-          <li><span class="date">2020 à 2022</span><b>BTS Systèmes numériques, informatique et réseaux</b><span>Lycée Charles de Foucauld, Nancy ; stage de technicienne informatique à la SNCF</span></li>
-          <li><span class="date">2018 à 2020</span><b>Bac STI2D, systèmes d'information et numérique</b><span>Lycée Charles Jully, Saint-Avold</span></li>
-        </ul>
-      </div>
+    <div class="piste" data-piste>
+      <div class="balle" aria-hidden="true"></div>
+      <div class="etape"><div class="date">depuis mars 2026</div><h3>Alternante DevOps, <span class="insecable">M-Energies</span></h3><ul class="missions"><li>Des applis web complètes, de l'écran à la base : React, Node.js, SQL Server.</li><li>Leur mise en ligne sur Azure (App Service, Static Web Apps, Key Vault), avec des workflows GitHub Actions.</li><li>Les accès des applis avec Microsoft Entra ID : inscriptions et rôles.</li><li>Des cahiers des charges, des présentations de projets.</li><li>Des agents IA au quotidien : ma configuration Claude Code de travail (agents, skills, commandes, hooks, mémoire).</li></ul></div>
+      <div class="etape"><div class="date">2024 à 2025, 1 an</div><h3>Développeuse web en alternance, <span class="insecable">Saint-Gobain</span> PAM</h3><ul class="missions"><li>Une appli web qui recense les applications du groupe dans chaque pays.</li><li>Une appli web et mobile de gestion des réunions, avec rôles et statistiques.</li><li>React, Node.js, PostgreSQL</li></ul></div>
+      <div class="etape"><div class="date">2024, 8 semaines</div><h3>Stage développeuse logiciel, VAD Concept</h3><ul class="missions"><li>Pour France Télévisions : un portail Unity (C#) pour gérer les joueurs et les questions des jeux télé.</li><li>Le site pour le télécharger et lire sa documentation.</li></ul></div>
+      <div class="etape"><div class="date">2022 à 2023, 11 mois</div><h3>Technicienne support informatique, Econocom</h3><p>En mission au Département de la Moselle</p><ul class="missions"><li>Aide aux utilisateurs, à distance et sur site.</li><li>Préparation et mise à jour des postes, suivi des tickets.</li></ul></div>
     </div>
+    <h3 class="sous-titre">Formation</h3>
+    <ul class="diplomes"><li class="diplome"><span class="niveau">Bac</span><div class="date">2018 à 2020</div><h4>Bac STI2D, systèmes d'information et numérique</h4><p>Lycée Charles Jully, Saint-Avold</p></li><li class="diplome"><span class="niveau">Bac+2</span><div class="date">2020 à 2022</div><h4>BTS Systèmes numériques, informatique et réseaux</h4><p>Lycée Charles de Foucauld, Nancy ; stage de technicienne informatique à la SNCF</p></li><li class="diplome"><span class="niveau">Bac+2</span><div class="date">2023 à 2024</div><h4>DUT Informatique, passerelle en 1 an</h4><p>Université de Lorraine, Metz</p></li><li class="diplome"><span class="niveau">Bac+3</span><div class="date">2024 à 2025</div><h4>BUT Informatique, 3<sup>e</sup> année</h4><p>Université de Lorraine, Metz, en alternance</p></li><li class="diplome"><span class="niveau">Bac+5</span><div class="date">2025 à 2027</div><h4>Mastère Manager en architecture et applications logicielles des SI</h4><p>CESI Nancy, en alternance</p></li></ul>
   </section>
 
   <section id="hors">
