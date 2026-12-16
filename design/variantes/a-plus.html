@@ -114,6 +114,9 @@
   .v-capture { position: relative; overflow: hidden; min-height: 0; background: var(--emplacement); }
   .v-ecrans { display: flex; justify-content: center; align-items: center; gap: 6px; padding: 10px 6px; min-height: 0; background: var(--emplacement); }
   .v-ecrans img { width: 31%; height: auto; border-radius: 8px; box-shadow: 0 2px 6px rgba(20, 33, 61, .25); }
+  /* Un autocollant posé au centre de l'emplacement, légèrement penché */
+  .v-logo { min-height: 0; padding: 18px; background: var(--emplacement); }
+  .v-logo img { width: 62%; height: auto; transform: rotate(-6deg); filter: drop-shadow(0 4px 6px rgba(20, 33, 61, .3)); }
   .v-capture img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .v-menthe { background: #00a88f; color: #14213d; }
   .v-or { background: #ffc233; color: #14213d; }
@@ -286,7 +289,7 @@
       </article>
       <article class="carte">
         <div class="carte-interieur">
-          <button class="face face-avant" aria-label="Retourner la carte ia-kit"><span class="visuel v-capture"><img src="img/iakit.jpg" alt="Carte d'ia-kit : l'équipe, les commandes, les outils et les gardiens autour du plugin"></span><span class="nom">ia-kit <small>agents IA</small></span></button>
+          <button class="face face-avant" aria-label="Retourner la carte ia-kit"><span class="visuel v-logo"><img src="img/claude.png" alt="La mascotte de Claude Code, en autocollant"></span><span class="nom">ia-kit <small>agents IA</small></span></button>
           <div class="face face-arriere"><h3>ia-kit</h3><p>Ma boîte à outils pour coder avec l'IA : une équipe d'agents, des commandes et des gardiens automatiques.</p><div class="techno">Claude Code, agents, skills</div><div class="liens"><a href="https://github.com/Gwendo8/ia">Voir le code</a><button class="retour">Retourner</button></div></div>
         </div>
       </article>
