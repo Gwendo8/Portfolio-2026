@@ -16,9 +16,10 @@ Statut : faite
 
 ### Design
 
-Statut : en cours — variante « A+ » et palette « Menthe et or » validées ; prochaine étape : écrire la page `a-plus.html`, puis `DESIGN.md` et maquettes Figma.
+Statut : en cours — page `a-plus.html` écrite, en attente des retours de l'utilisatrice ; ensuite `DESIGN.md` et maquettes Figma.
 
 - `design/variantes/a-carnet.html`, `b-table.html`, `c-manga.html`, `d-jeu.html`, `e-autocollants.html` : une page d'aperçu autonome par variante (tout le site, clair et sombre).
+- `design/variantes/a-plus.html` : la variante retenue (A+, palette Menthe et or), tout le site en clair et en sombre ; vérifiée en 1440, 800 et 320 px.
 - `design/variantes/apercu.html` : affiche une variante en téléphone (375 / 320 px) et en ordinateur, côte à côte.
 - `design/variantes/palettes.html` : les 3 palettes proposées autour de `#e6f2ff`, en situation, en clair et en sombre. Dans l'accueil, le nom est un paragraphe `.titre` (plus un titre `h3`).
 - `design/variantes/img/` : copies allégées des photos, ignorées par Git.
@@ -85,5 +86,6 @@ Statut : à faire — à la main, ia-kit n'a pas de commande pour Cloudflare Pag
 - 2026-12-16 — Retours de l'utilisatrice sur les 5 variantes (ses mots) : A préférée et la plus propre, mais « un peu vide, surtout sur les côtés » ; aime le parcours de B (balle qui va de gauche à droite), le hors du code de D (écran de jeu), le découpage du début façon manga (C), la liste « autres projets » de E ; n'aime pas vraiment les couleurs des variantes, sauf le bleu clair de D (`#e6f2ff`). Prochaine étape : faire valider la reformulation (mélange sur la base de A), puis proposer 2 ou 3 palettes autour du bleu clair.
 - 2026-12-16 — Variante A+ validée ; 3 palettes proposées (`palettes.html`, vérifiées en 1440 et 320 px), « Menthe et or » choisie ; portrait remis en case haute pour garder la tête entière. Dossier `.playwright-mcp/` supprimé ; agent design d'ia-kit modifié (étape 1 : exemples du même type que le projet, « j'aime / j'aime pas »).
 - 2026-12-16 — `palettes.html` : le nom de l'accueil passe d'un titre `h3` à un paragraphe `<p class="titre">`, même apparence. Raison : la page sautait du `h1` au `h3` (ordre des titres signalé par le contrôle de design, utile aux lecteurs d’écran).
+- 2026-12-16 — Disposition de l'accueil validée (photo en pleine hauteur) ; page `a-plus.html` écrite et vérifiée (1440, 800, 320 px, clair et sombre, carte retournée). Corrigé à 320 px : en-tête sur une ligne, scotch qui débordait, noms à trait d'union insécables. Textes ajoutés à valider : post-it du contact et « — la règle du jeu ».
 
-<!-- ia-kit:synchro arbre=27faba143801ef515e6cdb90f183d9881cd985a3 projet=620936b725fca1c507711cd3c6f2595bc3d5e81a : point de synchro des hooks ia-kit, ne pas modifier -->
+<!-- ia-kit:synchro arbre=bc70e246743c5a391b78ff92bb1121538ac845f0 projet=db2305355d8b66ebdcb71801ab2c555bbeb2cd2d : point de synchro des hooks ia-kit, ne pas modifier -->
