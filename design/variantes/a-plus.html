@@ -111,6 +111,8 @@
   .carte:not(.retournee) .face-arriere, .carte.retournee .face-avant { visibility: hidden; }
   .face-avant { cursor: pointer; border: 0; font: inherit; color: inherit; text-align: left; }
   .visuel { flex: 1; display: grid; place-items: center; font: 800 30px/1 "Bricolage Grotesque"; letter-spacing: -.02em; }
+  .v-capture { position: relative; overflow: hidden; min-height: 0; background: var(--emplacement); }
+  .v-capture img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .v-menthe { background: #00a88f; color: #14213d; }
   .v-or { background: #ffc233; color: #14213d; }
   .v-encre { background: #14213d; color: #ffffff; }
@@ -137,17 +139,32 @@
   @media (max-width: 860px) { .autres ul { grid-template-columns: 1fr; } }
   @media (max-width: 520px) { .autres li { grid-template-columns: 1fr auto; } .autres li span { grid-column: 1 / -1; order: 3; } }
 
-  /* Spécialité IA : feuille de composition d'équipe à gauche, la phrase clé à droite */
-  .ia { display: grid; grid-template-columns: 1.5fr 1fr; gap: 48px; align-items: center; }
+  /* Spécialité IA : la feuille d'équipe à gauche, trois post-it à droite (commandes, outils, gardiens),
+     puis la phrase et le bouton vers la carte complète d'ia-kit */
+  .ia { display: grid; grid-template-columns: 1.5fr 1fr; gap: 40px 48px; align-items: start; }
   .feuille { background: var(--panneau); box-shadow: var(--ombre); padding: 26px clamp(16px, 4vw, 34px); }
+  .feuille h3, .famille h3 { margin: 0 0 12px; font-size: 20px; color: var(--encre); display: flex; align-items: baseline; gap: 0 10px; flex-wrap: wrap; }
+  .nb { font-family: "Caveat", cursive; font-size: 30px; line-height: 1; color: var(--menthe-texte); }
   .feuille table { width: 100%; border-collapse: collapse; }
   .feuille th { text-align: left; font-size: 14px; color: var(--doux); font-weight: 600; padding: 0 8px 8px 0; border-bottom: 2px solid var(--encre); }
-  .feuille td { padding: 12px 8px 12px 0; border-bottom: 1px solid var(--emplacement); vertical-align: top; }
+  .feuille td { padding: 10px 8px 10px 0; border-bottom: 1px solid var(--emplacement); vertical-align: top; }
   .feuille td:first-child { font-weight: 800; color: var(--encre); padding-right: 22px; width: 38%; }
   .capitaine { font-family: "Caveat", cursive; font-size: 20px; color: var(--menthe-texte); font-weight: 700; display: block; line-height: 1; }
-  .message { margin: 0; font-size: clamp(24px, 2.8vw, 34px); font-weight: 700; line-height: 1.3; color: var(--encre); }
-  .message .note { display: block; margin-top: 18px; font-size: 26px; }
-  @media (max-width: 860px) { .ia { grid-template-columns: 1fr; gap: 32px; } }
+  .familles { display: flex; flex-direction: column; gap: 26px; padding-top: 8px; }
+  .famille { padding: 18px 20px 20px; box-shadow: var(--ombre); }
+  .famille p { margin: 0; line-height: 1.45; }
+  .famille .exemples { margin-top: 8px; font-family: "Caveat", cursive; font-weight: 700; font-size: 21px; line-height: 1.2; }
+  .famille:nth-child(1) { background: var(--or); color: var(--sur-or); transform: rotate(1.5deg); }
+  .famille:nth-child(2) { background: var(--panneau); transform: rotate(-1.2deg); }
+  .famille:nth-child(3) { background: var(--menthe); color: var(--sur-menthe); transform: rotate(1deg); }
+  .famille:nth-child(1) h3, .famille:nth-child(1) .nb { color: var(--sur-or); }
+  .famille:nth-child(3) h3, .famille:nth-child(3) .nb { color: var(--sur-menthe); }
+  .famille:nth-child(2) .exemples { color: var(--menthe-texte); }
+  .regle { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 24px 40px; flex-wrap: wrap; padding-top: 8px; }
+  .message { margin: 0; font-size: clamp(22px, 2.6vw, 32px); font-weight: 700; line-height: 1.3; color: var(--encre); max-width: 32ch; }
+  .message .note { display: block; margin-top: 10px; font-size: 26px; }
+  @media (max-width: 860px) { .ia { grid-template-columns: 1fr; gap: 32px; } .familles { padding-top: 0; } }
+  @media (max-width: 420px) { .feuille td:first-child { width: auto; padding-right: 12px; } }
 
   /* Parcours : un échange de ping. Le trait au centre, les étapes alternent à gauche et à droite,
      la balle descend avec le défilement en passant d'un côté à l'autre. */
@@ -254,13 +271,13 @@
       </article>
       <article class="carte">
         <div class="carte-interieur">
-          <button class="face face-avant" aria-label="Retourner la carte ia-kit"><span class="visuel v-encre">ia-kit</span><span class="nom">ia-kit <small>agents IA</small></span></button>
-          <div class="face face-arriere"><h3>ia-kit</h3><p>Mon équipe d'agents IA : chef de projet, base, back, front, design, audit. Elle m'aide à construire mes applis.</p><div class="techno">Claude Code, agents, skills</div><div class="liens"><a href="https://github.com/Gwendo8/ia">Voir le code</a><button class="retour">Retourner</button></div></div>
+          <button class="face face-avant" aria-label="Retourner la carte ia-kit"><span class="visuel v-capture"><img src="img/iakit.jpg" alt="Carte d'ia-kit : l'équipe, les commandes, les outils et les gardiens autour du plugin"></span><span class="nom">ia-kit <small>agents IA</small></span></button>
+          <div class="face face-arriere"><h3>ia-kit</h3><p>Ma boîte à outils pour coder avec l'IA : une équipe d'agents, des commandes et des gardiens automatiques.</p><div class="techno">Claude Code, agents, skills</div><div class="liens"><a href="https://github.com/Gwendo8/ia">Voir le code</a><button class="retour">Retourner</button></div></div>
         </div>
       </article>
       <article class="carte">
         <div class="carte-interieur">
-          <button class="face face-avant" aria-label="Retourner la carte SneakAI"><span class="visuel v-balle">SneakAI</span><span class="nom">SneakAI <small>vision</small></span></button>
+          <button class="face face-avant" aria-label="Retourner la carte SneakAI"><span class="visuel v-capture"><img src="img/sneakai.jpg" alt="SneakAI analyse la photo d'une paire de baskets"></span><span class="nom">SneakAI <small>vision</small></span></button>
           <div class="face face-arriere"><h3>SneakAI</h3><p>Prends une chaussure en photo : l'appli reconnaît sa marque.</p><div class="techno">Reconnaissance d'image</div><div class="liens"><a href="https://github.com/Gwendo8/ia-chaussure">Voir le code</a><button class="retour">Retourner</button></div></div>
         </div>
       </article>
@@ -278,9 +295,10 @@
 
   <section id="ia">
     <h2>Ma spécialité IA</h2>
-    <p class="chapeau">Je ne code pas seule : j'ai composé une équipe d'agents IA, chacun à son poste.</p>
+    <p class="chapeau">J'ai construit ia-kit, ma boîte à outils pour coder avec l'IA : une équipe d'agents, des commandes, des outils et des gardiens qui veillent tout seuls.</p>
     <div class="ia">
       <div class="feuille">
+        <h3>L'équipe <span class="nb">6 agents + le chef</span></h3>
         <table>
           <thead><tr><th>Poste</th><th>Ce qu'il fait</th></tr></thead>
           <tbody>
@@ -290,10 +308,19 @@
             <tr><td>Front</td><td>Construit les écrans à partir des maquettes.</td></tr>
             <tr><td>Design</td><td>Cherche l'inspiration et propose les styles.</td></tr>
             <tr><td>Auditeur</td><td>Relit tout : sécurité, qualité, accessibilité.</td></tr>
+            <tr><td>Chercheur</td><td>Fouille le code vite, pour pas cher.</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="message">L'IA va vite, mais <span class="surligne">c'est moi qui fixe la méthode et vérifie le résultat</span>.<span class="note">— la règle du jeu</span></p>
+      <div class="familles">
+        <div class="famille"><h3><span class="nb">8</span> commandes</h3><p>Ce que je tape pour lancer un travail.</p><p class="exemples">cahier des charges, squelettes, mise en ligne…</p></div>
+        <div class="famille"><h3><span class="nb">2</span> outils</h3><p>Ce que l'IA peut utiliser en plus.</p><p class="exemples">un navigateur pour vérifier les écrans, les bases en lecture seule</p></div>
+        <div class="famille"><h3><span class="nb">9</span> gardiens</h3><p>Ils se déclenchent tout seuls, au bon moment.</p><p class="exemples">notent les erreurs de l'IA, tiennent la carte du projet à jour…</p></div>
+      </div>
+      <div class="regle">
+        <p class="message">Les agents codent vite. <span class="surligne">Moi, je fixe les règles, je relis et je décide.</span><span class="note">— la règle du jeu</span></p>
+        <a class="btn btn-plein" href="https://gwendo8.github.io/ia/carte.html">Voir la carte d'ia-kit</a>
+      </div>
     </div>
   </section>
 
