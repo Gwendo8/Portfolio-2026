@@ -20,7 +20,7 @@ Statut : en cours — variante « A+ » et palette « Menthe et or » validées 
 
 - `design/variantes/a-carnet.html`, `b-table.html`, `c-manga.html`, `d-jeu.html`, `e-autocollants.html` : une page d'aperçu autonome par variante (tout le site, clair et sombre).
 - `design/variantes/apercu.html` : affiche une variante en téléphone (375 / 320 px) et en ordinateur, côte à côte.
-- `design/variantes/palettes.html` : les 3 palettes proposées autour de `#e6f2ff`, en situation, en clair et en sombre.
+- `design/variantes/palettes.html` : les 3 palettes proposées autour de `#e6f2ff`, en situation, en clair et en sombre. Dans l'accueil, le nom est un paragraphe `.titre` (plus un titre `h3`).
 - `design/variantes/img/` : copies allégées des photos, ignorées par Git.
 
 ### Langues FR / EN
@@ -84,5 +84,6 @@ Statut : à faire — à la main, ia-kit n'a pas de commande pour Cloudflare Pag
 - 2026-12-16 — Design : goûts recueillis sur 10 portfolios ciblés (One Page Love, Awwwards), 5 variantes écrites dans `design/variantes/` ; vérification à l'écran en attente (serveur local refusé, à autoriser).
 - 2026-12-16 — Retours de l'utilisatrice sur les 5 variantes (ses mots) : A préférée et la plus propre, mais « un peu vide, surtout sur les côtés » ; aime le parcours de B (balle qui va de gauche à droite), le hors du code de D (écran de jeu), le découpage du début façon manga (C), la liste « autres projets » de E ; n'aime pas vraiment les couleurs des variantes, sauf le bleu clair de D (`#e6f2ff`). Prochaine étape : faire valider la reformulation (mélange sur la base de A), puis proposer 2 ou 3 palettes autour du bleu clair.
 - 2026-12-16 — Variante A+ validée ; 3 palettes proposées (`palettes.html`, vérifiées en 1440 et 320 px), « Menthe et or » choisie ; portrait remis en case haute pour garder la tête entière. Dossier `.playwright-mcp/` supprimé ; agent design d'ia-kit modifié (étape 1 : exemples du même type que le projet, « j'aime / j'aime pas »).
+- 2026-12-16 — `palettes.html` : le nom de l'accueil passe d'un titre `h3` à un paragraphe `<p class="titre">`, même apparence. Raison : la page sautait du `h1` au `h3` (ordre des titres signalé par le contrôle de design, utile aux lecteurs d’écran).
 
-<!-- ia-kit:synchro arbre=60390eaac9bfb934b5b3c0c9147b38fa79277951 projet=ab722b2189ebc0a4a5e50f0612197dd7f8e113b0 : point de synchro des hooks ia-kit, ne pas modifier -->
+<!-- ia-kit:synchro arbre=27faba143801ef515e6cdb90f183d9881cd985a3 projet=620936b725fca1c507711cd3c6f2595bc3d5e81a : point de synchro des hooks ia-kit, ne pas modifier -->

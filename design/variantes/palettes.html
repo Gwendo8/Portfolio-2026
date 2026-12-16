@@ -41,8 +41,8 @@
   /* Le nom et la bulle à gauche ; la photo, verticale, prend toute la hauteur à droite pour garder la tête entière */
   .accueil { display: grid; grid-template-columns: 1.5fr 1fr; grid-template-rows: auto auto; gap: 10px; }
   .case-nom { padding: 22px; display: flex; flex-direction: column; justify-content: flex-end; }
-  .case-nom h3 { font-size: clamp(34px, 4.4vw, 50px); line-height: .92; font-weight: 800; letter-spacing: -.035em; margin: 0 0 10px; color: var(--encre); }
-  .case-nom h3 span { color: var(--accent-texte); display: block; }
+  .case-nom .titre { font-size: clamp(34px, 4.4vw, 50px); line-height: .92; font-weight: 800; letter-spacing: -.035em; margin: 0 0 10px; color: var(--encre); }
+  .case-nom .titre span { color: var(--accent-texte); display: block; }
   .situation { font-family: "Caveat", cursive; font-weight: 700; font-size: 21px; line-height: 1.2; color: var(--second-texte); margin: 0 0 14px; }
   .actions { display: flex; flex-wrap: wrap; gap: 10px; }
   .btn { font: 700 14px/1 "Bricolage Grotesque", sans-serif; padding: 11px 15px; border-radius: 8px; border: 2px solid var(--encre); text-decoration: none; }
@@ -108,7 +108,7 @@
       <p class="etiquette"></p>
       <div class="accueil">
         <div class="case case-nom vitesse">
-          <h3>Gwendoline <span>Dardari</span></h3>
+          <p class="titre">Gwendoline <span>Dardari</span></p>
           <p class="situation">Développeuse DevOps en alternance chez M-Energies<br>En mastère au CESI</p>
           <div class="actions"><a class="btn btn-plein" href="#">Voir mes projets</a><a class="btn btn-trait" href="#">Me contacter</a></div>
         </div>
