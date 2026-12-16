@@ -88,7 +88,7 @@
   .btn-trait { background: var(--panneau); color: var(--encre); }
   .btn-trait:hover { background: var(--or); color: var(--sur-or); }
   .case-bulle { display: grid; place-items: center; padding: 28px 22px 42px; }
-  .case-bulle .bulle { font-size: clamp(19px, 2vw, 23px); line-height: 1.35; max-width: 26ch; }
+  .case-bulle .bulle { font-size: clamp(19px, 2vw, 23px); line-height: 1.35; max-width: 30ch; padding: 26px 40px; }
   .case-portrait { grid-column: 2; grid-row: 1 / span 2; margin: 0; min-height: 520px; transform: rotate(1deg); }
   .case-portrait img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
   @media (max-width: 760px) {
@@ -193,7 +193,7 @@
   .contact { list-style: none; padding: 0; margin: 0; }
   .contact li { display: flex; justify-content: space-between; gap: 6px 16px; padding: 14px 0; border-bottom: 2px solid var(--encre); flex-wrap: wrap; }
   .contact span { color: var(--doux); }
-  .contact a { font-weight: 700; font-size: 19px; text-decoration: none; overflow-wrap: anywhere; }
+  .contact a { font-weight: 700; font-size: 19px; text-decoration: none; overflow-wrap: break-word; }
   .contact a:hover { text-decoration: underline wavy; }
   .postit { background: var(--or); color: var(--sur-or); padding: 26px 24px 30px; transform: rotate(2.5deg); box-shadow: var(--ombre); max-width: 340px; justify-self: center; font-family: "Caveat", cursive; font-weight: 700; font-size: 28px; line-height: 1.2; }
   @media (max-width: 760px) { .contact-zone { grid-template-columns: 1fr; gap: 36px; } .postit { justify-self: start; } }
@@ -232,7 +232,7 @@
         <a class="btn btn-trait" href="#contact">Me contacter</a>
       </div>
     </div>
-    <div class="case case-bulle trame"><p class="bulle">Je code des applis, et les agents IA qui m'aident à les coder.</p></div>
+    <div class="case case-bulle trame"><p class="bulle">Je crée des applis web de A&nbsp;à&nbsp;Z, avec une équipe d'agents IA que j'ai construite moi&#8209;même.</p></div>
     <figure class="case case-portrait"><img src="img/portrait.jpg" alt="Portrait de Gwendoline"></figure>
   </section>
 
@@ -261,17 +261,17 @@
       <article class="carte">
         <div class="carte-interieur">
           <button class="face face-avant" aria-label="Retourner la carte SneakAI"><span class="visuel v-balle">SneakAI</span><span class="nom">SneakAI <small>vision</small></span></button>
-          <div class="face face-arriere"><h3>SneakAI</h3><p>Prends une chaussure en photo : l'appli reconnaît sa marque.</p><div class="techno">Reconnaissance d'image</div><div class="liens"><a href="#">Voir le code</a><button class="retour">Retourner</button></div></div>
+          <div class="face face-arriere"><h3>SneakAI</h3><p>Prends une chaussure en photo : l'appli reconnaît sa marque.</p><div class="techno">Reconnaissance d'image</div><div class="liens"><a href="https://github.com/Gwendo8/ia-chaussure">Voir le code</a><button class="retour">Retourner</button></div></div>
         </div>
       </article>
     </div>
     <div class="autres">
       <h3>Autres projets</h3>
       <ul>
-        <li><b>ReuniGo</b><span>Gestion de réunions, créée chez Saint-Gobain</span><a href="#">Code</a></li>
-        <li><b>AnimeDeck</b><span>Appli mobile pour gérer ses cartes d'animés</span><a href="#">Code</a></li>
-        <li><b>Bubble Up</b><span>Un petit jeu où l'on éclate des bulles</span><a href="#">Code</a></li>
-        <li><b>Piano</b><span>Une appli pour jouer du piano</span><a href="#">Code</a></li>
+        <li><b>ReuniGo</b><span>Gestion de réunions, créée chez <span class="insecable">Saint-Gobain</span></span><a href="https://reunigo.netlify.app/">En ligne</a></li>
+        <li><b>AnimeDeck</b><span>Appli mobile pour gérer ses cartes d'animés</span><a href="https://github.com/Gwendo8/projet-carte-ionic">Code</a></li>
+        <li><b>Bubble Up</b><span>Un petit jeu où l'on éclate des bulles</span><a href="https://bubblegamegwendo.netlify.app/">En ligne</a></li>
+        <li><b>Piano</b><span>Une appli pour jouer du piano</span><a href="https://pianogwendo.netlify.app/">En ligne</a></li>
       </ul>
     </div>
   </section>
@@ -332,9 +332,9 @@
     <p class="chapeau">Le plus simple : un mail.</p>
     <div class="contact-zone">
       <ul class="contact">
-        <li><span>E-mail</span><a href="#">adresse@gmail.com</a></li>
-        <li><span>Téléphone</span><a href="#">06 00 00 00 00</a></li>
-        <li><span>LinkedIn</span><a href="#">Gwendoline Dardari</a></li>
+        <li><span>E-mail</span><a href="mailto:gwendolinedardari7@gmail.com">gwendolinedardari7@<wbr>gmail.com</a></li>
+        <li><span>Téléphone</span><a href="tel:+33750249632">07 50 24 96 32</a></li>
+        <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/gwendoline-d-5338601ab/">Gwendoline Dardari</a></li>
         <li><span>GitHub</span><a href="https://github.com/Gwendo8">Gwendo8</a></li>
       </ul>
       <p class="postit">Une alternance, un poste, une question ? Écris-moi, je réponds vite.</p>

@@ -16,7 +16,7 @@ Statut : faite
 
 ### Design
 
-Statut : en cours — page `a-plus.html` écrite, en attente des retours de l'utilisatrice ; ensuite `DESIGN.md` et maquettes Figma.
+Statut : en cours — page `a-plus.html` en cours de correction après les retours de l'utilisatrice (restent : vraies images des cartes projets, phrase de la spécialité IA et lien vers la carte d'ia-kit) ; ensuite `DESIGN.md` et maquettes Figma.
 
 - `design/variantes/a-carnet.html`, `b-table.html`, `c-manga.html`, `d-jeu.html`, `e-autocollants.html` : une page d'aperçu autonome par variante (tout le site, clair et sombre).
 - `design/variantes/a-plus.html` : la variante retenue (A+, palette Menthe et or), tout le site en clair et en sombre ; vérifiée en 1440, 800 et 320 px.
@@ -88,5 +88,6 @@ Statut : à faire — à la main, ia-kit n'a pas de commande pour Cloudflare Pag
 - 2026-12-16 — `palettes.html` : le nom de l'accueil passe d'un titre `h3` à un paragraphe `<p class="titre">`, même apparence. Raison : la page sautait du `h1` au `h3` (ordre des titres signalé par le contrôle de design, utile aux lecteurs d’écran).
 - 2026-12-16 — Disposition de l'accueil validée (photo en pleine hauteur) ; page `a-plus.html` écrite et vérifiée (1440, 800, 320 px, clair et sombre, carte retournée). Corrigé à 320 px : en-tête sur une ligne, scotch qui débordait, noms à trait d'union insécables. Textes ajoutés à valider : post-it du contact et « — la règle du jeu ».
 - 2026-12-16 — Retours de l'utilisatrice sur A+ : bonne base. Corrigé : chiffres du ping alignés, club « SAV TT Verdun » (plus Faulquemont), « 280e française ». En attente : (1) phrase d'accroche « Je code des applis, et les agents IA… » jugée incompréhensible, à remplacer ; (2) vraies images pour les cartes projets ; (3) autres projets : tous visibles en ligne sauf SneakAI (GitHub seul) — liens dans l'ancien portfolio (`Gwendo8/Portfolio`, `index.html`) ; (4) spécialité IA : la phrase ne la convainc pas, et ia-kit n'est pas qu'une équipe d'agents (commandes, outils, gardiens…) : ajouter un lien vers la carte du plugin (https://gwendo8.github.io/ia/carte.html) ; (5) contact : simple pour la V1.
+- 2026-12-16 — `a-plus.html`, suite des retours : nouvelle phrase d'accroche (« Je crée des applis web de A à Z, avec une équipe d'agents IA que j'ai construite moi-même. », bulle élargie à 30ch) ; vrais liens des autres projets (ReuniGo, Bubble Up et Piano « En ligne », AnimeDeck et SneakAI vers GitHub) ; vraies coordonnées dans le contact (e-mail avec coupure possible après « @ », `overflow-wrap: break-word` au lieu de `anywhere`). Phrase d'accroche : validée par l'utilisatrice ? ❓ à demander. Changement de coupure du contact : ❓ à demander.
 
-<!-- ia-kit:synchro arbre=e4f97d89f5e788919d1634b421807c5f0e998f48 projet=05ad7b3807361051c350bc9a310d7b47cae28949 : point de synchro des hooks ia-kit, ne pas modifier -->
+<!-- ia-kit:synchro arbre=86959c8cd7d5b8a3501fd37baaf3b122eb7ce097 projet=b1bed92684132e3d2c8975e44ed595ed6ecf5da3 : point de synchro des hooks ia-kit, ne pas modifier -->
