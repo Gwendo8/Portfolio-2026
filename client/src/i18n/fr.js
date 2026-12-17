@@ -160,6 +160,100 @@ const fr = {
     },
     bouton: 'Voir la carte d’ia-kit',
   },
+  parcours: {
+    formation: 'Formation',
+    postes: {
+      menergies: {
+        date: 'depuis mars 2026',
+        titre: 'Alternante DevOps, M‑Energies',
+        missions: [
+          'Des applis web complètes, de l’écran à la base : React, Node.js, SQL Server.',
+          'Leur mise en ligne sur Azure (App Service, Static Web Apps, Key Vault), avec des workflows GitHub Actions.',
+          'Les accès des applis avec Microsoft Entra ID : inscriptions et rôles.',
+          'Des cahiers des charges, des présentations de projets.',
+          'Des agents IA au quotidien : ma configuration Claude Code de travail (agents, skills, commandes, hooks, mémoire).',
+        ],
+      },
+      saintgobain: {
+        date: '2024 à 2025, 1 an',
+        titre: 'Développeuse web en alternance, Saint‑Gobain PAM',
+        missions: [
+          'Une appli web qui recense les applications du groupe dans chaque pays.',
+          'Une appli web et mobile de gestion des réunions, avec rôles et statistiques.',
+          'React, Node.js, PostgreSQL',
+        ],
+      },
+      vad: {
+        date: '2024, 8 semaines',
+        titre: 'Stage développeuse logiciel, VAD Concept',
+        missions: [
+          'Pour France Télévisions : un portail Unity (C#) pour gérer les joueurs et les questions des jeux télé.',
+          'Le site pour le télécharger et lire sa documentation.',
+        ],
+      },
+      econocom: {
+        date: '2022 à 2023, 11 mois',
+        titre: 'Technicienne support informatique, Econocom',
+        lieu: 'En mission au Département de la Moselle',
+        missions: [
+          'Aide aux utilisateurs, à distance et sur site.',
+          'Préparation et mise à jour des postes, suivi des tickets.',
+        ],
+      },
+    },
+    diplomes: {
+      bac: {
+        niveau: 'Bac',
+        date: '2018 à 2020',
+        titre: 'Bac STI2D, systèmes d’information et numérique',
+        lieu: 'Lycée Charles Jully, Saint\u2011Avold',
+      },
+      bts: {
+        niveau: 'Bac+2',
+        date: '2020 à 2022',
+        titre: 'BTS Systèmes numériques, informatique et réseaux',
+        lieu: 'Lycée Charles de Foucauld, Nancy ; stage de technicienne informatique à la SNCF',
+      },
+      dut: {
+        niveau: 'Bac+2',
+        date: '2023 à 2024',
+        titre: 'DUT Informatique, passerelle en 1 an',
+        lieu: 'Université de Lorraine, Metz',
+      },
+      but: {
+        niveau: 'Bac+3',
+        date: '2024 à 2025',
+        titre: 'BUT Informatique, parcours Réalisation d’applications, 3e année',
+        lieu: 'Université de Lorraine, Metz, en alternance',
+      },
+      master: {
+        niveau: 'Bac+5',
+        date: '2025 à 2027',
+        titre: 'Mastère Manager en architecture et applications logicielles des SI',
+        lieu: 'CESI Nancy, en alternance',
+      },
+    },
+  },
+  hors: {
+    photoAlt: 'Gwendoline au service pendant un match de tennis de table',
+    legende: 'au service',
+    tampon: ['Saison', '2026'],
+    note: 'quêtes annexes',
+    titre: 'Tennis de table, en compétition',
+    points: 'Points',
+    classement: 'Classement',
+    rang: { exposant: 'e', precision: 'française' },
+    club: 'Club',
+    pastilles: ['Animés', 'Jeux vidéo'],
+  },
+  contact: {
+    listeLabel: 'Mes coordonnées',
+    email: 'E-mail',
+    telephone: 'Téléphone',
+    linkedin: 'LinkedIn',
+    github: 'GitHub',
+    postit: 'Un poste, une question ? Écris-moi, je réponds vite.',
+  },
   notFound: {
     titre: 'Page introuvable',
     texte: 'Cette page n’existe pas (ou plus). Le carnet continue sur la page d’accueil.',

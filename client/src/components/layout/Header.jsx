@@ -18,7 +18,7 @@ export default function Header() {
         >
           {t.header.signature}
         </a>
-        <nav aria-label={t.header.menuLabel} className="flex gap-5 max-[860px]:hidden">
+        <nav aria-label={t.header.menuLabel} className="flex gap-5 max-[861px]:hidden">
           {SECTIONS.map((id) => (
             <a
               key={id}

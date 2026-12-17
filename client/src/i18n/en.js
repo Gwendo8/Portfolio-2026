@@ -157,6 +157,100 @@ const en = {
     },
     bouton: 'See the ia-kit map',
   },
+  parcours: {
+    formation: 'Education',
+    postes: {
+      menergies: {
+        date: 'since March 2026',
+        titre: 'DevOps work-study student, M‑Energies',
+        missions: [
+          'Complete web apps, from the screen to the database: React, Node.js, SQL Server.',
+          'Putting them online on Azure (App Service, Static Web Apps, Key Vault), with GitHub Actions workflows.',
+          'App access with Microsoft Entra ID: registrations and roles.',
+          'Requirements documents and project presentations.',
+          'AI agents every day: my own Claude Code setup for work (agents, skills, commands, hooks, memory).',
+        ],
+      },
+      saintgobain: {
+        date: '2024 to 2025, 1 year',
+        titre: 'Web developer, work-study, Saint‑Gobain PAM',
+        missions: [
+          'A web app that lists the group’s applications in each country.',
+          'A web and mobile app to manage meetings, with roles and statistics.',
+          'React, Node.js, PostgreSQL',
+        ],
+      },
+      vad: {
+        date: '2024, 8 weeks',
+        titre: 'Software developer intern, VAD Concept',
+        missions: [
+          'For France Télévisions: a Unity (C#) portal to manage the players and the questions of TV game shows.',
+          'The website to download it and read its documentation.',
+        ],
+      },
+      econocom: {
+        date: '2022 to 2023, 11 months',
+        titre: 'IT support technician, Econocom',
+        lieu: 'On assignment at the Moselle Departmental Council',
+        missions: [
+          'Helping users, remotely and on site.',
+          'Setting up and updating computers, following tickets.',
+        ],
+      },
+    },
+    diplomes: {
+      bac: {
+        niveau: 'Bac',
+        date: '2018 to 2020',
+        titre: 'Bac STI2D, information systems and digital technology',
+        lieu: 'Lycée Charles Jully, Saint\u2011Avold',
+      },
+      bts: {
+        niveau: 'Bac+2',
+        date: '2020 to 2022',
+        titre: 'BTS Digital Systems, computing and networks',
+        lieu: 'Lycée Charles de Foucauld, Nancy; IT technician internship at SNCF',
+      },
+      dut: {
+        niveau: 'Bac+2',
+        date: '2023 to 2024',
+        titre: 'DUT Computer Science, 1-year bridge year',
+        lieu: 'Université de Lorraine, Metz',
+      },
+      but: {
+        niveau: 'Bac+3',
+        date: '2024 to 2025',
+        titre: 'BUT Computer Science, Application Development track, 3rd year',
+        lieu: 'Université de Lorraine, Metz, work-study',
+      },
+      master: {
+        niveau: 'Bac+5',
+        date: '2025 to 2027',
+        titre: 'Master’s in software architecture and information systems management',
+        lieu: 'CESI Nancy, work-study',
+      },
+    },
+  },
+  hors: {
+    photoAlt: 'Gwendoline serving during a table tennis match',
+    legende: 'serving',
+    tampon: ['Season', '2026'],
+    note: 'side quests',
+    titre: 'Table tennis, in competition',
+    points: 'Points',
+    classement: 'Ranking',
+    rang: { exposant: 'th', precision: 'in France' },
+    club: 'Club',
+    pastilles: ['Anime', 'Video games'],
+  },
+  contact: {
+    listeLabel: 'My contact details',
+    email: 'Email',
+    telephone: 'Phone',
+    linkedin: 'LinkedIn',
+    github: 'GitHub',
+    postit: 'A job, a question? Write to me, I reply fast.',
+  },
   notFound: {
     titre: 'Page not found',
     texte: 'This page does not exist (anymore). The notebook goes on at the home page.',

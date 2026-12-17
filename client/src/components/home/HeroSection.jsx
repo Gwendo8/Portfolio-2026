@@ -12,7 +12,7 @@ export default function HeroSection() {
     <section
       id="accueil"
       aria-label={hero.prenom + ' ' + hero.nom}
-      className="grid grid-cols-[1.9fr_1fr] gap-3.5 pt-7 pb-11 max-[760px]:grid-cols-1 max-[760px]:pt-6"
+      className="grid grid-cols-[1.9fr_1fr] gap-3.5 pt-7 pb-11 max-[761px]:grid-cols-1 max-[761px]:pt-6"
     >
       <Case effet="vitesse" className="flex flex-col justify-end p-[clamp(22px,3vw,36px)]">
         <h1 className="m-0 mb-3.5 text-[clamp(36px,5vw,66px)] leading-none font-extrabold tracking-[-0.03em] text-encre">
@@ -38,7 +38,7 @@ export default function HeroSection() {
 
       <Case
         effet="trame"
-        className="grid place-items-center px-[22px] pt-[18px] pb-[34px] max-[760px]:order-1"
+        className="grid place-items-center px-[22px] pt-[18px] pb-[34px] max-[761px]:order-1"
       >
         <p className="bulle m-0 max-w-[32ch] px-9 py-5 max-[560px]:px-5 text-center text-[clamp(18px,1.7vw,21px)] leading-[1.35] font-bold">
           {hero.accroche}
@@ -47,7 +47,7 @@ export default function HeroSection() {
 
       <Case
         as="figure"
-        className="m-0 rotate-1 col-start-2 row-span-2 row-start-1 max-[760px]:col-auto max-[760px]:row-auto max-[760px]:aspect-[4/5] max-[760px]:max-h-[300px] max-[760px]:-order-1"
+        className="m-0 rotate-1 col-start-2 row-span-2 row-start-1 max-[761px]:col-auto max-[761px]:row-auto max-[761px]:aspect-[4/5] max-[761px]:max-h-[300px] max-[761px]:-order-1"
       >
         <img
           src="/img/portrait.jpg"
