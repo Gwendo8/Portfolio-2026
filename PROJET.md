@@ -34,7 +34,7 @@ Statut : faite (bloc 1) — textes EN validés par l'utilisatrice (2026-12-17).
 - `client/src/i18n/fr.js`, `en.js` : tous les textes, même forme (un test compare les clés) ; `langues.js` (liste des langues), `LanguageProvider.jsx` + `LanguageContext.js` (fournisseur), `hooks/i18n/useLanguage.js` → `{ lang, setLang, t }`.
 - `client/src/hooks/theme/useTheme.js` ; `client/src/utils/preferences.js` (langue et thème initiaux, lecture protégée du `localStorage`).
 - `client/src/components/layout/` : `Header.jsx`, `LanguageToggle.jsx`, `ThemeToggle.jsx`, `outil.js` (apparence des boutons d'outil), `Layout.jsx`.
-- Fondations : `client/src/index.css` (variables de DESIGN.md, `@theme inline`, polices `@fontsource`, carreaux, classes `.btn`, `.trame`, `.vitesse`, `.bulle`, `.scotch-photo`) ; `client/src/components/ui/` : `Button`, `Section`, `Case`.
+- Fondations : `client/src/index.css` (variables de DESIGN.md, `@theme inline`, polices `@fontsource`, carreaux, classes `.btn`, `.trame`, `.vitesse`, `.bulle`, `.scotch-photo`) ; `client/src/components/ui/` : `Button` (option `externe`), `Section`, `Case`, `LienExterne` (nouvel onglet, `rel="noopener noreferrer"`, mention masquée `t.commun.nouvelOnglet` pour les lecteurs d'écran).
 - Anti-flash : script en tête de `client/index.html` (applique le thème mémorisé).
 - Comment ajouter les textes d'une section : une entrée par section dans `fr.js` et `en.js` (même clés), lue par `t.<section>`.
 
@@ -47,11 +47,21 @@ Statut : faite (bloc 1)
 
 ### Projets (cartes à retourner + autres projets)
 
-Statut : à faire
+Statut : faite (bloc 2) — textes EN validés par l'utilisatrice (2026-12-17).
+
+- `client/src/components/projects/` : `ProjectsSection.jsx` (grille), `ProjectCard.jsx` (face avant = bouton, dos = description et lien ; face cachée `inert` ; Échap ramène à l'avant), `ProjectVisual.jsx` (`duo`, `ecrans`, `logo`), `OtherProjects.jsx` ; hook `client/src/hooks/projects/useFlipCard.js` (état et déplacement du focus) ; CSS de la 3D et des visuels : `client/src/styles/cartes.css` (importé par `index.css`).
+- Données (années, liens, images) : `client/src/data/projets.js` ; textes : `t.projets` dans `fr.js` / `en.js`.
+- Images : `client/public/img/` (9 captures + `claude.png`). Test e2e : `e2e/projets.spec.js` (retourner à la souris et au clavier, lien en anglais, lien d'évitement).
 
 ### Ma spécialité IA
 
-Statut : à faire
+Statut : faite (bloc 2) — textes EN validés par l'utilisatrice (2026-12-17).
+
+- `client/src/components/ia/` : `AiSection.jsx`, `TeamSheet.jsx` (tableau), `FamilyNote.jsx` (post-it) ; nombres et lien de la carte dans `client/src/data/ia.js` ; textes : `t.ia`. Classe `.surligne` dans `index.css`.
+
+### Lien d'évitement
+
+Statut : faite (bloc 2) — `client/src/components/layout/SkipLink.jsx` (+ test), placé dans `Layout.jsx` ; `<main id="contenu" tabIndex={-1}>`. Texte : `t.header.evitement`.
 
 ### Parcours (balle de ping)
 
@@ -90,9 +100,14 @@ Statut : à faire — à la main, ia-kit n'a pas de commande pour Cloudflare Pag
 
 - **Langue et thème** (2026-12-17, réponses de l'utilisatrice) : français par défaut même si le navigateur est en anglais ; clair par défaut sans suivre l'appareil ; choix mémorisé (`localStorage`) seulement quand la personne clique ; `?theme=dark` dans l'adresse pour les captures et les tests (non mémorisé). Pas de bibliothèque d'i18n : un contexte React et deux fichiers de textes. Alternance en anglais : « work-study student » (pas « apprentice »).
 - **Page 404 gardée** (2026-12-17) : aux couleurs du site, FR et EN, bouton vers l'accueil.
+- **Liens vers d'autres sites dans un nouvel onglet** (2026-12-17, choix de l'utilisatrice) : un recruteur garde le portfolio ouvert. Composant `LienExterne` ; le lecteur d'écran annonce « (nouvel onglet) ». À réutiliser pour les liens du contact (bloc 3).
 
 ## Pièges
 
+- **Tailwind `max-[Npx]` veut dire « moins de N px »** (et non « N px ou moins ») : à exactement 1020 px, `max-[1020px]` ne s'applique pas, alors que DESIGN.md dit « ≤ 1020 ». Dans le bloc 2, on écrit `max-[1021px]` pour couvrir « ≤ 1020 » (idem 861, 561, 521, 421). Le bloc 1 (`HeroSection`, `Header`) utilise encore `max-[760px]` et `max-[860px]` : décalage d'un pixel à exactement 760 et 860 px, à corriger avec le bloc 3.
+- **Retournement des cartes** : la face qui apparaît doit être visible tout de suite (`transition: visibility 0s`), sinon le focus donné à « Retourner » échoue ; seule la face qui se cache attend la fin du demi-tour (0,3 s). En plus, `inert` sur la face cachée.
+- Tailwind remet les `h3` et les liens sans graisse ni soulignement : les `h3` des cartes, listes et post-it ont `font-bold`, les liens des cartes et des autres projets sont soulignés (comme la maquette).
+- Un serveur `vite` déjà lancé empêche `npm run test:e2e` (verrou) : arrêter ce serveur, ou lancer Playwright avec une config temporaire ajoutant `--bypass-lock`.
 - À 320 px, « M-Energies » se coupe au trait d'union : utiliser un trait d'union insécable dans le texte du site.
 
 - Les espaces et traits d'union insécables des textes sont écrits en `\u00A0` et `\u2011` dans `fr.js` / `en.js` (ESLint refuse les espaces irrégulières écrites telles quelles).
@@ -127,6 +142,7 @@ Statut : à faire — à la main, ia-kit n'a pas de commande pour Cloudflare Pag
 - 2026-12-16 — `a-plus.html` validée par l'utilisatrice (« c'est bon pour moi pour le moment »). `DESIGN.md` écrit d'après cette page, contrastes recalculés (tous ≥ 4,5 en clair et en sombre). Points ouverts : publication des photos hors Git sur Cloudflare Pages, conditions d'usage de la mascotte Claude Code, polices servies par le site (`@fontsource`) plutôt que par Google.
 - 2026-12-16 — `DESIGN.md` validé par l'utilisatrice, avec ses choix : photos du site dans Git, mascotte autorisée, polices `@fontsource`.
 - 2026-12-17 — Étape design terminée : maquettes Figma remplacées par `a-plus.html` (choix de l'utilisatrice) ; dossier `.playwright-mcp/` supprimé. Prochaine étape : front.
-- 2026-12-17 — Front, bloc 1 : thème, polices, langues FR/EN, en-tête, accueil, page 404 ; tests, e2e et vérification visuelle (320 à 1440 px, clair/sombre, FR/EN) faits. Reste : blocs 2 et 3.
+- 2026-12-17 — Front, bloc 1 : thème, polices, langues FR/EN, en-tête, accueil, page 404 ; tests, e2e et vérification visuelle (320 à 1440 px, clair/sombre, FR/EN) faits. Validé par l'utilisatrice avec les textes EN ; « guards that watch on their own » devient « guards that run automatically ». Lien d'évitement ajouté au bloc 2, accepté par l'utilisatrice. Reste : blocs 2 et 3.
+- 2026-12-17 — Front, bloc 2 : cartes projets à retourner (clavier, focus, `inert`, mouvement réduit), autres projets, spécialité IA (équipe, post-it, phrase, bouton), lien d'évitement ; textes FR/EN, tests, e2e ; vérifié de 320 à 1440 px, clair et sombre, FR et EN, avant et après retournement. Validé par l'utilisatrice avec les textes EN. Liens externes passés en nouvel onglet (`LienExterne`, choix de l'utilisatrice) ; tests et e2e adaptés. Reste : bloc 3 (Parcours, Hors du code, Contact), et le décalage d'un pixel à 760 et 860 px du bloc 1.
 
-<!-- ia-kit:synchro arbre=a8cc76aca0660ddc9e0ae7745b9b336f75e117f3 projet=131550b22df52b002ad0ad09490069ab49ff0d00 : point de synchro des hooks ia-kit, ne pas modifier -->
+<!-- ia-kit:synchro arbre=0d5750f4acf268072e46940d2c67d05fc4abefa8 projet=baea9c7d51f934884ceeccc7ea8c70f2318f6ab9 : point de synchro des hooks ia-kit, ne pas modifier -->
