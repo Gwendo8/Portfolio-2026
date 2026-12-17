@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Contact — 4 versions à comparer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Caveat:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      // ?theme=dark pour voir la version sombre (comme a-plus.html)
+      if (new URLSearchParams(location.search).get('theme') === 'dark')
+        document.documentElement.dataset.theme = 'dark';
+    </script>
+    <style>
+      /* Page d'essai : 4 façons de refaire la section Contact, puis 2 mélanges des versions 3 et 4, dans le style de a-plus.html (DESIGN.md). */
+      :root {
+        --fond: #e6f2ff;
+        --panneau: #ffffff;
+        --encre: #14213d;
+        --texte: #14213d;
+        --doux: #4a5878;
+        --carreau: rgba(20, 33, 61, 0.08);
+        --emplacement: #d4e6fb;
+        --menthe: #00a88f;
+        --sur-menthe: #14213d;
+        --menthe-texte: #007a68;
+        --or: #ffc233;
+        --sur-or: #14213d;
+        --balle: #ff8a1f;
+        --scotch: rgba(255, 194, 51, 0.55);
+        --ombre: 0 1px 2px rgba(20, 33, 61, 0.18), 0 8px 18px -10px rgba(20, 33, 61, 0.35);
+        --trame: rgba(20, 33, 61, 0.16);
+        --vitesse: rgba(20, 33, 61, 0.07);
+        --ligne: rgba(20, 33, 61, 0.14);
+      }
+      [data-theme='dark'] {
+        --fond: #0f1a2e;
+        --panneau: #17243d;
+        --encre: #e8f0ff;
+        --texte: #e8f0ff;
+        --doux: #a8b9d6;
+        --carreau: rgba(232, 240, 255, 0.06);
+        --emplacement: #22345a;
+        --menthe: #2fd3b4;
+        --sur-menthe: #0f1a2e;
+        --menthe-texte: #5fe3c9;
+        --scotch: rgba(255, 194, 51, 0.35);
+        --ombre: 0 1px 2px rgba(0, 0, 0, 0.5), 0 10px 22px -10px rgba(0, 0, 0, 0.8);
+        --trame: rgba(232, 240, 255, 0.16);
+        --vitesse: rgba(232, 240, 255, 0.06);
+        --ligne: rgba(232, 240, 255, 0.14);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        overflow-x: clip;
+      }
+      body {
+        margin: 0;
+        color: var(--texte);
+        font:
+          400 17px/1.6 'Bricolage Grotesque',
+          sans-serif;
+        background-color: var(--fond);
+        background-image:
+          linear-gradient(var(--carreau) 1px, transparent 1px),
+          linear-gradient(90deg, var(--carreau) 1px, transparent 1px);
+        background-size: 22px 22px;
+      }
+      a {
+        color: var(--menthe-texte);
+      }
+      :focus-visible {
+        outline: 3px solid var(--menthe-texte);
+        outline-offset: 3px;
+        border-radius: 4px;
+      }
+      .main {
+        max-width: 1240px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+      section.main {
+        padding: 44px 20px 64px;
+      }
+      h2 {
+        font-size: clamp(34px, 5vw, 54px);
+        font-weight: 800;
+        line-height: 1.05;
+        color: var(--encre);
+        margin: 0 0 6px;
+        letter-spacing: -0.02em;
+      }
+      .chapeau {
+        color: var(--doux);
+        max-width: 60ch;
+        margin: 0 0 28px;
+      }
+      .ecrit {
+        font-family: 'Caveat', cursive;
+        font-weight: 700;
+      }
+      .btn {
+        display: inline-block;
+        font:
+          700 17px/1 'Bricolage Grotesque',
+          sans-serif;
+        padding: 15px 22px;
+        border-radius: 10px;
+        text-decoration: none;
+        border: 2px solid var(--encre);
+        cursor: pointer;
+        transition:
+          transform 0.15s,
+          box-shadow 0.15s;
+      }
+      .btn-plein {
+        background: var(--menthe);
+        color: var(--sur-menthe);
+        box-shadow: 4px 4px 0 var(--encre);
+      }
+      .btn-plein:hover {
+        transform: translate(-2px, -2px);
+        box-shadow: 6px 6px 0 var(--encre);
+      }
+      .btn-trait {
+        background: var(--panneau);
+        color: var(--encre);
+      }
+      .btn-trait:hover {
+        background: var(--or);
+        color: var(--sur-or);
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+      }
+      .mail {
+        overflow-wrap: break-word;
+      }
+
+      /* Bandeau qui sépare les versions (outil de comparaison, pas du site) */
+      .bandeau {
+        background: var(--encre);
+        color: var(--fond);
+        padding: 14px 20px;
+        font:
+          600 15px/1.4 system-ui,
+          sans-serif;
+      }
+      .bandeau strong {
+        font-size: 18px;
+        display: block;
+      }
+
+      /* Petites icônes */
+      .ico {
+        width: 1em;
+        height: 1em;
+        vertical-align: -0.12em;
+        fill: currentColor;
+      }
+
+      /* ---------- Version 1 : la note manuscrite + grosses tuiles ---------- */
+      .v1 {
+        display: grid;
+        grid-template-columns: 1fr 1.1fr;
+        gap: 48px;
+        align-items: center;
+      }
+      .lettre {
+        position: relative;
+        background: var(--panneau);
+        box-shadow: var(--ombre);
+        transform: rotate(-1.5deg);
+        padding: 30px 30px 26px 56px;
+        background-image:
+          linear-gradient(90deg, transparent 40px, rgba(255, 90, 90, 0.45) 40px 42px, transparent 42px),
+          repeating-linear-gradient(transparent 0 37px, var(--ligne) 37px 38px);
+        background-position: 0 0, 0 20px;
+        font-size: 28px;
+        line-height: 38px;
+        color: var(--encre);
+      }
+      .lettre::before {
+        content: '';
+        position: absolute;
+        top: -14px;
+        left: 50%;
+        width: 110px;
+        height: 28px;
+        margin-left: -55px;
+        background: var(--scotch);
+        transform: rotate(-4deg);
+      }
+      .lettre p {
+        margin: 0;
+      }
+      .lettre .signe {
+        text-align: right;
+        color: var(--menthe-texte);
+      }
+      .tuiles {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+      }
+      .tuile {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        padding: 18px 18px 16px;
+        background: var(--panneau);
+        border: 3px solid var(--encre);
+        border-radius: 14px;
+        box-shadow: 5px 5px 0 var(--encre);
+        color: var(--encre);
+        text-decoration: none;
+        transition:
+          transform 0.15s,
+          box-shadow 0.15s;
+        min-width: 0;
+      }
+      .tuile:hover {
+        transform: translate(-2px, -2px) rotate(-1deg);
+        box-shadow: 7px 7px 0 var(--encre);
+      }
+      .tuile .ico {
+        font-size: 38px;
+        color: var(--menthe-texte);
+      }
+      .tuile span {
+        color: var(--doux);
+        font-size: 15px;
+      }
+      .tuile b {
+        font-size: 17px;
+        overflow-wrap: break-word;
+      }
+      .tuile.mise {
+        background: var(--menthe);
+        color: var(--sur-menthe);
+      }
+      .tuile.mise .ico,
+      .tuile.mise span {
+        color: var(--sur-menthe);
+      }
+      .v1 .copie {
+        margin-top: 18px;
+      }
+
+      /* ---------- Version 2 : les autocollants ---------- */
+      .v2 {
+        display: grid;
+        grid-template-columns: 1.3fr 1fr;
+        gap: 40px;
+        align-items: center;
+      }
+      .planche {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px 14px;
+        align-items: center;
+        padding: 10px 0;
+      }
+      .sticker {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 16px;
+        border-radius: 14px;
+        border: 3px solid var(--encre);
+        outline: 5px solid var(--panneau);
+        box-shadow: var(--ombre);
+        font-weight: 800;
+        font-size: 19px;
+        line-height: 1.2;
+        color: var(--encre);
+        background: var(--panneau);
+        text-decoration: none;
+        transition: transform 0.15s;
+      }
+      a.sticker:hover {
+        transform: rotate(0deg) scale(1.05) !important;
+      }
+      .sticker.or {
+        background: var(--or);
+        color: var(--sur-or);
+      }
+      .sticker.menthe {
+        background: var(--menthe);
+        color: var(--sur-menthe);
+      }
+      .sticker.balle {
+        background: var(--balle);
+        color: #14213d;
+        border-radius: 999px;
+      }
+      .sticker.ecrit {
+        font-size: 28px;
+        font-weight: 700;
+      }
+      .sticker.gros {
+        font-size: 22px;
+        padding: 14px 20px;
+      }
+      .r1 {
+        transform: rotate(-4deg);
+      }
+      .r2 {
+        transform: rotate(3deg);
+      }
+      .r3 {
+        transform: rotate(-2deg);
+      }
+      .r4 {
+        transform: rotate(5deg);
+      }
+      .liste-simple {
+        list-style: none;
+        padding: 0;
+        margin: 0 0 22px;
+      }
+      .liste-simple li {
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 4px 14px;
+        padding: 10px 0;
+        border-bottom: 2px solid var(--encre);
+      }
+      .liste-simple span {
+        color: var(--doux);
+      }
+      .liste-simple a {
+        font-weight: 700;
+        text-decoration: none;
+        overflow-wrap: break-word;
+        min-width: 0;
+      }
+
+      /* ---------- Version 3 : l'affiche (case de manga) ---------- */
+      .affiche {
+        position: relative;
+        background: var(--panneau);
+        border: 3px solid var(--encre);
+        box-shadow: 8px 8px 0 var(--encre);
+        display: grid;
+        grid-template-columns: 1.6fr 1fr;
+        overflow: hidden;
+      }
+      .affiche-texte {
+        padding: 40px 40px 36px;
+        background-image: repeating-conic-gradient(
+          from 0deg at 0% 100%,
+          var(--vitesse) 0 1.4deg,
+          transparent 1.4deg 5deg
+        );
+      }
+      .tampon {
+        display: inline-block;
+        border: 3px solid var(--menthe-texte);
+        color: var(--menthe-texte);
+        border-radius: 8px;
+        padding: 4px 12px;
+        font-weight: 800;
+        font-size: 15px;
+        letter-spacing: 0.04em;
+        transform: rotate(-3deg);
+        margin-bottom: 14px;
+      }
+      .affiche .gros-titre {
+        font-size: clamp(42px, 7vw, 88px);
+        font-weight: 800;
+        line-height: 0.95;
+        letter-spacing: -0.03em;
+        margin: 0 0 18px;
+        color: var(--encre);
+      }
+      .affiche .infos {
+        font-size: clamp(19px, 2vw, 24px);
+        font-weight: 600;
+        margin: 0 0 6px;
+        color: var(--encre);
+      }
+      .affiche .infos mark {
+        background: linear-gradient(transparent 45%, var(--or) 45%, var(--or) 90%, transparent 90%);
+        color: inherit;
+        padding: 0 0.15em;
+      }
+      [data-theme='dark'] .affiche .infos mark {
+        background: var(--or);
+        color: var(--sur-or);
+        border-radius: 2px;
+      }
+      .affiche .grand-mail {
+        display: inline-block;
+        font-size: clamp(22px, 3.1vw, 38px);
+        font-weight: 800;
+        margin: 18px 0 22px;
+        text-decoration: none;
+        letter-spacing: -0.01em;
+      }
+      .affiche .grand-mail:hover {
+        text-decoration: underline wavy;
+      }
+      .petits-liens {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px 20px;
+        margin-top: 22px;
+        font-weight: 700;
+      }
+      .petits-liens a {
+        text-decoration: none;
+      }
+      .affiche-cote {
+        border-left: 3px solid var(--encre);
+        background-color: var(--emplacement);
+        background-image: radial-gradient(var(--trame) 1.5px, transparent 1.7px);
+        background-size: 8px 8px;
+        display: grid;
+        place-items: center;
+        padding: 30px 24px 40px;
+      }
+      .bulle {
+        position: relative;
+        margin: 0;
+        background: var(--panneau);
+        border: 3px solid var(--encre);
+        border-radius: 50% / 46%;
+        padding: 26px 30px;
+        text-align: center;
+        font-weight: 700;
+        font-size: 20px;
+        max-width: 26ch;
+        color: var(--encre);
+      }
+      .bulle::after {
+        content: '';
+        position: absolute;
+        bottom: -20px;
+        left: 26%;
+        width: 26px;
+        height: 22px;
+        background: var(--panneau);
+        border-right: 3px solid var(--encre);
+        border-bottom: 3px solid var(--encre);
+        transform: skewX(-35deg) rotate(12deg);
+      }
+
+      /* ---------- Version 4 : « À vous de servir » + la pile de balles ---------- */
+      section.v4 {
+        position: relative;
+        text-align: center;
+        padding-bottom: 170px;
+      }
+      .v4 .gros-titre {
+        font-size: clamp(44px, 8vw, 96px);
+        font-weight: 800;
+        line-height: 0.95;
+        letter-spacing: -0.03em;
+        margin: 0 0 8px;
+        color: var(--encre);
+      }
+      .v4 .sous {
+        font-size: 30px;
+        color: var(--menthe-texte);
+        margin: 0 0 22px;
+      }
+      .etiquettes {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+        margin: 0 0 24px;
+      }
+      .etiquette {
+        background: var(--panneau);
+        border: 2px solid var(--encre);
+        border-radius: 999px;
+        padding: 6px 16px;
+        font-weight: 700;
+      }
+      .v4 .grand-mail {
+        display: inline-block;
+        font-size: clamp(22px, 3.4vw, 40px);
+        font-weight: 800;
+        text-decoration: none;
+        margin: 0 0 22px;
+      }
+      .v4 .actions {
+        justify-content: center;
+      }
+      .v4 .petits-liens {
+        justify-content: center;
+      }
+      .pile {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 140px;
+        pointer-events: none;
+      }
+      .pile i {
+        position: absolute;
+        bottom: var(--b);
+        left: var(--l);
+        width: var(--t);
+        height: var(--t);
+        border-radius: 50%;
+        background: radial-gradient(circle at 35% 30%, #fff 0 16%, var(--balle) 62%);
+        box-shadow: 0 8px 12px -6px rgba(0, 0, 0, 0.45);
+        animation: tombe 0.9s cubic-bezier(0.3, 0, 0.5, 1) both;
+        animation-delay: var(--d);
+      }
+      .pile i.blanche {
+        background: radial-gradient(circle at 35% 30%, #fff 0 30%, #e9eef6 70%);
+      }
+      @keyframes tombe {
+        0% {
+          transform: translateY(-260px);
+          opacity: 0;
+        }
+        55% {
+          transform: translateY(0);
+          opacity: 1;
+        }
+        72% {
+          transform: translateY(-26px);
+        }
+        86% {
+          transform: translateY(0);
+        }
+        93% {
+          transform: translateY(-6px);
+        }
+        100% {
+          transform: translateY(0);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .pile i {
+          animation: none;
+        }
+      }
+
+      /* ---------- Mélanges 3 + 4 ---------- */
+      .affiche .sous {
+        font-size: 30px;
+        color: var(--menthe-texte);
+        margin: -8px 0 18px;
+      }
+      /* Mélange A : les balles tombent dans la case de droite, sous la bulle (bulle centrée dans la case) */
+      .cote-balles {
+        position: relative;
+        place-items: center;
+        min-height: 320px;
+      }
+      .cote-balles .pile {
+        height: 160px;
+      }
+      /* Mélange B : la case en entier, les balles en bas de page */
+      section.v6 {
+        position: relative;
+        padding-bottom: 170px;
+      }
+      @media (max-width: 860px) {
+        .cote-balles {
+          min-height: 330px;
+          place-items: start center;
+          padding-top: 28px;
+        }
+      }
+      @media (max-width: 520px) {
+        section.v6 {
+          padding-bottom: 130px;
+        }
+      }
+
+      /* Message « adresse copiée » */
+      .copie[data-ok]::after {
+        content: ' ✓';
+      }
+
+      /* ---------- Téléphone ---------- */
+      @media (max-width: 860px) {
+        .v1,
+        .v2 {
+          grid-template-columns: 1fr;
+          gap: 36px;
+        }
+        .affiche {
+          grid-template-columns: 1fr;
+        }
+        .affiche-cote {
+          border-left: 0;
+          border-top: 3px solid var(--encre);
+        }
+      }
+      @media (max-width: 520px) {
+        .lettre {
+          font-size: 24px;
+          padding: 26px 18px 22px 46px;
+          background-image:
+            linear-gradient(90deg, transparent 32px, rgba(255, 90, 90, 0.45) 32px 34px, transparent 34px),
+            repeating-linear-gradient(transparent 0 37px, var(--ligne) 37px 38px);
+        }
+        .tuiles {
+          gap: 12px;
+        }
+        .tuile {
+          padding: 14px 12px;
+        }
+        .tuile .ico {
+          font-size: 30px;
+        }
+        .tuile b {
+          font-size: 15px;
+        }
+        /* la tuile de l'e-mail prend toute la largeur, pour ne pas couper l'adresse au milieu d'un mot */
+        .tuile.mise {
+          grid-column: 1 / -1;
+        }
+        .affiche-texte {
+          padding: 26px 20px 24px;
+        }
+        .sticker {
+          font-size: 17px;
+        }
+        .sticker.gros {
+          font-size: 18px;
+          padding: 12px 14px;
+        }
+        .btn {
+          padding: 14px 18px;
+        }
+        section.v4 {
+          padding-bottom: 130px;
+        }
+        .pile {
+          height: 110px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Icônes réutilisées -->
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol id="i-mail" viewBox="0 0 24 24">
+        <path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm1 2.4V17h16V7.4l-8 5.2-8-5.2ZM5.2 7 12 11.4 18.8 7H5.2Z" />
+      </symbol>
+      <symbol id="i-tel" viewBox="0 0 24 24">
+        <path d="M6.6 2.5 9.4 6a1.5 1.5 0 0 1-.1 2l-1.6 1.6a12 12 0 0 0 6.7 6.7l1.6-1.6a1.5 1.5 0 0 1 2-.1l3.5 2.8a1.5 1.5 0 0 1 .1 2.2l-1.7 1.7c-1 1-2.6 1.3-4 .8A19 19 0 0 1 1.9 8c-.5-1.4-.2-3 .8-4l1.7-1.7a1.5 1.5 0 0 1 2.2.1Z" />
+      </symbol>
+      <symbol id="i-in" viewBox="0 0 24 24">
+        <path d="M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Zm3.3 6.8H5v8.4h2.3V9.8Zm-1.2-3.9a1.3 1.3 0 1 0 0 2.7 1.3 1.3 0 0 0 0-2.7Zm4 3.9v8.4h2.3v-4.2c0-1.1.2-2.2 1.6-2.2 1.4 0 1.4 1.3 1.4 2.3v4.1h2.3v-4.6c0-2.3-.5-4-3.1-4-1.3 0-2.1.7-2.4 1.3h-.1V9.8h-2Z" />
+      </symbol>
+      <symbol id="i-gh" viewBox="0 0 24 24">
+        <path d="M12 1.5a10.5 10.5 0 0 0-3.3 20.5c.5.1.7-.2.7-.5v-1.8c-2.9.6-3.5-1.4-3.5-1.4-.5-1.2-1.2-1.5-1.2-1.5-1-.7 0-.7 0-.7 1 .1 1.6 1.1 1.6 1.1.9 1.6 2.5 1.1 3.1.9.1-.7.4-1.1.7-1.4-2.3-.3-4.8-1.2-4.8-5.2 0-1.1.4-2.1 1.1-2.8-.1-.3-.5-1.4.1-2.8 0 0 .9-.3 2.9 1.1a10 10 0 0 1 5.2 0c2-1.4 2.9-1.1 2.9-1.1.6 1.4.2 2.5.1 2.8.7.7 1.1 1.7 1.1 2.8 0 4-2.5 4.9-4.8 5.2.4.3.7 1 .7 1.9v2.9c0 .3.2.6.7.5A10.5 10.5 0 0 0 12 1.5Z" />
+      </symbol>
+    </svg>
+
+    <!-- ===================== VERSION 1 ===================== -->
+    <div class="bandeau">
+      <strong>Version 1 · La note manuscrite</strong>
+      Un mot sur papier ligné, scotché, et de grosses tuiles à cliquer.
+    </div>
+    <section class="main">
+      <h2>Contact</h2>
+      <p class="chapeau">Le plus simple : un mail.</p>
+      <div class="v1">
+        <div class="lettre ecrit">
+          <p>Merci d'avoir lu jusqu'ici !</p>
+          <p>Je cherche un CDI dès septembre 2027,</p>
+          <p>dans le Grand Est ou au Luxembourg.</p>
+          <p>Un poste, une question ? Écrivez-moi.</p>
+          <p class="signe">— Gwendoline</p>
+        </div>
+        <div>
+          <div class="tuiles">
+            <a class="tuile mise" href="mailto:gwendolinedardari7@gmail.com">
+              <svg class="ico" aria-hidden="true"><use href="#i-mail" /></svg>
+              <span>E-mail</span>
+              <b>gwendolinedardari7@<wbr />gmail.com</b>
+            </a>
+            <a class="tuile" href="tel:+33750249632">
+              <svg class="ico" aria-hidden="true"><use href="#i-tel" /></svg>
+              <span>Téléphone</span>
+              <b>07 50 24 96 32</b>
+            </a>
+            <a class="tuile" href="https://www.linkedin.com/in/gwendoline-d-5338601ab/" target="_blank" rel="noopener noreferrer">
+              <svg class="ico" aria-hidden="true"><use href="#i-in" /></svg>
+              <span>LinkedIn</span>
+              <b>Gwendoline Dardari</b>
+            </a>
+            <a class="tuile" href="https://github.com/Gwendo8" target="_blank" rel="noopener noreferrer">
+              <svg class="ico" aria-hidden="true"><use href="#i-gh" /></svg>
+              <span>GitHub</span>
+              <b>Gwendo8</b>
+            </a>
+          </div>
+          <button class="btn btn-trait copie" type="button">Copier l'adresse e-mail</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== VERSION 2 ===================== -->
+    <div class="bandeau">
+      <strong>Version 2 · Les autocollants</strong>
+      Une planche d'autocollants qui résume qui vous êtes ; les plus gros se cliquent.
+    </div>
+    <section class="main">
+      <h2>Contact</h2>
+      <p class="chapeau">Le plus simple : un mail.</p>
+      <div class="v2">
+        <div class="planche">
+          <span class="sticker or gros r1">CDI dès septembre 2027</span>
+          <span class="sticker menthe r2">Grand Est ⇄ Luxembourg</span>
+          <span class="sticker ecrit r3">je réponds vite !</span>
+          <span class="sticker balle r4"><span>280<sup>e</sup> française au ping</span></span>
+          <a class="sticker gros r2" href="mailto:gwendolinedardari7@gmail.com">
+            <svg class="ico" aria-hidden="true"><use href="#i-mail" /></svg>
+            <span class="mail">gwendolinedardari7@<wbr />gmail.com</span>
+          </a>
+          <a class="sticker r1" href="https://www.linkedin.com/in/gwendoline-d-5338601ab/" target="_blank" rel="noopener noreferrer">
+            <svg class="ico" aria-hidden="true"><use href="#i-in" /></svg> LinkedIn
+          </a>
+          <a class="sticker r4" href="https://github.com/Gwendo8" target="_blank" rel="noopener noreferrer">
+            <svg class="ico" aria-hidden="true"><use href="#i-gh" /></svg> GitHub
+          </a>
+          <span class="sticker r3">React · Node.js · agents IA</span>
+        </div>
+        <div>
+          <ul class="liste-simple">
+            <li><span>E-mail</span><a href="mailto:gwendolinedardari7@gmail.com">gwendolinedardari7@<wbr />gmail.com</a></li>
+            <li><span>Téléphone</span><a href="tel:+33750249632">07 50 24 96 32</a></li>
+          </ul>
+          <div class="actions">
+            <a class="btn btn-plein" href="mailto:gwendolinedardari7@gmail.com">Écrivez-moi</a>
+            <button class="btn btn-trait copie" type="button">Copier l'adresse</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== VERSION 3 ===================== -->
+    <div class="bandeau">
+      <strong>Version 3 · L'affiche</strong>
+      Une grande case de manga, comme l'accueil : la disponibilité en énorme.
+    </div>
+    <section class="main">
+      <h2>Contact</h2>
+      <p class="chapeau">Le plus simple : un mail.</p>
+      <div class="affiche">
+        <div class="affiche-texte">
+          <span class="tampon">DISPONIBLE</span>
+          <p class="gros-titre">Travaillons ensemble.</p>
+          <p class="infos">CDI dès <mark>septembre 2027</mark></p>
+          <p class="infos">Grand Est et Luxembourg</p>
+          <a class="grand-mail" href="mailto:gwendolinedardari7@gmail.com">gwendolinedardari7@<wbr />gmail.com</a>
+          <div class="actions">
+            <a class="btn btn-plein" href="mailto:gwendolinedardari7@gmail.com">Écrivez-moi</a>
+            <button class="btn btn-trait copie" type="button">Copier l'adresse</button>
+          </div>
+          <div class="petits-liens">
+            <a href="tel:+33750249632"><svg class="ico" aria-hidden="true"><use href="#i-tel" /></svg> 07 50 24 96 32</a>
+            <a href="https://www.linkedin.com/in/gwendoline-d-5338601ab/" target="_blank" rel="noopener noreferrer"><svg class="ico" aria-hidden="true"><use href="#i-in" /></svg> LinkedIn</a>
+            <a href="https://github.com/Gwendo8" target="_blank" rel="noopener noreferrer"><svg class="ico" aria-hidden="true"><use href="#i-gh" /></svg> GitHub</a>
+          </div>
+        </div>
+        <div class="affiche-cote">
+          <p class="bulle">Un poste, une question ? Je réponds vite.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== VERSION 4 ===================== -->
+    <div class="bandeau">
+      <strong>Version 4 · « À vous de servir » et la pile de balles</strong>
+      Un clin d'œil au ping pour finir la page : les balles tombent et rebondissent en bas.
+    </div>
+    <section class="main v4">
+      <h2 class="gros-titre">À vous de servir.</h2>
+      <p class="sous ecrit">la balle est dans votre camp</p>
+      <div class="etiquettes">
+        <span class="etiquette">CDI dès septembre 2027</span>
+        <span class="etiquette">Grand Est et Luxembourg</span>
+      </div>
+      <a class="grand-mail" href="mailto:gwendolinedardari7@gmail.com">gwendolinedardari7@<wbr />gmail.com</a>
+      <div class="actions">
+        <a class="btn btn-plein" href="mailto:gwendolinedardari7@gmail.com">Écrivez-moi</a>
+        <button class="btn btn-trait copie" type="button">Copier l'adresse</button>
+      </div>
+      <div class="petits-liens">
+        <a href="tel:+33750249632"><svg class="ico" aria-hidden="true"><use href="#i-tel" /></svg> 07 50 24 96 32</a>
+        <a href="https://www.linkedin.com/in/gwendoline-d-5338601ab/" target="_blank" rel="noopener noreferrer"><svg class="ico" aria-hidden="true"><use href="#i-in" /></svg> LinkedIn</a>
+        <a href="https://github.com/Gwendo8" target="_blank" rel="noopener noreferrer"><svg class="ico" aria-hidden="true"><use href="#i-gh" /></svg> GitHub</a>
+      </div>
+      <div class="pile" aria-hidden="true"></div>
+    </section>
+
+    <!-- ===================== MÉLANGE A ===================== -->
+    <div class="bandeau">
+      <strong>Mélange A · L'affiche, et les balles tombent dans la case</strong>
+      La case de manga de la version 3, avec le titre ping de la version 4 ; les balles s'entassent sous la bulle.
+    </div>
+    <section class="main">
+      <h2>Contact</h2>
+      <p class="chapeau">Le plus simple : un mail.</p>
+      <div class="affiche">
+        <div class="affiche-texte">
+          <span class="tampon">DISPONIBLE</span>
+          <p class="gros-titre">À vous de servir.</p>
+          <p class="sous ecrit">la balle est dans votre camp</p>
+          <p class="infos">CDI dès <mark>septembre 2027</mark></p>
+          <p class="infos">Grand Est et Luxembourg</p>
+          <a class="grand-mail" href="mailto:gwendolinedardari7@gmail.com">gwendolinedardari7@<wbr />gmail.com</a>
+          <div class="actions">
+            <a class="btn btn-plein" href="mailto:gwendolinedardari7@gmail.com">Écrivez-moi</a>
+            <button class="btn btn-trait copie" type="button">Copier l'adresse</button>
+          </div>
+          <div class="petits-liens">
+            <a href="tel:+33750249632"><svg class="ico" aria-hidden="true"><use href="#i-tel" /></svg> 07 50 24 96 32</a>
+            <a href="https://www.linkedin.com/in/gwendoline-d-5338601ab/" target="_blank" rel="noopener noreferrer"><svg class="ico" aria-hidden="true"><use href="#i-in" /></svg> LinkedIn</a>
+            <a href="https://github.com/Gwendo8" target="_blank" rel="noopener noreferrer"><svg class="ico" aria-hidden="true"><use href="#i-gh" /></svg> GitHub</a>
+          </div>
+        </div>
+        <div class="affiche-cote cote-balles">
+          <p class="bulle">Un poste, une question ? Je réponds vite.</p>
+          <div class="pile" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== MÉLANGE B ===================== -->
+    <div class="bandeau">
+      <strong>Mélange B · L'affiche, et les balles en bas de page</strong>
+      La même case, et le tas de balles de la version 4 tout en bas, sur toute la largeur.
+    </div>
+    <section class="main v6">
+      <h2>Contact</h2>
+      <p class="chapeau">Le plus simple : un mail.</p>
+      <div class="affiche">
+        <div class="affiche-texte">
+          <span class="tampon">DISPONIBLE</span>
+          <p class="gros-titre">À vous de servir.</p>
+          <p class="sous ecrit">la balle est dans votre camp</p>
+          <p class="infos">CDI dès <mark>septembre 2027</mark></p>
+          <p class="infos">Grand Est et Luxembourg</p>
+          <a class="grand-mail" href="mailto:gwendolinedardari7@gmail.com">gwendolinedardari7@<wbr />gmail.com</a>
+          <div class="actions">
+            <a class="btn btn-plein" href="mailto:gwendolinedardari7@gmail.com">Écrivez-moi</a>
+            <button class="btn btn-trait copie" type="button">Copier l'adresse</button>
+          </div>
+          <div class="petits-liens">
+            <a href="tel:+33750249632"><svg class="ico" aria-hidden="true"><use href="#i-tel" /></svg> 07 50 24 96 32</a>
+            <a href="https://www.linkedin.com/in/gwendoline-d-5338601ab/" target="_blank" rel="noopener noreferrer"><svg class="ico" aria-hidden="true"><use href="#i-in" /></svg> LinkedIn</a>
+            <a href="https://github.com/Gwendo8" target="_blank" rel="noopener noreferrer"><svg class="ico" aria-hidden="true"><use href="#i-gh" /></svg> GitHub</a>
+          </div>
+        </div>
+        <div class="affiche-cote">
+          <p class="bulle">Un poste, une question ? Je réponds vite.</p>
+        </div>
+      </div>
+      <div class="pile" aria-hidden="true"></div>
+    </section>
+
+    <script>
+      // Bouton « Copier l'adresse » : copie l'e-mail et affiche une coche.
+      document.querySelectorAll('.copie').forEach((b) => {
+        const texte = b.textContent;
+        b.addEventListener('click', async () => {
+          try {
+            await navigator.clipboard.writeText('gwendolinedardari7@gmail.com');
+            b.textContent = 'Adresse copiée';
+            b.dataset.ok = '';
+          } catch {
+            b.textContent = 'Copie impossible';
+          }
+          setTimeout(() => {
+            b.textContent = texte;
+            delete b.dataset.ok;
+          }, 2500);
+        });
+      });
+
+      // Pile de balles : un petit tas, plus haut au centre, recalculé selon la largeur.
+      // Piles de balles : un petit tas, plus haut au centre, recalculé selon la largeur de sa zone.
+      function remplir(pile) {
+        pile.innerHTML = '';
+        const w = pile.clientWidth;
+        const t = w < 520 ? 26 : 34;
+        const rangs = w < 520 ? 3 : 4;
+        for (let r = 0; r < rangs; r++) {
+          // chaque rang repose dans les creux du rang du dessous : décalé d'une demi-balle, plus court
+          const largeur = w * (0.92 - r * 0.2);
+          const nb = Math.floor(largeur / t) - (r % 2);
+          const depart = (w - nb * t) / 2;
+          for (let i = 0; i < nb; i++) {
+            const b = document.createElement('i');
+            const bouge = ((i * 13 + r * 7) % 7) - 3; // petit désordre, toujours le même
+            b.style.setProperty('--t', t - ((i + r) % 3) * 2 + 'px');
+            b.style.setProperty('--l', depart + i * t + bouge + 'px');
+            b.style.setProperty('--b', Math.round(r * t * 0.82) + Math.abs(bouge) + 'px');
+            b.style.setProperty('--d', (r * 0.2 + ((i * 37) % 11) * 0.04).toFixed(2) + 's');
+            if ((i * 5 + r * 3) % 11 === 4) b.className = 'blanche';
+            pile.append(b);
+          }
+        }
+      }
+      // Les balles tombent à chaque fois que la zone arrive à l'écran (au tiers visible),
+      // et sont vidées seulement quand la zone a complètement quitté l'écran (jamais sous les yeux).
+      document.querySelectorAll('.pile').forEach((pile) => {
+        new IntersectionObserver(
+          (e) => {
+            if (!e[0].isIntersecting) pile.innerHTML = '';
+            else if (e[0].intersectionRatio >= 0.3 && !pile.childElementCount) remplir(pile);
+          },
+          { threshold: [0, 0.3] },
+        ).observe(pile.parentElement);
+      });
+      let attente;
+      addEventListener('resize', () => {
+        clearTimeout(attente);
+        attente = setTimeout(
+          () => document.querySelectorAll('.pile').forEach((p) => p.childElementCount && remplir(p)),
+          200,
+        );
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,10 @@
+# Inspirations — refonte du contact (2026-12-17)
+
+Captures recadrées sur l'exemple seul. Recherche ciblée : sections contact et bas de page de portfolios personnels, sur Footer.design (styles « Illustrative » et « Large Type »).
+
+| Capture                 | Site                                                                        | Ce qui est intéressant                                                                                                                                                                       |
+| ----------------------- | --------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `1-note-manuscrite.png` | Madhurima Chatterjee — https://www.footer.design/sites/madhurima-chatterjee | Une note sur papier ligné (« Hi, thank you for being here… say hello@… ») posée sur de grosses tuiles d'icônes (mail, LinkedIn, GitHub) ; un petit statut « Currently : Seattle, 11:02 AM ». |
+| `2-autocollants.png`    | Md Sakib A. — https://www.footer.design/sites/md-sakib-a                    | Un mur d'autocollants qui racontent la personne, au-dessus de liens tout simples.                                                                                                            |
+| `3-affiche.png`         | Better Call Quang — https://www.footer.design/sites/better-call-quang       | Façon publicité télé : « Let's work together », « Saigon based — worldwide delivery », « Available for freelance », numéro géant. La disponibilité et le lieu sont le message principal.     |
+| `4-balles.png`          | Chaosmos — https://www.footer.design/sites/chaosmos                         | Fond jaune, adresse mail en avant, une pile de balles colorées en bas de page.                                                                                                               |
