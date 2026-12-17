@@ -16,7 +16,7 @@ Statut : faite
 
 ### Design
 
-Statut : en cours — `a-plus.html` et `DESIGN.md` validés par l'utilisatrice (2026-12-16) ; reste les maquettes Figma.
+Statut : faite — `a-plus.html` et `DESIGN.md` validés par l'utilisatrice (2026-12-16) ; `a-plus.html` tient lieu de maquette (pas de Figma).
 
 - `DESIGN.md` : la fiche de style que le front suit (couleurs et contrastes, polices, grilles, composants, animations, points de rupture), tirée de `a-plus.html`.
 
@@ -75,6 +75,7 @@ Statut : à faire — à la main, ia-kit n'a pas de commande pour Cloudflare Pag
 - **Goûts de design** (2026-12-16, réponses de l'utilisatrice sur 10 portfolios) : ambiance énergique et pétillante, clair et sombre, couleurs libres ; base lisible avec du ludique en touches (autocollants, post-it, photos scotchées), objets concrets, pas trop criard ni enfantin. Les 5 concepts (carnet de match, table de ping, manga, écran de jeu, autocollants) sont tous demandés.
 - **Variante A+** (2026-12-16, validée par l'utilisatrice) : base A (carnet, carreaux, écriture manuscrite, photos scotchées), tout redessiné dans ce style. Accueil en cases avec l'effet manga de C (bulle, trame de points, traits de vitesse) ; 4 cartes projets sur une ligne en ordinateur ; « autres projets » de E (traits pleins et nets) ; IA : tableau et phrase côte à côte ; parcours de B (étapes en alternance gauche/droite, balle qui va d'un côté à l'autre) ; hors du code de D (photo + panneau « quêtes annexes », chiffres en cases, pastilles), sans police pixel ; contact : liste + note manuscrite ; contenu ~1200 px qui occupe toute la largeur.
 - **Palette « Menthe et or »** (2026-12-16, choisie par l'utilisatrice parmi 3 ; « Rose manga » rejetée) : fond `#e6f2ff`, panneaux `#ffffff`, encre `#14213d`, texte doux `#4a5878`, menthe `#00a88f` (boutons, texte foncé dessus) et `#007a68` (texte et liens), or `#ffc233`, balle `#ff8a1f`. Sombre : fond `#0f1a2e`, panneaux `#17243d`, texte `#e8f0ff`, doux `#a8b9d6`, menthe `#2fd3b4` / `#5fe3c9`. Contrastes vérifiés (≥ 4,5).
+- **Pas de maquettes Figma** (2026-12-17, choix de l'utilisatrice) : `a-plus.html` sert de maquette pour le front. Elle montre déjà tout le site en téléphone et en ordinateur, en clair et en sombre, avec les vrais contenus et les animations ; des maquettes Figma la recopieraient en version figée, avec deux sources à garder d'accord. Le connecteur Figma n'était pas non plus disponible ce jour-là.
 - **Portrait en entier** (2026-12-16, demande de l'utilisatrice) : la photo est verticale ; dans l'accueil elle occupe une case haute sur toute la hauteur (ordinateur) ou au format 4/5 (téléphone), pour ne jamais couper la tête.
 
 ## Pièges
@@ -109,5 +110,6 @@ Statut : à faire — à la main, ia-kit n'a pas de commande pour Cloudflare Pag
 - 2026-12-16 — `a-plus.html` : scotch de la photo de ping rentré en téléphone (`.ping::before`, `.ping::after` à −10 px sous 760 px), il faisait dépasser la page de 3 px à 320 px (correction acceptée par l'utilisatrice). Vérifié à 320, 400 et 760 px.
 - 2026-12-16 — `a-plus.html` validée par l'utilisatrice (« c'est bon pour moi pour le moment »). `DESIGN.md` écrit d'après cette page, contrastes recalculés (tous ≥ 4,5 en clair et en sombre). Points ouverts : publication des photos hors Git sur Cloudflare Pages, conditions d'usage de la mascotte Claude Code, polices servies par le site (`@fontsource`) plutôt que par Google.
 - 2026-12-16 — `DESIGN.md` validé par l'utilisatrice, avec ses choix : photos du site dans Git, mascotte autorisée, polices `@fontsource`.
+- 2026-12-17 — Étape design terminée : maquettes Figma remplacées par `a-plus.html` (choix de l'utilisatrice) ; dossier `.playwright-mcp/` supprimé. Prochaine étape : front.
 
-<!-- ia-kit:synchro arbre=7ec72a1ead3ca179c09dc11b245c949622f824f4 projet=927233561256833c67a818349daf961b55e2524f : point de synchro des hooks ia-kit, ne pas modifier -->
+<!-- ia-kit:synchro arbre=52117b9ad93052768c262092954343e4a3bc4c22 projet=5732133df66b14e2f74ea45db0b9fa95ae6c1334 : point de synchro des hooks ia-kit, ne pas modifier -->
