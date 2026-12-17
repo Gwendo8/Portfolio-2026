@@ -1,10 +1,11 @@
-import { CLASSEMENT, CLUB, POINTS } from '../../data/horsDuCode.js';
+import { CLASSEMENT, CLUB, LOISIRS, POINTS } from '../../data/horsDuCode.js';
 import useLanguage from '../../hooks/i18n/useLanguage.js';
 import Section from '../ui/Section.jsx';
+import HobbyCase from './HobbyCase.jsx';
 import StatBox from './StatBox.jsx';
 
 // Section « Hors du code » : la photo de ping scotchée, et le panneau « quêtes annexes »
-// (chiffres en cases, pastilles).
+// (chiffres en cases, inventaire des loisirs en images).
 export default function BeyondSection() {
   const { t } = useLanguage();
   const { hors } = t;
@@ -14,7 +15,7 @@ export default function BeyondSection() {
       <div className="grid grid-cols-2 items-center gap-12 max-[761px]:grid-cols-1 max-[761px]:gap-10">
         <figure className="scotch-photo relative m-0 aspect-square -rotate-2 bg-panneau px-3 pt-3 pb-[46px] shadow-papier max-[761px]:max-w-[380px]">
           <img
-            src="/img/ping.jpg"
+            src="/img/ping-3.jpg"
             alt={hors.photoAlt}
             className="block h-full w-full object-cover"
           />
@@ -47,16 +48,19 @@ export default function BeyondSection() {
               {CLUB}
             </StatBox>
           </dl>
-          <ul className="m-0 flex list-none flex-wrap gap-2.5 p-0">
-            {hors.pastilles.map((pastille) => (
-              <li
-                key={pastille}
-                className="rounded-full border-2 border-encre px-3.5 py-[5px] font-semibold text-encre"
-              >
-                {pastille}
-              </li>
-            ))}
-          </ul>
+          <div>
+            <h4 className="m-0 mb-2 flex items-baseline justify-between text-[15px] font-bold tracking-[0.08em] text-doux uppercase">
+              {hors.inventaire}
+              <small className="text-sm font-semibold tracking-normal normal-case">
+                {LOISIRS.length} / {LOISIRS.length}
+              </small>
+            </h4>
+            <ul className="m-0 grid list-none grid-cols-2 gap-2 p-0 min-[1021px]:grid-cols-4">
+              {LOISIRS.map((loisir) => (
+                <HobbyCase key={loisir.nom} {...loisir} typeLibelle={hors.types[loisir.type]} />
+              ))}
+            </ul>
+          </div>
         </div>
       </div>
     </Section>

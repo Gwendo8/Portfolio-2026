@@ -17,6 +17,16 @@ describe('HeroSection', () => {
       'src',
       '/img/portrait.jpg',
     );
+    expect(
+      screen.getByRole('img', {
+        name: 'Gwendoline au service pendant un match de tennis de table',
+      }),
+    ).toHaveAttribute('src', '/img/ping.jpg');
+    expect(screen.getByText('française').closest('p')).toHaveTextContent('280efrançaise');
+    expect(screen.getByText(/Tennis de table ·/)).toHaveTextContent(
+      'Tennis de table · SAV TT Verdun',
+    );
+    expect(screen.getByText('1653 pts')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Voir mes projets' })).toHaveAttribute(
       'href',
       '#projets',
@@ -32,5 +42,10 @@ describe('HeroSection', () => {
     expect(screen.getByText('Master’s student at CESI')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'See my projects' })).toBeInTheDocument();
     expect(screen.getByRole('img', { name: 'Portrait of Gwendoline' })).toBeInTheDocument();
+    expect(
+      screen.getByRole('img', { name: 'Gwendoline serving during a table tennis match' }),
+    ).toBeInTheDocument();
+    expect(screen.getByText('in France').closest('p')).toHaveTextContent('280thin France');
+    expect(screen.getByText(/Table tennis ·/)).toBeInTheDocument();
   });
 });

@@ -1,9 +1,10 @@
 import useLanguage from '../../hooks/i18n/useLanguage.js';
 import Button from '../ui/Button.jsx';
 import Case from '../ui/Case.jsx';
+import PlayerCard from './PlayerCard.jsx';
 
-// Accueil : trois cases de manga. Nom et bulle à gauche, portrait en pleine hauteur à droite
-// (en téléphone : portrait d'abord, puis nom, puis bulle).
+// Accueil : quatre cases de manga. Nom (large), bulle et carte de joueuse à gauche, portrait en pleine
+// hauteur à droite (en téléphone : portrait, nom, bulle, puis carte de joueuse).
 export default function HeroSection() {
   const { t } = useLanguage();
   const { hero } = t;
@@ -12,9 +13,12 @@ export default function HeroSection() {
     <section
       id="accueil"
       aria-label={hero.prenom + ' ' + hero.nom}
-      className="grid grid-cols-[1.9fr_1fr] gap-3.5 pt-7 pb-11 max-[761px]:grid-cols-1 max-[761px]:pt-6"
+      className="grid grid-cols-[1.1fr_0.9fr_1fr] gap-3.5 pt-7 pb-11 max-[761px]:grid-cols-1 max-[761px]:pt-6"
     >
-      <Case effet="vitesse" className="flex flex-col justify-end p-[clamp(22px,3vw,36px)]">
+      <Case
+        effet="vitesse"
+        className="col-span-2 flex flex-col max-[761px]:col-span-1 justify-end p-[clamp(22px,3vw,36px)]"
+      >
         <h1 className="m-0 mb-3.5 text-[clamp(36px,5vw,66px)] leading-none font-extrabold tracking-[-0.03em] text-encre">
           {hero.prenom} <span className="block text-menthe-texte">{hero.nom}</span>
         </h1>
@@ -45,9 +49,11 @@ export default function HeroSection() {
         </p>
       </Case>
 
+      <PlayerCard className="max-[761px]:order-2" />
+
       <Case
         as="figure"
-        className="m-0 rotate-1 col-start-2 row-span-2 row-start-1 max-[761px]:col-auto max-[761px]:row-auto max-[761px]:aspect-[4/5] max-[761px]:max-h-[300px] max-[761px]:-order-1"
+        className="m-0 rotate-1 col-start-3 row-span-2 row-start-1 max-[761px]:col-auto max-[761px]:row-auto max-[761px]:aspect-[4/5] max-[761px]:max-h-[300px] max-[761px]:-order-1"
       >
         <img
           src="/img/portrait.jpg"

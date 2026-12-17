@@ -33,6 +33,9 @@ const fr = {
     voirProjets: 'Voir mes projets',
     contact: 'Me contacter',
     portraitAlt: 'Portrait de Gwendoline',
+    carteAlt: 'Gwendoline au service pendant un match de tennis de table',
+    carteSport: 'Tennis de table',
+    carteUnite: 'pts',
   },
   sections: {
     projets: {
@@ -246,8 +249,8 @@ const fr = {
     },
   },
   hors: {
-    photoAlt: 'Gwendoline au service pendant un match de tennis de table',
-    legende: 'au service',
+    photoAlt: 'Gwendoline en position d’attente pendant un match de tennis de table',
+    legende: 'en position d’attente',
     tampon: ['Saison', '2026'],
     note: 'quêtes annexes',
     titre: 'Tennis de table, en compétition',
@@ -255,7 +258,8 @@ const fr = {
     classement: 'Classement',
     rang: { exposant: 'e', precision: 'française' },
     club: 'Club',
-    pastilles: ['Animés', 'Jeux vidéo'],
+    inventaire: 'Inventaire',
+    types: { anime: 'animé', jeu: 'jeu' },
   },
   contact: {
     tampon: 'DISPONIBLE',

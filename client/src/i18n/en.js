@@ -31,6 +31,9 @@ const en = {
     voirProjets: 'See my projects',
     contact: 'Contact me',
     portraitAlt: 'Portrait of Gwendoline',
+    carteAlt: 'Gwendoline serving during a table tennis match',
+    carteSport: 'Table tennis',
+    carteUnite: 'pts',
   },
   sections: {
     projets: {
@@ -242,8 +245,8 @@ const en = {
     },
   },
   hors: {
-    photoAlt: 'Gwendoline serving during a table tennis match',
-    legende: 'serving',
+    photoAlt: 'Gwendoline in the ready position during a table tennis match',
+    legende: 'ready position',
     tampon: ['Season', '2026'],
     note: 'side quests',
     titre: 'Table tennis, in competition',
@@ -251,7 +254,8 @@ const en = {
     classement: 'Ranking',
     rang: { exposant: 'th', precision: 'in France' },
     club: 'Club',
-    pastilles: ['Anime', 'Video games'],
+    inventaire: 'Inventory',
+    types: { anime: 'anime', jeu: 'game' },
   },
   contact: {
     tampon: 'AVAILABLE',
