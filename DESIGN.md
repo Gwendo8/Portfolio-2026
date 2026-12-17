@@ -12,7 +12,7 @@ Fiche de style du site, à suivre à la lettre par le front. La référence visu
 
 ## 2. Couleurs
 
-Toutes les couleurs passent par des variables CSS (`:root` et `[data-theme="dark"]`). Le thème suit le réglage de l'appareil (`prefers-color-scheme`) ; le bouton « Thème » le bascule.
+Toutes les couleurs passent par des variables CSS (`:root` et `[data-theme="dark"]`). Le site s'ouvre en clair, quel que soit le réglage de l'appareil (choix de l'utilisatrice) ; le bouton « Thème » bascule en sombre, et le choix est mémorisé.
 
 | Rôle                                      | Variable              | Clair                  | Sombre                  |
 | ----------------------------------------- | --------------------- | ---------------------- | ----------------------- |
@@ -32,6 +32,8 @@ Toutes les couleurs passent par des variables CSS (`:root` et `[data-theme="dark
 | Trame de points (manga)                   | `--trame`             | `rgba(20,33,61,.16)`   | `rgba(232,240,255,.16)` |
 | Traits de vitesse (manga)                 | `--vitesse`           | `rgba(20,33,61,.07)`   | `rgba(232,240,255,.06)` |
 
+Couleurs fixes, identiques dans les deux thèmes (variables de `index.css`) : le voile sombre des cases de l'inventaire (`#14213d` en fond, dégradé `rgba(15,26,46,…)` de 0,9 en bas à 0,25 en haut), le cadre des téléphones des cartes projets (`#14213d`), le reflet des balles (`#fff`) et les balles blanches du contact (`#e9eef6`). La carte de joueuse garde ses couleurs or en sombre.
+
 Le site n'a ni formulaire ni état d'erreur : pas de couleurs succès, alerte ou erreur en V1.
 
 **Contrastes vérifiés** (minimum demandé : 4,5) :
@@ -46,25 +48,30 @@ Le site n'a ni formulaire ni état d'erreur : pas de couleurs succès, alerte ou
 
 Règle : un texte en menthe utilise toujours `--menthe-texte`, jamais `--menthe` (trop clair sur fond clair).
 
+Couple interdit : `--menthe-texte` sur `--emplacement` en clair (4,1, sous le minimum). Sur un fond `--emplacement`, le texte est en `--encre` ou `--doux`.
+
+Texte blanc des cases de l'inventaire : au moins 9,8 sur le voile, même sur l'image la plus claire.
+
 ## 3. Typographie
 
 Deux polices Google Fonts, sous licence libre (SIL OFL) : **Bricolage Grotesque** (400, 600, 800 ; axe `opsz` 12–96) pour tout le texte, **Caveat** (500, 700) pour l'écriture manuscrite.
 
 **Servies par le site**, avec `@fontsource-variable/bricolage-grotesque` et `@fontsource/caveat` (validé par l'utilisatrice, 2026-12-16), et non depuis les serveurs de Google : l'adresse IP des visiteurs n'est pas envoyée à Google (sujet RGPD).
 
-| Usage                                    | Police    | Taille                    | Graisse | Hauteur de ligne                                  |
-| ---------------------------------------- | --------- | ------------------------- | ------- | ------------------------------------------------- |
-| Nom (h1, accueil)                        | Bricolage | `clamp(36px, 5vw, 66px)`  | 800     | 1, espacement −0,03em                             |
-| Titre de section (h2)                    | Bricolage | `clamp(34px, 5vw, 54px)`  | 800     | 1,05, espacement −0,02em                          |
-| Titre de bloc (h3)                       | Bricolage | 20–26 px                  | 700     | 1,2–1,25                                          |
-| Texte courant                            | Bricolage | 17 px                     | 400     | 1,6                                               |
-| Petit texte (cartes, missions, diplômes) | Bricolage | 15 px                     | 400     | 1,4–1,45 (28 px sur les lignes du dos des cartes) |
-| Menu, boutons d'outil                    | Bricolage | 14–15 px                  | 600     | 1                                                 |
-| Boutons d'action                         | Bricolage | 17 px                     | 700     | 1                                                 |
-| Grand chiffre (ping)                     | Bricolage | `clamp(30px, 4vw, 42px)`  | 800     | 1,1                                               |
-| Notes manuscrites, dates, légendes       | Caveat    | 20–28 px                  | 700     | 1,2                                               |
-| Signature de l'en-tête                   | Caveat    | 28 px (24 px sous 360 px) | 700     | 1                                                 |
-| Post-it du contact                       | Caveat    | 28 px                     | 700     | 1,2                                               |
+| Usage                                    | Police    | Taille                     | Graisse | Hauteur de ligne                                  |
+| ---------------------------------------- | --------- | -------------------------- | ------- | ------------------------------------------------- |
+| Nom (h1, accueil)                        | Bricolage | `clamp(36px, 5vw, 66px)`   | 800     | 1, espacement −0,03em                             |
+| Titre de section (h2)                    | Bricolage | `clamp(34px, 5vw, 54px)`   | 800     | 1,05, espacement −0,02em                          |
+| Titre de bloc (h3)                       | Bricolage | 20–26 px                   | 700     | 1,2–1,25                                          |
+| Texte courant                            | Bricolage | 17 px                      | 400     | 1,6                                               |
+| Petit texte (cartes, missions, diplômes) | Bricolage | 15 px                      | 400     | 1,4–1,45 (28 px sur les lignes du dos des cartes) |
+| Menu, boutons d'outil                    | Bricolage | 14–15 px                   | 600     | 1                                                 |
+| Boutons d'action                         | Bricolage | 17 px                      | 700     | 1                                                 |
+| Grand chiffre (ping)                     | Bricolage | `clamp(30px, 4vw, 42px)`   | 800     | 1,1                                               |
+| Notes manuscrites, dates, légendes       | Caveat    | 20–28 px                   | 700     | 1,2                                               |
+| Signature de l'en-tête                   | Caveat    | 28 px (24 px sous 360 px)  | 700     | 1                                                 |
+| Titre du contact (« À vous de servir. ») | Bricolage | `clamp(42px, 7vw, 88px)`   | 800     | 0,95                                              |
+| Grande adresse e-mail du contact         | Bricolage | `clamp(22px, 3.1vw, 38px)` | 800     | 1,25                                              |
 
 Caveat ne sert jamais pour un paragraphe : seulement des mots ou une phrase courte. Les noms à trait d'union (« M‑Energies », « Saint‑Gobain ») utilisent un trait d'union insécable ou la classe `.insecable`, pour ne pas se couper à 320 px.
 
@@ -81,7 +88,7 @@ Caveat ne sert jamais pour un paragraphe : seulement des mots ou une phrase cour
   - Spécialité IA : `1.5fr 1fr` (feuille d'équipe, post-it) ; 1 colonne sous 860 px.
   - Parcours : piste centrale, étapes en alternance gauche / droite ; diplômes sur 5 colonnes, 2 sous 1000 px, 1 sous 520 px.
   - Hors du code : 2 colonnes ; 1 sous 760 px.
-  - Contact : `1.4fr 1fr` (liste, post-it) ; 1 colonne sous 760 px.
+  - Contact : une case `1.6fr 1fr` (coordonnées, case des balles) ; 1 colonne sous 860 px.
 
 ## 5. Formes
 
@@ -116,6 +123,8 @@ Couleur `--menthe-texte`, soulignés. Liens du menu et du contact : sans soulign
 
 Fond `--panneau`, bordure 3 px. Effets : `.trame` (points de 1,5 px tous les 8 px) et `.vitesse` (traits en éventail depuis le coin bas gauche). Bulle : ovale, bordure 3 px, pointe en bas à gauche.
 
+**Carte de joueuse** (4e case, sous la bulle) : cadre `--or` avec texte `--sur-or`, penchée à −1,2°, mêmes couleurs en sombre. Photo au service (`ping.jpg`) dans un cadre 3 px ; badge rond du classement (64 px, fond `--balle`, bordure 3 px) en haut à gauche, pour ne pas cacher le visage. Légende : sport et club en Caveat 20 px, points en gras 18 px. En téléphone, photo au format 3/2.
+
 ### Cartes projets (polaroïds qui se retournent)
 
 - 350 px de haut (410 px entre 1021 et 1120 px de large, où les cartes sont étroites et le texte du dos plus haut).
@@ -140,9 +149,11 @@ Piste centrale en pointillés `--menthe-texte` (3 px, tirets de 10 px), une past
 
 Bordure 3 px, rayon 14 px, ombre dure de 6 px en bas. Chiffres dans des blocs `--emplacement` (rayon 12 px), pastilles à bordure 2 px, tampon penché à 9° en haut à droite (« Saison 2026 »).
 
+**Inventaire en images** : 8 cases (4 animés, 4 jeux), 4 colonnes dès 1021 px, 2 en dessous. Chaque case : bordure 2 px `--encre`, rayon 10 px, visuel en fond (décoratif, en CSS) sous le voile sombre, nom en blanc gras 14–15 px avec ombre portée, étiquette en haut à gauche (« animé » sur `--menthe`, « jeu » sur `--or`, 11 px majuscules). Compteur « 8 / 8 » à droite du titre.
+
 ### Contact
 
-Liste à traits de 2 px (libellé `--doux` à gauche, lien 19 px gras à droite ; l'adresse e-mail peut se couper après le « @ », avec `overflow-wrap: break-word`). Post-it or à droite, penché à 2,5°.
+Une grande case manga (bordure 3 px, ombre dure 8 px). À gauche, sur les traits de vitesse : tampon penché, titre « À vous de servir. », sous-titre en Caveat 30 px `--menthe-texte`, disponibilité (date surlignée) et zone, grande adresse e-mail (coupure possible après le « @ », `overflow-wrap: break-word`), boutons « Écrivez-moi » (plein) et « Copier l'adresse » (trait, confirme « Copiée ✓ »), puis petits liens avec icône (téléphone, LinkedIn, GitHub). À droite, sur la trame `--emplacement` : une bulle centrée en hauteur (en haut sous 860 px) et une pile de balles de ping posée en bas, plus haute au centre (balles orange, quelques blanches).
 
 ### États vides
 
@@ -150,24 +161,25 @@ Sans objet : tout le contenu est écrit dans le projet.
 
 ## 7. Icônes et illustrations
 
-- **Pas de bibliothèque d'icônes en V1** : les boutons sont écrits en toutes lettres.
+- **Pas de bibliothèque d'icônes** : les boutons sont écrits en toutes lettres. Seules exceptions : 3 petites icônes SVG pleines dans le contact (téléphone, LinkedIn, GitHub, décoratives) et l'icône d'onglet (la balle de ping orange).
 - **Images** : vraies captures des projets (fournies par l'utilisatrice), portrait et photo de ping personnels, autocollant de la mascotte Claude Code sur la carte ia-kit.
-- **Décor en CSS seul** : carreaux, trame, traits de vitesse, scotch, balle. Aucune image décorative à télécharger.
+- **Décor en CSS seul** : carreaux, trame, traits de vitesse, scotch, balles. Seules images décoratives : les visuels des loisirs de l'inventaire, fournis par l'utilisatrice.
 - **Crédits** : polices sous licence OFL (aucune mention obligatoire). Mascotte Claude Code : usage autorisé (confirmé par l'utilisatrice, 2026-12-16).
 - **Textes alternatifs** : chaque capture décrit ce qu'elle montre (« Mijote sur téléphone : le planning de la semaine »).
 
 ## 8. Animations
 
-Seulement deux effets en V1, en CSS et JavaScript simples : **aucune bibliothèque d'animation à installer**.
+Deux effets principaux (cartes qui se retournent, balle de ping), plus la chute des balles du contact, en CSS et JavaScript simples : **aucune bibliothèque d'animation à installer**.
 
 | Ce qui bouge                | Comment                                                                                                                                              | Durée et courbe                                      |
 | --------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------- |
 | Carte qui se retourne       | `rotateY(180deg)` en 3D (`perspective: 1200px`)                                                                                                      | 0,6 s, `cubic-bezier(.3, 1.4, .5, 1)` (léger rebond) |
 | Balle de ping               | Descend le long de la piste avec le défilement (`--p` de 0 à 1) et va d'un côté à l'autre (`--x = sin(p × 5π)`), écart de ±70 px (±8 px sous 700 px) | Suit le défilement, sans durée                       |
 | Bouton plein au survol      | Monte de 2 px, ombre plus grande                                                                                                                     | 0,15 s                                               |
+| Balles du contact           | Tombent, rebondissent deux fois puis restent posées, à chaque retour sur la section (la pile se vide quand la case a quitté l'écran)                 | 0,9 s par balle, départs décalés                     |
 | Défilement vers une section | `scroll-behavior: smooth`                                                                                                                            | Navigateur                                           |
 
-**`prefers-reduced-motion: reduce`** : défilement direct, cartes et boutons sans transition (la carte change de face d'un coup). La balle peut rester, car elle ne bouge que quand la personne fait défiler.
+**`prefers-reduced-motion: reduce`** : défilement direct, cartes et boutons sans transition (la carte change de face d'un coup). La balle du parcours descend toujours avec le défilement, mais sans aller-retour sur les côtés. Les balles du contact sont posées d'emblée, sans chute.
 
 Le calcul de la balle se fait dans un écouteur de défilement passif. Le front peut le passer par `requestAnimationFrame` pour rester fluide.
 
@@ -175,17 +187,17 @@ Le calcul de la balle se fait dans un écouteur de défilement passif. Le front 
 
 Vérifier chaque écran à 320, 400, 560, 760, 1020, 1120 et 1440 px, en clair et en sombre.
 
-| Point de rupture      | Ce qui change                                                                                                                                                                   |
-| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ≤ 1120 px (et > 1020) | Cartes projets à 410 px de haut                                                                                                                                                 |
-| ≤ 1020 px             | Projets sur 2 colonnes                                                                                                                                                          |
-| ≤ 1000 px             | Diplômes sur 2 colonnes                                                                                                                                                         |
-| ≤ 860 px              | Menu de l'en-tête masqué ; autres projets et spécialité IA sur 1 colonne                                                                                                        |
-| ≤ 760 px              | Accueil sur 1 colonne, portrait en premier (format 4/5, 300 px de haut au plus, tête jamais coupée) ; hors du code et contact sur 1 colonne ; scotch de la photo de ping rentré |
-| ≤ 700 px              | Piste du parcours à gauche (12 px), toutes les étapes à droite de la piste                                                                                                      |
-| ≤ 560 px              | Projets sur 1 colonne, 320 px de large au plus                                                                                                                                  |
-| ≤ 520 px              | Diplômes sur 1 colonne ; dans « autres projets », la description passe sous le nom                                                                                              |
-| ≤ 420 px              | Tableau de l'équipe IA resserré                                                                                                                                                 |
-| ≤ 360 px              | En-tête resserré (signature 24 px, boutons plus étroits)                                                                                                                        |
+| Point de rupture      | Ce qui change                                                                                                                                                        |
+| --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| ≤ 1120 px (et > 1020) | Cartes projets à 410 px de haut                                                                                                                                      |
+| ≤ 1020 px             | Projets sur 2 colonnes                                                                                                                                               |
+| ≤ 1000 px             | Diplômes sur 2 colonnes                                                                                                                                              |
+| ≤ 860 px              | Menu de l'en-tête masqué ; autres projets, spécialité IA et contact sur 1 colonne (bulle en haut de la case des balles)                                              |
+| ≤ 760 px              | Accueil sur 1 colonne, portrait en premier (format 4/5, 300 px de haut au plus, tête jamais coupée) ; hors du code sur 1 colonne ; scotch de la photo de ping rentré |
+| ≤ 700 px              | Piste du parcours à gauche (12 px), toutes les étapes à droite de la piste                                                                                           |
+| ≤ 560 px              | Projets sur 1 colonne, 320 px de large au plus                                                                                                                       |
+| ≤ 520 px              | Diplômes sur 1 colonne ; dans « autres projets », la description passe sous le nom                                                                                   |
+| ≤ 420 px              | Tableau de l'équipe IA resserré                                                                                                                                      |
+| ≤ 360 px              | En-tête resserré (signature 24 px, boutons plus étroits)                                                                                                             |
 
 Aucun défilement horizontal, à aucune largeur.
