@@ -100,9 +100,11 @@ Statut : faite — rapport `AUDIT.md` (2026-12-17) ; les 3 importants et les 6 m
 
 ### Mise en ligne (Cloudflare Workers, gwendo.fr)
 
-Statut : en cours — à la main, ia-kit n'a pas de commande pour Cloudflare.
+Statut : faite (2026-12-17) — en ligne sur https://gwendo.fr ; faite à la main, ia-kit n'a pas de commande pour Cloudflare.
 
 - `client/wrangler.jsonc` : réglages de mise en ligne, écrits pour **Cloudflare Workers** (site statique, sans code serveur) : nom `portfolio`, publication du dossier `client/dist/` construit par `npm run build`, une adresse inconnue renvoie `index.html` (`not_found_handling: single-page-application`, la page introuvable de React s'affiche). `client/public/_headers` est aussi lu par Workers.
+- Réglages côté Cloudflare (tableau de bord, pas dans le code) : projet Workers `portfolio` relié au dépôt GitHub `Gwendo8/Portfolio-2026`, branche `main`, Path `/client`, Build `npm run build`, Deploy `npx wrangler deploy`, Preview builds activés. Adresse provisoire : `portfolio.gwendolinedardari7.workers.dev`. Domaine personnalisé : `gwendo.fr` seul.
+- Mise à jour du site : chaque `git push` sur `main` reconstruit et republie le site.
 
 ## Décisions
 
@@ -110,6 +112,7 @@ Statut : en cours — à la main, ia-kit n'a pas de commande pour Cloudflare.
 - **Squelette adapté** (2026-12-16) : retirés du modèle ia-kit les morceaux liés à une API (`services/`, `hooks/health/`, `utils/errorMessage.js`, proxy `/api` de Vite, `.env.example`, préparation de la base de test pour Playwright).
 - **Cloudflare Pages plutôt que le serveur maison** (2026-12-16) : un portfolio doit rester en ligne même si le mini PC s'arrête, et n'a besoin d'aucun serveur.
 - **Cloudflare Workers plutôt que Pages** (2026-12-17, choix de l'utilisatrice) : Cloudflare présente désormais Pages comme « legacy » ; Workers évite une migration future, pour le prix d'un petit fichier `client/wrangler.jsonc`.
+- **`gwendo.fr` sans `www`** (2026-12-17, choix de l'utilisatrice) : `www.gwendo.fr` n'est pas branché (pas de renvoi), après rappel qu'un visiteur qui le tape tombe sur une erreur.
 - **FR + EN dès la V1** (2026-12-16) : candidatures possibles au Luxembourg.
 - **Qui fait quoi** (2026-12-16) : design et audit faits dans la conversation principale (même modèle Opus que leurs agents) ; front confié à l'agent `front` (Sonnet) en 3 blocs ; sous-agents plutôt qu'équipe, un seul agent travaillant à la fois.
 - `explorations/` et `.impeccable/` sont ignorés par Prettier ; `.impeccable/` (cache d'un outil local) n'est pas versionné.
@@ -194,6 +197,7 @@ Statut : en cours — à la main, ia-kit n'a pas de commande pour Cloudflare.
 - 2026-12-17 — `AUDIT.md` ajouté au suivi de Git ; contenu conforme à la section « Audit » (0 critique, 3 importants, 6 mineurs, 4 suggestions, tous « à corriger »). Statuts inchangés : audit en cours, corrections toujours à choisir par l'utilisatrice.
 - 2026-12-17 — Corrections de l'audit, toutes demandées par l'utilisatrice : aperçu du lien, icône (balle orange), noms accessibles des cartes et du bouton FR/EN, Zod retiré, couleurs fixes en variables, `_headers` (agent `front`, Sonnet, relu par le chef) ; e2e sur la version construite et 5 parcours ajoutés, carte de `PROJET.md` complétée, `DESIGN.md` mis à jour (carte de joueuse, inventaire, contact, balles, couleurs fixes, couple interdit ; thème clair par défaut corrigé) par le chef. Lint, 83 tests, build et 21 e2e passent. Prochaine étape : mise en ligne sur Cloudflare Pages.
 - 2026-12-17 — Carte de `PROJET.md` complétée pour deux fichiers des corrections de l'audit : `contact.css` (reflets des balles en variables `--reflet-balle` et `--balle-blanche`) et `ProjectsSection.test.jsx` (boutons des cartes cherchés par leur nouveau nom accessible, qui commence par le nom du projet). Statuts inchangés.
-- 2026-12-17 — Mise en ligne commencée : `client/wrangler.jsonc` ajouté , réglages pour Cloudflare Workers en mode site statique (dossier `dist/`, adresses inconnues renvoyées vers `index.html`). Statut de la mise en ligne : en cours. Workers choisi par l'utilisatrice à la place de Pages.
+- 2026-12-17 — Mise en ligne commencée : `client/wrangler.jsonc` ajouté, réglages pour Cloudflare Workers en mode site statique (dossier `dist/`, adresses inconnues renvoyées vers `index.html`). Statut de la mise en ligne : en cours. Workers choisi par l'utilisatrice à la place de Pages.
+- 2026-12-17 — Site en ligne sur https://gwendo.fr (Cloudflare Workers, HTTPS valide). Vérifié par le chef en ligne de commande : en-têtes de `_headers` envoyés, adresse inconnue → page introuvable de React, image d'aperçu, icônes, `robots.txt` et photos servis. Vérifié par l'utilisatrice en téléphone et en ordinateur. Reste : mesure PageSpeed (suggestion de l'audit).
 
-<!-- ia-kit:synchro arbre=2ce9b2f02858b3ea864569fc86f74b49fd9e4ee9 projet=8c455ad7ffca7cc0279a1f1c01a5936738aa047f : point de synchro des hooks ia-kit, ne pas modifier -->
+<!-- ia-kit:synchro arbre=bbfdfd7b89ffddddfce053d354947993e2897080 projet=cd8edf42dc9bf0946d3bd328ed10155dd569fcbd : point de synchro des hooks ia-kit, ne pas modifier -->
