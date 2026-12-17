@@ -1,8 +1,8 @@
 # Portfolio — Gwendoline Dardari
 
-Mon portfolio de développeuse, pour les recruteurs : mes projets, ma spécialité en agents IA, mon parcours, et ce que je fais hors du code (tennis de table, animés, jeux vidéo). En français et en anglais. En ligne à l'adresse [gwendo.fr](https://gwendo.fr) (à venir).
+Mon portfolio de développeuse, pour les recruteurs : mes projets, ma spécialité en agents IA, mon parcours, et ce que je fais hors du code (tennis de table, animés, jeux vidéo). En français et en anglais. En ligne à l'adresse [gwendo.fr](https://gwendo.fr).
 
-**Stack** : React + Vite + Tailwind, sans serveur. Hébergé sur Cloudflare Pages.
+**Stack** : React + Vite + Tailwind, sans serveur. Hébergé sur Cloudflare Workers : chaque envoi sur `main` remet le site à jour.
 
 ## Démarrer
 
