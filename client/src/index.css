@@ -1,1 +1,191 @@
 @import 'tailwindcss';
+@import '@fontsource-variable/bricolage-grotesque/opsz.css';
+@import '@fontsource/caveat/500.css';
+@import '@fontsource/caveat/700.css';
+
+/* Couleurs du thème clair (par défaut) et du thème sombre : valeurs de DESIGN.md, section 2. */
+:root {
+  --fond: #e6f2ff;
+  --panneau: #ffffff;
+  --encre: #14213d;
+  --doux: #4a5878;
+  --carreau: rgba(20, 33, 61, 0.08);
+  --emplacement: #d4e6fb;
+  --menthe: #00a88f;
+  --sur-menthe: #14213d;
+  --menthe-texte: #007a68;
+  --or: #ffc233;
+  --sur-or: #14213d;
+  --balle: #ff8a1f;
+  --scotch: rgba(255, 194, 51, 0.55);
+  --trame: rgba(20, 33, 61, 0.16);
+  --vitesse: rgba(20, 33, 61, 0.07);
+  --ombre: 0 1px 2px rgba(20, 33, 61, 0.18), 0 8px 18px -10px rgba(20, 33, 61, 0.35);
+}
+
+[data-theme='dark'] {
+  --fond: #0f1a2e;
+  --panneau: #17243d;
+  --encre: #e8f0ff;
+  --doux: #a8b9d6;
+  --carreau: rgba(232, 240, 255, 0.06);
+  --emplacement: #22345a;
+  --menthe: #2fd3b4;
+  --sur-menthe: #0f1a2e;
+  --menthe-texte: #5fe3c9;
+  --scotch: rgba(255, 194, 51, 0.35);
+  --trame: rgba(232, 240, 255, 0.16);
+  --vitesse: rgba(232, 240, 255, 0.06);
+  --ombre: 0 1px 2px rgba(0, 0, 0, 0.5), 0 10px 22px -10px rgba(0, 0, 0, 0.8);
+}
+
+/* Les variables Tailwind pointent vers les variables ci-dessus : elles suivent donc le thème. */
+@theme inline {
+  --color-fond: var(--fond);
+  --color-panneau: var(--panneau);
+  --color-encre: var(--encre);
+  --color-doux: var(--doux);
+  --color-emplacement: var(--emplacement);
+  --color-menthe: var(--menthe);
+  --color-sur-menthe: var(--sur-menthe);
+  --color-menthe-texte: var(--menthe-texte);
+  --color-or: var(--or);
+  --color-sur-or: var(--sur-or);
+  --color-balle: var(--balle);
+  --color-scotch: var(--scotch);
+  --shadow-papier: var(--ombre);
+  --shadow-dur: 4px 4px 0 var(--encre);
+  --shadow-dur-grand: 6px 6px 0 var(--encre);
+  --font-sans: 'Bricolage Grotesque Variable', sans-serif;
+  --font-manuscrit: 'Caveat', cursive;
+  --breakpoint-xs: 360px;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    /* Décalage sous l'en-tête collé (60 px) pour les liens du menu */
+    scroll-padding-top: 72px;
+    /* Les bouts de scotch dépassent un peu : on les coupe au bord de l'écran */
+    overflow-x: clip;
+  }
+  body {
+    margin: 0;
+    color: var(--encre);
+    font:
+      400 17px/1.6 'Bricolage Grotesque Variable',
+      sans-serif;
+    background-color: var(--fond);
+    background-image:
+      linear-gradient(var(--carreau) 1px, transparent 1px),
+      linear-gradient(90deg, var(--carreau) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+  a {
+    color: var(--menthe-texte);
+  }
+  :focus-visible {
+    outline: 3px solid var(--menthe-texte);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+/* Effets manga de l'accueil : trame de points, traits de vitesse, bulle */
+@layer components {
+  .trame {
+    background-image: radial-gradient(var(--trame) 1.5px, transparent 1.7px);
+    background-size: 8px 8px;
+  }
+  .vitesse {
+    background-image: repeating-conic-gradient(
+      from 0deg at 0% 100%,
+      var(--vitesse) 0 1.4deg,
+      transparent 1.4deg 5deg
+    );
+  }
+  .bulle {
+    position: relative;
+    background: var(--panneau);
+    border: 3px solid var(--encre);
+    border-radius: 50% / 46%;
+  }
+  .bulle::after {
+    content: '';
+    position: absolute;
+    bottom: -20px;
+    left: 26%;
+    width: 26px;
+    height: 22px;
+    background: var(--panneau);
+    border-right: 3px solid var(--encre);
+    border-bottom: 3px solid var(--encre);
+    transform: skewX(-35deg) rotate(12deg);
+  }
+  .scotch-photo::before,
+  .scotch-photo::after {
+    content: '';
+    position: absolute;
+    width: 90px;
+    height: 26px;
+    background: var(--scotch);
+    top: -12px;
+    z-index: 1;
+  }
+  .scotch-photo::before {
+    left: -18px;
+    transform: rotate(-32deg);
+  }
+  .scotch-photo::after {
+    right: -18px;
+    transform: rotate(30deg);
+  }
+  @media (max-width: 760px) {
+    .scotch-photo::before {
+      left: -10px;
+    }
+    .scotch-photo::after {
+      right: -10px;
+    }
+  }
+  .btn {
+    display: inline-block;
+    font:
+      700 17px/1 'Bricolage Grotesque Variable',
+      sans-serif;
+    padding: 15px 22px;
+    border-radius: 10px;
+    border: 2px solid var(--encre);
+    text-decoration: none;
+    transition:
+      transform 0.15s,
+      box-shadow 0.15s;
+  }
+  .btn-plein {
+    background: var(--menthe);
+    color: var(--sur-menthe);
+    box-shadow: var(--shadow-dur);
+  }
+  .btn-plein:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: var(--shadow-dur-grand);
+  }
+  .btn-trait {
+    background: var(--panneau);
+    color: var(--encre);
+  }
+  .btn-trait:hover {
+    background: var(--or);
+    color: var(--sur-or);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .btn {
+      transition: none;
+    }
+  }
+}

@@ -6,3 +6,10 @@ import { afterEach } from 'vitest';
 afterEach(() => {
   cleanup();
 });
+
+// Chaque test repart d'un navigateur « neuf » : ni choix mémorisé, ni langue ou thème posés par le test précédent.
+afterEach(() => {
+  localStorage.clear();
+  document.documentElement.removeAttribute('data-theme');
+  document.documentElement.lang = 'fr';
+});
