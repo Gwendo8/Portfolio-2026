@@ -1,0 +1,745 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Menu en téléphone — 3 formes</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Caveat:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* Suggestion S-2 de l'audit : un menu sous 860 px. Trois formes tirées de l'univers du site
+         (carnet, manga, ping), avec les couleurs de DESIGN.md. Chaque forme montre le téléphone
+         (320 px) fermé et ouvert, puis l'ordinateur, qui garde le menu actuel. */
+      :root {
+        --fond: #e6f2ff;
+        --panneau: #ffffff;
+        --encre: #14213d;
+        --doux: #4a5878;
+        --carreau: rgba(20, 33, 61, 0.08);
+        --emplacement: #d4e6fb;
+        --menthe: #00a88f;
+        --sur-menthe: #14213d;
+        --menthe-texte: #007a68;
+        --or: #ffc233;
+        --sur-or: #14213d;
+        --balle: #ff8a1f;
+        --scotch: rgba(255, 194, 51, 0.55);
+        --trame: rgba(20, 33, 61, 0.16);
+        --vitesse: rgba(20, 33, 61, 0.07);
+        --voile: rgba(20, 33, 61, 0.35);
+      }
+      [data-theme='dark'] {
+        --fond: #0f1a2e;
+        --panneau: #17243d;
+        --encre: #e8f0ff;
+        --doux: #a8b9d6;
+        --carreau: rgba(232, 240, 255, 0.06);
+        --emplacement: #22345a;
+        --menthe: #2fd3b4;
+        --sur-menthe: #0f1a2e;
+        --menthe-texte: #5fe3c9;
+        --scotch: rgba(255, 194, 51, 0.35);
+        --trame: rgba(232, 240, 255, 0.16);
+        --vitesse: rgba(232, 240, 255, 0.06);
+        --voile: rgba(0, 0, 0, 0.55);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font:
+          400 17px/1.6 'Bricolage Grotesque',
+          system-ui,
+          sans-serif;
+        color: var(--encre);
+        background-color: var(--fond);
+        background-image:
+          linear-gradient(var(--carreau) 1px, transparent 1px),
+          linear-gradient(90deg, var(--carreau) 1px, transparent 1px);
+        background-size: 24px 24px;
+      }
+      .page {
+        max-width: 1240px;
+        margin: 0 auto;
+        padding: 24px 20px 80px;
+      }
+      .barre-essai {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        align-items: center;
+        justify-content: space-between;
+      }
+      h1 {
+        font-size: clamp(28px, 5vw, 40px);
+        line-height: 1.1;
+        margin: 0;
+      }
+      .intro {
+        max-width: 70ch;
+        color: var(--doux);
+      }
+      .outil {
+        font:
+          600 14px/1 'Bricolage Grotesque',
+          sans-serif;
+        color: var(--encre);
+        background: transparent;
+        border: 2px solid var(--encre);
+        border-radius: 999px;
+        padding: 7px 11px;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+      .outil .actif {
+        color: var(--menthe-texte);
+      }
+      .outil:focus-visible,
+      a:focus-visible {
+        outline: 3px solid var(--menthe-texte);
+        outline-offset: 3px;
+      }
+
+      /* ---------- une forme ---------- */
+      .forme {
+        margin-top: 56px;
+        padding-top: 28px;
+        border-top: 2px solid var(--encre);
+      }
+      .forme h2 {
+        font-size: clamp(24px, 4vw, 32px);
+        line-height: 1.15;
+        margin: 0 0 6px;
+      }
+      .forme h2 .note {
+        font-family: 'Caveat', cursive;
+        font-weight: 700;
+        color: var(--menthe-texte);
+        font-size: 0.9em;
+        margin-left: 8px;
+      }
+      .forme p {
+        max-width: 72ch;
+        margin: 6px 0;
+      }
+      .forme .limites {
+        color: var(--doux);
+        font-size: 15px;
+      }
+      .ecrans {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 28px;
+        margin-top: 22px;
+        align-items: flex-start;
+      }
+      .legende {
+        font-family: 'Caveat', cursive;
+        font-size: 22px;
+        font-weight: 700;
+        color: var(--menthe-texte);
+        margin: 0 0 6px;
+      }
+
+      /* ---------- cadre de téléphone (320 px) ---------- */
+      /* la colonne d'un téléphone fait 320 px au plus ; sans cette largeur fixée, les onglets de A
+         (plus larges que l'écran) élargissaient la colonne et faisaient déborder la page */
+      .ecrans > .colonne {
+        width: min(320px, 100%);
+        min-width: 0;
+      }
+      .tel {
+        width: 100%;
+        height: 560px;
+        border: 3px solid var(--encre);
+        border-radius: 26px;
+        overflow: hidden;
+        position: relative;
+        background-color: var(--fond);
+        background-image:
+          linear-gradient(var(--carreau) 1px, transparent 1px),
+          linear-gradient(90deg, var(--carreau) 1px, transparent 1px);
+        background-size: 24px 24px;
+      }
+      .entete {
+        position: relative;
+        z-index: 3;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        min-height: 60px;
+        padding: 0 12px;
+        border-bottom: 2px solid var(--encre);
+        background: color-mix(in srgb, var(--fond) 92%, transparent);
+      }
+      .signature {
+        margin-right: auto;
+        font:
+          700 24px/1 'Caveat',
+          cursive;
+        white-space: nowrap;
+        color: var(--encre);
+        text-decoration: none;
+      }
+      .entete .outil {
+        padding: 6px 8px;
+        font-size: 13px;
+      }
+
+      /* faux début de page, pour juger le menu dans son contexte */
+      .contenu {
+        padding: 16px 12px;
+      }
+      .case {
+        background: var(--panneau);
+        border: 3px solid var(--encre);
+        padding: 14px;
+        background-image: repeating-conic-gradient(
+          from 200deg at 0 100%,
+          var(--vitesse) 0 2deg,
+          transparent 2deg 6deg
+        );
+      }
+      .case .nom {
+        font:
+          800 30px/1.05 'Bricolage Grotesque',
+          sans-serif;
+        margin: 0;
+      }
+      .case .nom span {
+        color: var(--menthe-texte);
+      }
+      .case .sous {
+        font:
+          500 20px/1.2 'Caveat',
+          cursive;
+        color: var(--menthe-texte);
+        margin: 6px 0 12px;
+      }
+      .btn-plein {
+        display: inline-block;
+        font:
+          700 14px/1 'Bricolage Grotesque',
+          sans-serif;
+        background: var(--menthe);
+        color: var(--sur-menthe);
+        border: 2px solid var(--encre);
+        border-radius: 10px;
+        box-shadow: 4px 4px 0 var(--encre);
+        padding: 10px 14px;
+      }
+      .titre-section {
+        font:
+          800 26px/1.1 'Bricolage Grotesque',
+          sans-serif;
+        margin: 22px 0 8px;
+      }
+      .bloc {
+        height: 120px;
+        background: var(--emplacement);
+        border: 2px solid var(--encre);
+        transform: rotate(-1.5deg);
+      }
+
+      /* ---------- A : intercalaires ---------- */
+      .intercalaires {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        gap: 4px;
+        overflow-x: auto;
+        scrollbar-width: none;
+        padding: 8px 12px 0;
+        background: color-mix(in srgb, var(--fond) 92%, transparent);
+        border-bottom: 2px solid var(--encre);
+        /* fondu à droite : on devine qu'il y a d'autres onglets */
+        mask-image: linear-gradient(90deg, #000 85%, transparent);
+      }
+      .intercalaires a {
+        flex: none;
+        font:
+          600 14px/1 'Bricolage Grotesque',
+          sans-serif;
+        color: var(--encre);
+        text-decoration: none;
+        background: var(--panneau);
+        border: 2px solid var(--encre);
+        border-bottom: 0;
+        border-radius: 8px 8px 0 0;
+        padding: 9px 11px 8px;
+        margin-bottom: -2px;
+      }
+      .intercalaires a[aria-current] {
+        background: var(--or);
+        color: var(--sur-or);
+        padding-top: 12px;
+        margin-top: -3px;
+      }
+      .intercalaires.defile {
+        /* état « on est dans Parcours » : la rangée a glissé pour montrer l'onglet actif */
+        mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+      }
+
+      /* ---------- B : page de sommaire ---------- */
+      .voile {
+        position: absolute;
+        inset: 60px 0 0;
+        z-index: 2;
+        background: var(--voile);
+      }
+      .sommaire {
+        position: absolute;
+        z-index: 3;
+        top: 74px;
+        left: 14px;
+        right: 14px;
+        background: var(--panneau);
+        background-image:
+          linear-gradient(var(--carreau) 1px, transparent 1px),
+          linear-gradient(90deg, var(--carreau) 1px, transparent 1px);
+        background-size: 20px 20px;
+        border: 2px solid var(--encre);
+        box-shadow: 6px 6px 0 var(--encre);
+        transform: rotate(-1.5deg);
+        padding: 22px 18px 18px;
+      }
+      .sommaire::before {
+        content: '';
+        position: absolute;
+        top: -12px;
+        left: 50%;
+        width: 84px;
+        height: 22px;
+        background: var(--scotch);
+        transform: translateX(-50%) rotate(-3deg);
+      }
+      .sommaire .titre-carnet {
+        font:
+          700 26px/1 'Caveat',
+          cursive;
+        color: var(--menthe-texte);
+        margin: 0 0 8px;
+      }
+      .sommaire ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+      .sommaire li + li {
+        border-top: 2px dashed var(--carreau);
+        border-top-color: color-mix(in srgb, var(--encre) 18%, transparent);
+      }
+      .sommaire a {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 10px;
+        padding: 10px 0;
+        color: var(--encre);
+        text-decoration: none;
+        font:
+          800 21px/1.1 'Bricolage Grotesque',
+          sans-serif;
+      }
+      .sommaire a small {
+        font:
+          500 18px/1 'Caveat',
+          cursive;
+        color: var(--doux);
+        white-space: nowrap;
+      }
+      .sommaire a.ici {
+        text-decoration: underline wavy var(--menthe) 2px;
+        text-underline-offset: 5px;
+      }
+      .sommaire .reglages {
+        display: flex;
+        gap: 8px;
+        margin-top: 14px;
+        padding-top: 12px;
+        border-top: 2px solid var(--encre);
+      }
+      .btn-fermer {
+        font-size: 13px;
+      }
+
+      /* ---------- C : balle de service ---------- */
+      .balle-btn {
+        position: absolute;
+        z-index: 4;
+        right: 14px;
+        bottom: 16px;
+        width: 58px;
+        height: 58px;
+        border-radius: 50%;
+        border: 2px solid var(--encre);
+        background:
+          radial-gradient(circle at 32% 30%, rgba(255, 255, 255, 0.55) 0 14%, transparent 15%),
+          var(--balle);
+        box-shadow: 3px 3px 0 var(--encre);
+        display: grid;
+        place-items: center;
+        font:
+          700 13px/1 'Bricolage Grotesque',
+          sans-serif;
+        color: #14213d;
+      }
+      .balle-btn.ouverte {
+        transform: translateY(-262px) rotate(-12deg);
+      }
+      .feuille-manga {
+        position: absolute;
+        z-index: 3;
+        left: 10px;
+        right: 10px;
+        bottom: 10px;
+        background: var(--panneau);
+        border: 3px solid var(--encre);
+        box-shadow: 8px 8px 0 var(--encre);
+        padding: 16px 14px 14px;
+        background-image: radial-gradient(var(--trame) 1.5px, transparent 1.6px);
+        background-size: 8px 8px;
+      }
+      .bulle {
+        display: inline-block;
+        background: var(--panneau);
+        border: 3px solid var(--encre);
+        border-radius: 50%;
+        padding: 8px 18px;
+        font:
+          700 16px/1.1 'Bricolage Grotesque',
+          sans-serif;
+        position: relative;
+        margin-bottom: 12px;
+      }
+      .bulle::after {
+        content: '';
+        position: absolute;
+        left: 20px;
+        bottom: -12px;
+        border: 8px solid transparent;
+        border-top-color: var(--encre);
+        border-left-color: var(--encre);
+      }
+      .cases {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+      .cases a {
+        display: block;
+        background: var(--panneau);
+        border: 2px solid var(--encre);
+        padding: 12px 10px;
+        color: var(--encre);
+        text-decoration: none;
+        font:
+          800 17px/1.1 'Bricolage Grotesque',
+          sans-serif;
+      }
+      .cases a:nth-child(odd) {
+        transform: rotate(-1deg);
+      }
+      .cases a:nth-child(even) {
+        transform: rotate(1deg);
+      }
+      .cases a.large {
+        grid-column: 1 / -1;
+        background: var(--or);
+        color: var(--sur-or);
+      }
+
+      /* ---------- ordinateur : en-tête actuel, inchangé ---------- */
+      .ordi {
+        width: min(860px, 100%);
+        border: 3px solid var(--encre);
+        border-radius: 12px;
+        overflow: hidden;
+      }
+      .ordi .entete {
+        gap: 16px;
+        padding: 0 20px;
+      }
+      .ordi nav {
+        display: flex;
+        gap: 18px;
+        flex-wrap: wrap;
+      }
+      .ordi nav a {
+        font:
+          600 15px/1 'Bricolage Grotesque',
+          sans-serif;
+        color: var(--encre);
+        text-decoration: none;
+      }
+      .ordi nav a:hover {
+        text-decoration: underline wavy var(--menthe);
+        text-underline-offset: 5px;
+      }
+      .ordi .contenu {
+        height: 90px;
+        color: var(--doux);
+        font-size: 15px;
+      }
+      /* sous 700 px, la maquette d'ordinateur n'a pas la place : on la remplace par une note */
+      @media (max-width: 700px) {
+        .ordi nav {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <div class="barre-essai">
+        <h1>Menu en téléphone : 3 formes</h1>
+        <button class="outil" id="theme" type="button" aria-pressed="false">
+          Thème : <span class="actif">clair</span>
+        </button>
+      </div>
+      <p class="intro">
+        Aujourd'hui, sous 860 px, le menu disparaît : on ne peut que faire défiler. Chaque forme
+        montre le téléphone à 320 px (fermé, puis ouvert ou en cours de lecture) et l'ordinateur. En
+        ordinateur, le menu actuel ne change pas.
+      </p>
+
+      <!-- ================= A ================= -->
+      <section class="forme" aria-labelledby="titre-a">
+        <h2 id="titre-a">A — Les intercalaires <span class="note">toujours visibles</span></h2>
+        <p>
+          Comme les onglets de couleur sur la tranche d'un carnet : une rangée d'onglets sous
+          l'en-tête, qui glisse avec le doigt. L'onglet de la section où l'on se trouve passe en or.
+          Aucun bouton à trouver : le recruteur voit tout de suite les sections.
+        </p>
+        <p class="limites">
+          Limites : prend 40 px de hauteur en permanence ; à 320 px, seuls 3 onglets tiennent, les
+          autres se découvrent en glissant (le fondu à droite le suggère). Il faut suivre le
+          défilement pour allumer le bon onglet (même principe que la balle du parcours).
+        </p>
+        <div class="ecrans">
+          <div class="colonne">
+            <p class="legende">en haut de page</p>
+            <div class="tel">
+              <div class="entete">
+                <a class="signature" href="#">Gwendoline D.</a>
+                <button class="outil" type="button">FR / EN</button>
+                <button class="outil" type="button">Thème</button>
+              </div>
+              <nav class="intercalaires" aria-label="Sections">
+                <a href="#">Projets</a><a href="#">Spécialité IA</a><a href="#">Parcours</a
+                ><a href="#">Hors du code</a><a href="#">Contact</a>
+              </nav>
+              <div class="contenu">
+                <div class="case">
+                  <p class="nom">Gwendoline <span>Dardari</span></p>
+                  <p class="sous">Alternante DevOps chez M‑Energies</p>
+                  <span class="btn-plein">Voir mes projets</span>
+                </div>
+                <p class="titre-section">Mes projets</p>
+                <div class="bloc"></div>
+              </div>
+            </div>
+          </div>
+          <div class="colonne">
+            <p class="legende">dans le parcours</p>
+            <div class="tel">
+              <div class="entete">
+                <a class="signature" href="#">Gwendoline D.</a>
+                <button class="outil" type="button">FR / EN</button>
+                <button class="outil" type="button">Thème</button>
+              </div>
+              <nav class="intercalaires defile" aria-label="Sections" style="padding-left: 0">
+                <a href="#" style="margin-left: -40px">Spécialité IA</a
+                ><a href="#" aria-current="true">Parcours</a><a href="#">Hors du code</a
+                ><a href="#">Contact</a>
+              </nav>
+              <div class="contenu">
+                <p class="titre-section" style="margin-top: 4px">Mon parcours</p>
+                <div class="bloc" style="height: 90px"></div>
+                <div
+                  class="bloc"
+                  style="height: 90px; margin-top: 18px; transform: rotate(1.5deg)"
+                ></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= B ================= -->
+      <section class="forme" aria-labelledby="titre-b">
+        <h2 id="titre-b">B — La page de sommaire <span class="note">un bouton « Menu »</span></h2>
+        <p>
+          Un bouton « Menu », de la même forme que « FR / EN » et « Thème », ouvre une page de
+          carnet scotchée, un peu penchée, posée sur le site. Chaque section y a une petite note
+          manuscrite qui dit ce qu'on va y trouver : le sommaire donne déjà envie de lire.
+        </p>
+        <p class="limites">
+          En téléphone, « FR / EN » et « Thème » rentrent dans le sommaire : à 320 px, la signature
+          et trois boutons ne tenaient pas dans l'en-tête (20 px de trop). Limites : un geste de
+          plus (ouvrir, puis choisir), et changer de langue demande d'ouvrir le menu. Le menu ouvert
+          garde le clavier à l'intérieur et se ferme avec Échap.
+        </p>
+        <div class="ecrans">
+          <div class="colonne">
+            <p class="legende">fermé</p>
+            <div class="tel">
+              <div class="entete">
+                <a class="signature" href="#">Gwendoline D.</a>
+                <button class="outil" type="button" aria-expanded="false">Menu</button>
+              </div>
+              <div class="contenu">
+                <div class="case">
+                  <p class="nom">Gwendoline <span>Dardari</span></p>
+                  <p class="sous">Alternante DevOps chez M‑Energies</p>
+                  <span class="btn-plein">Voir mes projets</span>
+                </div>
+                <p class="titre-section">Mes projets</p>
+                <div class="bloc"></div>
+              </div>
+            </div>
+          </div>
+          <div class="colonne">
+            <p class="legende">ouvert</p>
+            <div class="tel">
+              <div class="entete">
+                <a class="signature" href="#">Gwendoline D.</a>
+                <button class="outil btn-fermer" type="button" aria-expanded="true">Fermer</button>
+              </div>
+              <div class="contenu">
+                <div class="case">
+                  <p class="nom">Gwendoline <span>Dardari</span></p>
+                  <p class="sous">Alternante DevOps chez M‑Energies</p>
+                  <span class="btn-plein">Voir mes projets</span>
+                </div>
+                <p class="titre-section">Mes projets</p>
+                <div class="bloc"></div>
+              </div>
+              <div class="voile"></div>
+              <nav class="sommaire" aria-label="Sections">
+                <p class="titre-carnet">Sommaire</p>
+                <ul>
+                  <li>
+                    <a href="#" class="ici">Projets <small>4 applis</small></a>
+                  </li>
+                  <li>
+                    <a href="#">Spécialité IA <small>mes agents</small></a>
+                  </li>
+                  <li>
+                    <a href="#">Parcours <small>études, stages</small></a>
+                  </li>
+                  <li>
+                    <a href="#">Hors du code <small>ping, animés</small></a>
+                  </li>
+                  <li>
+                    <a href="#">Contact <small>écrivez-moi</small></a>
+                  </li>
+                </ul>
+                <div class="reglages">
+                  <button class="outil" type="button">FR / EN</button>
+                  <button class="outil" type="button">Thème</button>
+                </div>
+              </nav>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= C ================= -->
+      <section class="forme" aria-labelledby="titre-c">
+        <h2 id="titre-c">C — La balle de service <span class="note">sous le pouce</span></h2>
+        <p>
+          Une balle de ping orange posée en bas à droite, là où tombe le pouce. En la touchant, elle
+          remonte et une case manga s'ouvre depuis le bas, avec une bulle « On va où ? » et une case
+          par section, Contact en or. C'est la forme la plus joueuse, et la plus pratique d'une
+          seule main.
+        </p>
+        <p class="limites">
+          Limites : la balle flotte au-dessus du contenu et peut cacher un coin (bas des cartes,
+          pile de balles du contact) : on la ferait apparaître seulement après l'accueil. Elle
+          concurrence un peu la balle du parcours. Même règle clavier que B (Échap, clavier gardé
+          dans la case).
+        </p>
+        <div class="ecrans">
+          <div class="colonne">
+            <p class="legende">fermé</p>
+            <div class="tel">
+              <div class="entete">
+                <a class="signature" href="#">Gwendoline D.</a>
+                <button class="outil" type="button">FR / EN</button>
+                <button class="outil" type="button">Thème</button>
+              </div>
+              <div class="contenu">
+                <p class="titre-section" style="margin-top: 4px">Mes projets</p>
+                <div class="bloc"></div>
+                <div class="bloc" style="margin-top: 18px; transform: rotate(1.5deg)"></div>
+              </div>
+              <span class="balle-btn" role="button" aria-label="Menu">Menu</span>
+            </div>
+          </div>
+          <div class="colonne">
+            <p class="legende">ouvert</p>
+            <div class="tel">
+              <div class="entete">
+                <a class="signature" href="#">Gwendoline D.</a>
+                <button class="outil" type="button">FR / EN</button>
+                <button class="outil" type="button">Thème</button>
+              </div>
+              <div class="contenu">
+                <p class="titre-section" style="margin-top: 4px">Mes projets</p>
+                <div class="bloc"></div>
+              </div>
+              <div class="voile" style="inset: 60px 0 0"></div>
+              <nav class="feuille-manga" aria-label="Sections">
+                <span class="bulle">On va où ?</span>
+                <div class="cases">
+                  <a href="#">Projets</a><a href="#">Spécialité IA</a><a href="#">Parcours</a
+                  ><a href="#">Hors du code</a><a href="#" class="large">Contact</a>
+                </div>
+              </nav>
+              <span class="balle-btn ouverte" role="button" aria-label="Fermer le menu">✕</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= Ordinateur ================= -->
+      <section class="forme" aria-labelledby="titre-ordi">
+        <h2 id="titre-ordi">En ordinateur, pour les trois formes</h2>
+        <p>
+          Au-dessus de 860 px, rien ne change : le menu reste dans l'en-tête. Les intercalaires (A),
+          le bouton « Menu » (B) et la balle (C) n'apparaissent que sous 860 px.
+        </p>
+        <div class="ecrans">
+          <div class="ordi">
+            <div class="entete">
+              <a class="signature" href="#">Gwendoline D.</a>
+              <nav aria-label="Sections">
+                <a href="#">Projets</a><a href="#">Spécialité IA</a><a href="#">Parcours</a
+                ><a href="#">Hors du code</a><a href="#">Contact</a>
+              </nav>
+              <button class="outil" type="button">FR / EN</button>
+              <button class="outil" type="button">Thème</button>
+            </div>
+            <div class="contenu">En-tête actuel du site, inchangé.</div>
+          </div>
+        </div>
+      </section>
+    </div>
+    <script>
+      // Bascule clair / sombre de la page d'essai
+      const bouton = document.getElementById('theme');
+      bouton.addEventListener('click', () => {
+        const sombre = document.documentElement.dataset.theme !== 'dark';
+        document.documentElement.dataset.theme = sombre ? 'dark' : 'light';
+        bouton.setAttribute('aria-pressed', String(sombre));
+        bouton.querySelector('.actif').textContent = sombre ? 'sombre' : 'clair';
+      });
+    </script>
+  </body>
+</html>

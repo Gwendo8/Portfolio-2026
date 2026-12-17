@@ -105,7 +105,14 @@ Caveat ne sert jamais pour un paragraphe : seulement des mots ou une phrase cour
 
 ### En-tête
 
-Collé en haut (`sticky`), fond `--fond` à 92 % avec flou léger, trait de 2 px en bas, 60 px de haut. Signature « Gwendoline D. » à gauche, menu des sections, puis les boutons « FR / EN » et « Thème ». Sous 860 px, le menu disparaît (la page se lit en défilant) et seuls la signature et les deux boutons restent.
+Collé en haut (`sticky`), fond `--fond` à 92 % avec flou léger, trait de 2 px en bas, 60 px de haut. Signature « Gwendoline D. » à gauche, menu des sections, puis les boutons « FR / EN » et « Thème ». Sous 860 px, le menu de la barre laisse place aux **intercalaires**, comme les onglets sur la tranche d'un carnet :
+
+- Une rangée d'onglets sous la barre, dans l'en-tête collé (environ 40 px de plus) : marge haute 8 px, côtés 12 px, trait de 2 px `--encre` en bas.
+- Onglet : texte Bricolage 600, 14 px, fond `--panneau`, bordure 2 px `--encre` sans bordure basse, coins hauts arrondis à 8 px, espacement 9 × 11 px, 4 px entre deux onglets.
+- **Onglet actif** (la section en cours de lecture) : fond `--or`, texte `--sur-or`, monte de 3 px. Dans l'accueil, aucun onglet n'est actif.
+- La rangée glisse au doigt, sans barre de défilement, avec un fondu sur les bords pour montrer qu'il y a d'autres onglets. Quand l'onglet actif change, la rangée glisse pour le montrer.
+- Focus visible comme les autres éléments cliquables ; `prefers-reduced-motion` : la rangée saute à l'onglet actif sans glisser.
+- Le décalage des ancres (`scroll-padding-top`) tient compte de la hauteur de l'en-tête avec ses onglets, pour qu'un titre de section ne passe jamais dessous.
 
 ### Boutons
 
@@ -192,7 +199,7 @@ Vérifier chaque écran à 320, 400, 560, 760, 1020, 1120 et 1440 px, en clair e
 | ≤ 1120 px (et > 1020) | Cartes projets à 410 px de haut                                                                                                                                      |
 | ≤ 1020 px             | Projets sur 2 colonnes                                                                                                                                               |
 | ≤ 1000 px             | Diplômes sur 2 colonnes                                                                                                                                              |
-| ≤ 860 px              | Menu de l'en-tête masqué ; autres projets, spécialité IA et contact sur 1 colonne (bulle en haut de la case des balles)                                              |
+| ≤ 860 px              | Menu de la barre remplacé par les intercalaires (en-tête) ; autres projets, spécialité IA et contact sur 1 colonne (bulle en haut de la case des balles)             |
 | ≤ 760 px              | Accueil sur 1 colonne, portrait en premier (format 4/5, 300 px de haut au plus, tête jamais coupée) ; hors du code sur 1 colonne ; scotch de la photo de ping rentré |
 | ≤ 700 px              | Piste du parcours à gauche (12 px), toutes les étapes à droite de la piste                                                                                           |
 | ≤ 560 px              | Projets sur 1 colonne, 320 px de large au plus                                                                                                                       |
