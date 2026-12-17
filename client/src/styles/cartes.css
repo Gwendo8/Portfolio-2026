@@ -1,0 +1,190 @@
+/* Cartes projets : polaroïds qui se retournent (DESIGN.md, « Cartes projets » et « Animations »).
+   La 3D et les visuels sont en CSS ici ; la mise en page de la grille est dans les composants. */
+
+@layer components {
+  .carte {
+    perspective: 1200px;
+    height: 350px;
+  }
+  @media (min-width: 1021px) and (max-width: 1120px) {
+    .carte {
+      height: 410px;
+    }
+  }
+  .carte:nth-child(odd) {
+    transform: rotate(-1.5deg);
+  }
+  .carte:nth-child(even) {
+    transform: rotate(1.2deg);
+  }
+  .carte-interieur {
+    position: relative;
+    height: 100%;
+    transition: transform 0.6s cubic-bezier(0.3, 1.4, 0.5, 1);
+    transform-style: preserve-3d;
+  }
+  .carte.retournee .carte-interieur {
+    transform: rotateY(180deg);
+  }
+  .face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    background: var(--panneau);
+    box-shadow: var(--ombre);
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    /* Une face qui apparaît est utilisable tout de suite (le focus peut s'y poser) */
+    transition: visibility 0s;
+  }
+  /* La face cachée sort du parcours clavier et des lecteurs d'écran, une fois le demi-tour fait */
+  .carte:not(.retournee) .face-arriere,
+  .carte.retournee .face-avant {
+    visibility: hidden;
+    transition: visibility 0s 0.3s;
+  }
+  .face-avant {
+    cursor: pointer;
+    border: 0;
+    font: inherit;
+    color: inherit;
+    text-align: left;
+  }
+  .visuel {
+    flex: 1;
+    display: grid;
+    place-items: center;
+    min-height: 0;
+    background: var(--emplacement);
+  }
+  .v-ecrans {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 6px;
+  }
+  .v-ecrans img {
+    width: 31%;
+    height: auto;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(20, 33, 61, 0.25);
+  }
+  /* Un autocollant posé au centre de l'emplacement, légèrement penché */
+  .v-logo {
+    padding: 18px;
+  }
+  .v-logo img {
+    width: 62%;
+    height: auto;
+    transform: rotate(-6deg);
+    filter: drop-shadow(0 4px 6px rgba(20, 33, 61, 0.3));
+  }
+  /* Une capture d'ordinateur en fond, deux téléphones devant */
+  .v-duo {
+    position: relative;
+    overflow: hidden;
+  }
+  .v-duo img {
+    position: absolute;
+    box-shadow: 0 3px 10px rgba(20, 33, 61, 0.35);
+  }
+  .v-duo .ordi {
+    top: 6%;
+    left: 4%;
+    width: 92%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    object-position: top left;
+    border-radius: 6px;
+  }
+  .v-duo .tel {
+    bottom: 5%;
+    height: 74%;
+    width: auto;
+    aspect-ratio: 1 / 2;
+    border: 3px solid #14213d;
+    border-radius: 12px;
+  }
+  .v-duo .tel:nth-of-type(2) {
+    right: 33%;
+    transform: rotate(-4deg);
+  }
+  .v-duo .tel:nth-of-type(3) {
+    right: 7%;
+    bottom: 3%;
+    transform: rotate(3deg);
+  }
+  .face-avant .nom {
+    font-family: 'Caveat', cursive;
+    font-weight: 700;
+    font-size: 28px;
+    color: var(--encre);
+    padding: 10px 4px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+  .face-avant .nom small {
+    font-size: 19px;
+    color: var(--doux);
+  }
+  .face-arriere {
+    transform: rotateY(180deg);
+    padding: 18px 18px 14px;
+    background-image: linear-gradient(transparent 27px, var(--carreau) 28px);
+    background-size: 100% 28px;
+  }
+  .face-arriere h3 {
+    margin: 0 0 6px;
+    font-weight: 700;
+    font-size: 22px;
+    color: var(--encre);
+  }
+  .face-arriere p {
+    margin: 0 0 10px;
+    font-size: 15px;
+    line-height: 28px;
+  }
+  .techno {
+    font-family: 'Caveat', cursive;
+    font-weight: 700;
+    font-size: 21px;
+    color: var(--menthe-texte);
+    line-height: 28px;
+    margin-bottom: auto;
+  }
+  .liens {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .liens a {
+    text-decoration: underline;
+    font-weight: 700;
+    font-size: 15px;
+  }
+  .retour {
+    margin-left: auto;
+    background: none;
+    border: 0;
+    font:
+      700 15px 'Bricolage Grotesque Variable',
+      sans-serif;
+    color: var(--doux);
+    cursor: pointer;
+    text-decoration: underline;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .carte-interieur,
+    .face {
+      transition: none;
+    }
+    .carte:not(.retournee) .face-arriere,
+    .carte.retournee .face-avant {
+      transition: none;
+    }
+  }
+}

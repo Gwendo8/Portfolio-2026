@@ -2,6 +2,7 @@
 @import '@fontsource-variable/bricolage-grotesque/opsz.css';
 @import '@fontsource/caveat/500.css';
 @import '@fontsource/caveat/700.css';
+@import './styles/cartes.css';
 
 /* Couleurs du thème clair (par défaut) et du thème sombre : valeurs de DESIGN.md, section 2. */
 :root {
@@ -187,5 +188,18 @@
     .btn {
       transition: none;
     }
+  }
+}
+
+/* Surligneur de la phrase clé (clair : trait or sous le texte ; sombre : bloc or) */
+@layer components {
+  .surligne {
+    background: linear-gradient(transparent 45%, var(--or) 45%, var(--or) 90%, transparent 90%);
+    padding: 0 0.15em;
+  }
+  [data-theme='dark'] .surligne {
+    background: var(--or);
+    color: var(--sur-or);
+    border-radius: 2px;
   }
 }
