@@ -4,6 +4,7 @@
 @import '@fontsource/caveat/700.css';
 @import './styles/cartes.css';
 @import './styles/parcours.css';
+@import './styles/contact.css';
 
 /* Couleurs du thème clair (par défaut) et du thème sombre : valeurs de DESIGN.md, section 2. */
 :root {

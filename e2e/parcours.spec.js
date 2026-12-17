@@ -40,15 +40,14 @@ test('le contact en anglais, et LinkedIn s’ouvre dans un nouvel onglet', async
   const contact = page.locator('#contact');
   await contact.scrollIntoViewIfNeeded();
   await expect(contact.getByRole('heading', { level: 2, name: 'Contact' })).toBeVisible();
-  await expect(contact.getByText('Phone')).toBeVisible();
-  await expect(contact.getByText(/Write to me, I reply fast/)).toBeVisible();
-  await expect(contact.getByRole('link', { name: 'gwendolinedardari7@gmail.com' })).toHaveAttribute(
+  await expect(contact.getByText('Your serve.')).toBeVisible();
+  await expect(contact.getByRole('link', { name: 'Write to me' })).toHaveAttribute(
     'href',
     'mailto:gwendolinedardari7@gmail.com',
   );
 
   const linkedin = contact.getByRole('link', {
-    name: /^Gwendoline Dardari\s?\(opens in a new tab\)$/,
+    name: /^LinkedIn\s?\(opens in a new tab\)$/,
   });
   await expect(linkedin).toHaveAttribute('target', '_blank');
   // le vrai site de LinkedIn n'est pas appelé : la requête reçoit une page vide
