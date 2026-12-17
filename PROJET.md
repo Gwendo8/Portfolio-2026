@@ -12,7 +12,9 @@ Statut : faite
 
 - `client/` : squelette ia-kit (React, Vite, Tailwind, React Router, Vitest, ESLint), adapté à un site sans API.
 - `client/src/pages/home/HomePage.jsx` : page provisoire ; `client/src/components/layout/Layout.jsx` : cadre commun ; `client/src/router.jsx`.
-- Tests de bout en bout : `playwright.config.js` (lance seulement le front), `e2e/accueil.spec.js`.
+- `client/src/main.jsx` : point d'entrée (langues, routeur) ; `client/src/pages/not-found/NotFoundPage.jsx` : page introuvable (FR et EN).
+- Composants communs : `client/src/components/ui/Button.jsx` (lien en forme de bouton, plein ou trait), `client/src/components/ui/LienExterne.jsx` (nouvel onglet, annoncé aux lecteurs d'écran), `client/src/components/ui/Case.jsx`, `client/src/components/ui/Section.jsx`.
+- Tests de bout en bout : `playwright.config.js` (lance seulement le front, dans sa version construite : `npm run build` puis `vite preview`), `e2e/accueil.spec.js`, `e2e/robustesse.spec.js` (parcours de l'audit).
 
 ### Design
 
@@ -90,9 +92,11 @@ Statut : faite — validée par l'utilisatrice avec les textes EN (2026-12-17). 
 
 ### Audit
 
-Statut : en cours — rapport écrit (`AUDIT.md`, 2026-12-17), corrections à choisir par l'utilisatrice.
+Statut : faite — rapport `AUDIT.md` (2026-12-17) ; les 3 importants et les 6 mineurs corrigés le jour même (choix de l'utilisatrice : tout corriger, icône = balle de ping orange).
 
-- `AUDIT.md` : 0 critique, 3 importants (aperçu du lien vide, icône d'onglet manquante, e2e bloqués par le serveur de dev), 6 mineurs, 4 suggestions.
+- `AUDIT.md` : 0 critique, 3 importants (aperçu du lien vide, icône d'onglet manquante, e2e bloqués par le serveur de dev), 6 mineurs, 4 suggestions (restent ouvertes : images en WebP, menu en téléphone, React Router, mesure PageSpeed après la mise en ligne).
+- Fichiers des corrections : `client/index.html` (titre, description et balises d'aperçu en dur, icônes), `client/public/og-image.png` (aperçu 1200 × 630, capture de l'accueil), `client/public/favicon.svg` et `apple-touch-icon.png` (balle de ping orange), `client/public/robots.txt`, `client/public/_headers` (en-têtes de sécurité Cloudflare) ; couleurs fixes en variables dans `client/src/index.css` (`--reflet-balle`, `--balle-blanche`, `--cadre-tel`, `--voile-inventaire-fond`, `--voile-inventaire`).
+- Tests de bout en bout : `e2e/robustesse.spec.js` ; `playwright.config.js` lance la version construite.
 
 ### Mise en ligne (Cloudflare Pages, gwendo.fr)
 
@@ -185,5 +189,6 @@ Statut : à faire — à la main, ia-kit n'a pas de commande pour Cloudflare Pag
 - 2026-12-17 — Carte de joueuse (accueil) et « Hors du code » (photo `ping-3`, inventaire en images) codés par l'agent `front` ; lint, tests (83) et build relancés par le chef, vérifié par lui en 1280 px (clair, FR) et 320 px (sombre, EN), sans débordement. Validés par l'utilisatrice avec les textes EN (« ready position », « Inventory », « anime » / « game », « Table tennis »). La carte dorée garde ses couleurs en sombre. Pour l'audit : favicon manquant, contraste du texte blanc des cases d'inventaire à mesurer. Prochaine étape : audit, puis mise en ligne.
 - 2026-12-17 — Audit complet fait par le chef (méthode de l'agent `auditeur`, même modèle) → `AUDIT.md`. Lint, 83 tests, build, `npm audit` (0 faille) et 12 parcours e2e (sur la version construite) passent ; axe et parcours clavier en 1440 et 320 px, clair/sombre, FR/EN. 0 critique, 3 importants, 6 mineurs, 4 suggestions. En attente : choix des corrections par l'utilisatrice et des parcours e2e à ajouter.
 - 2026-12-17 — `AUDIT.md` ajouté au suivi de Git (préparé, pas encore commité) ; contenu conforme à la section « Audit » (0 critique, 3 importants, 6 mineurs, 4 suggestions, tous « à corriger »). Statuts inchangés : audit en cours, corrections toujours à choisir par l'utilisatrice.
+- 2026-12-17 — Corrections de l'audit, toutes demandées par l'utilisatrice : aperçu du lien, icône (balle orange), noms accessibles des cartes et du bouton FR/EN, Zod retiré, couleurs fixes en variables, `_headers` (agent `front`, Sonnet, relu par le chef) ; e2e sur la version construite et 5 parcours ajoutés, carte de `PROJET.md` complétée, `DESIGN.md` mis à jour (carte de joueuse, inventaire, contact, balles, couleurs fixes, couple interdit ; thème clair par défaut corrigé) par le chef. Lint, 83 tests, build et 21 e2e passent. Prochaine étape : mise en ligne sur Cloudflare Pages.
 
-<!-- ia-kit:synchro arbre=82a53e8b88a8d5920bcf9e530e09b8f0f2f975d2 projet=72c382d4394051d26cd3193e3c6edf7f4cd30f84 : point de synchro des hooks ia-kit, ne pas modifier -->
+<!-- ia-kit:synchro arbre=5edc4d7d0375ab6ce2adaee47f64ef8090784a1f projet=f70c50d40f5e98c1af3c004ac747626d009c7359 : point de synchro des hooks ia-kit, ne pas modifier -->
