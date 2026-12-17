@@ -1,0 +1,750 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Hors du code — 3 façons de montrer animés et jeux</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Caveat:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      // ?theme=dark pour voir la version sombre (comme a-plus.html)
+      if (new URLSearchParams(location.search).get('theme') === 'dark')
+        document.documentElement.dataset.theme = 'dark';
+    </script>
+    <style>
+      /* Variante A+ : le carnet de match de A (carreaux, écriture manuscrite, photos scotchées),
+     avec l'accueil en cases manga de C, le parcours en échange de B, le panneau de jeu de D
+     pour « hors du code » et la liste à traits nets de E. Palette « Menthe et or ». */
+      :root {
+        --fond: #e6f2ff;
+        --panneau: #ffffff;
+        --encre: #14213d;
+        --texte: #14213d;
+        --doux: #4a5878;
+        --carreau: rgba(20, 33, 61, 0.08);
+        --emplacement: #d4e6fb;
+        --menthe: #00a88f;
+        --sur-menthe: #14213d;
+        --menthe-texte: #007a68;
+        --or: #ffc233;
+        --sur-or: #14213d;
+        --balle: #ff8a1f;
+        --scotch: rgba(255, 194, 51, 0.55);
+        --ombre: 0 1px 2px rgba(20, 33, 61, 0.18), 0 8px 18px -10px rgba(20, 33, 61, 0.35);
+        --trame: rgba(20, 33, 61, 0.16);
+        --vitesse: rgba(20, 33, 61, 0.07);
+      }
+      [data-theme='dark'] {
+        --fond: #0f1a2e;
+        --panneau: #17243d;
+        --encre: #e8f0ff;
+        --texte: #e8f0ff;
+        --doux: #a8b9d6;
+        --carreau: rgba(232, 240, 255, 0.06);
+        --emplacement: #22345a;
+        --menthe: #2fd3b4;
+        --sur-menthe: #0f1a2e;
+        --menthe-texte: #5fe3c9;
+        --scotch: rgba(255, 194, 51, 0.35);
+        --ombre: 0 1px 2px rgba(0, 0, 0, 0.5), 0 10px 22px -10px rgba(0, 0, 0, 0.8);
+        --trame: rgba(232, 240, 255, 0.16);
+        --vitesse: rgba(232, 240, 255, 0.06);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      /* Les bouts de scotch des photos dépassent un peu : on les coupe au bord de l'écran */
+      html {
+        scroll-behavior: smooth;
+        overflow-x: clip;
+      }
+      body {
+        margin: 0;
+        color: var(--texte);
+        font:
+          400 17px/1.6 'Bricolage Grotesque',
+          sans-serif;
+        background-color: var(--fond);
+        background-image:
+          linear-gradient(var(--carreau) 1px, transparent 1px),
+          linear-gradient(90deg, var(--carreau) 1px, transparent 1px);
+        background-size: 22px 22px;
+      }
+      a {
+        color: var(--menthe-texte);
+      }
+      :focus-visible {
+        outline: 3px solid var(--menthe-texte);
+        outline-offset: 3px;
+        border-radius: 4px;
+      }
+      .main {
+        max-width: 1240px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+      .surligne {
+        background: linear-gradient(transparent 45%, var(--or) 45%, var(--or) 90%, transparent 90%);
+        padding: 0 0.15em;
+      }
+      [data-theme='dark'] .surligne {
+        background: var(--or);
+        color: var(--sur-or);
+        border-radius: 2px;
+      }
+      .case {
+        position: relative;
+        background: var(--panneau);
+        border: 3px solid var(--encre);
+        overflow: hidden;
+      }
+      .trame {
+        background-image: radial-gradient(var(--trame) 1.5px, transparent 1.7px);
+        background-size: 8px 8px;
+      }
+      .vitesse {
+        background-image: repeating-conic-gradient(
+          from 0deg at 0% 100%,
+          var(--vitesse) 0 1.4deg,
+          transparent 1.4deg 5deg
+        );
+      }
+      .bulle {
+        position: relative;
+        margin: 0;
+        background: var(--panneau);
+        border: 3px solid var(--encre);
+        border-radius: 50% / 46%;
+        padding: 22px 28px;
+        text-align: center;
+        font-weight: 700;
+      }
+      .bulle::after {
+        content: '';
+        position: absolute;
+        bottom: -20px;
+        left: 26%;
+        width: 26px;
+        height: 22px;
+        background: var(--panneau);
+        border-right: 3px solid var(--encre);
+        border-bottom: 3px solid var(--encre);
+        transform: skewX(-35deg) rotate(12deg);
+      }
+      .photo {
+        position: relative;
+        margin: 0;
+        background: var(--panneau);
+        padding: 12px 12px 46px;
+        box-shadow: var(--ombre);
+      }
+      .photo img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .photo .legende {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 8px;
+        text-align: center;
+        font-family: 'Caveat', cursive;
+        font-weight: 700;
+        font-size: 22px;
+        color: var(--encre);
+      }
+      .photo::before,
+      .photo::after {
+        content: '';
+        position: absolute;
+        width: 90px;
+        height: 26px;
+        background: var(--scotch);
+        top: -12px;
+        z-index: 1;
+      }
+      .photo::before {
+        left: -18px;
+        transform: rotate(-32deg);
+      }
+      .photo::after {
+        right: -18px;
+        transform: rotate(30deg);
+      }
+      .insecable {
+        white-space: nowrap;
+      }
+
+      /* En-tête */
+      .entete {
+        position: sticky;
+        top: 0;
+        z-index: 5;
+        background: color-mix(in srgb, var(--fond) 92%, transparent);
+        backdrop-filter: blur(4px);
+        border-bottom: 2px solid var(--encre);
+      }
+      .entete .main {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        min-height: 60px;
+      }
+      .signature {
+        font-family: 'Caveat', cursive;
+        font-weight: 700;
+        font-size: 28px;
+        color: var(--encre);
+        text-decoration: none;
+        margin-right: auto;
+        white-space: nowrap;
+      }
+      .menu {
+        display: flex;
+        gap: 20px;
+      }
+      .menu a {
+        color: var(--encre);
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 15px;
+      }
+      .menu a:hover {
+        text-decoration: underline wavy var(--menthe);
+        text-underline-offset: 5px;
+      }
+      .outils {
+        display: flex;
+        gap: 8px;
+      }
+      .bouton-outil {
+        font:
+          600 14px/1 'Bricolage Grotesque',
+          sans-serif;
+        color: var(--encre);
+        background: transparent;
+        border: 2px solid var(--encre);
+        border-radius: 999px;
+        padding: 7px 11px;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+      .bouton-outil b {
+        color: var(--menthe-texte);
+      }
+      @media (max-width: 860px) {
+        .menu {
+          display: none;
+        }
+      }
+      @media (max-width: 360px) {
+        .entete .main {
+          gap: 8px;
+        }
+        .signature {
+          font-size: 24px;
+        }
+        .bouton-outil {
+          padding: 7px 9px;
+        }
+      }
+
+      section {
+        padding: 44px 0;
+      }
+      .titre-section {
+        display: flex;
+        align-items: baseline;
+        gap: 14px;
+        flex-wrap: wrap;
+        margin: 0 0 6px;
+      }
+      h2 {
+        font-size: clamp(34px, 5vw, 54px);
+        font-weight: 800;
+        line-height: 1.05;
+        color: var(--encre);
+        margin: 0;
+        letter-spacing: -0.02em;
+      }
+      .note {
+        font-family: 'Caveat', cursive;
+        font-weight: 700;
+        color: var(--menthe-texte);
+        font-size: 25px;
+        line-height: 1.2;
+      }
+      .chapeau {
+        color: var(--doux);
+        max-width: 60ch;
+        margin: 0 0 28px;
+      }
+      .bandeau {
+        background: var(--encre);
+        color: var(--fond);
+        padding: 14px 20px;
+        margin-top: 48px;
+        font:
+          600 15px/1.4 system-ui,
+          sans-serif;
+      }
+      .bandeau:first-of-type {
+        margin-top: 0;
+      }
+      .bandeau strong {
+        font-size: 18px;
+        display: block;
+      }
+      sup {
+        font-size: 0.6em;
+      }
+
+      /* ---------- Base « Hors du code » (reprise de a-plus.html) ---------- */
+      .hors {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 48px;
+        align-items: center;
+      }
+      .ping {
+        transform: rotate(-2deg);
+        aspect-ratio: 1;
+      }
+      .ping img {
+        object-position: 50% center;
+      }
+      .quetes {
+        position: relative;
+        background: var(--panneau);
+        border: 3px solid var(--encre);
+        border-radius: 14px;
+        box-shadow: 0 6px 0 var(--encre);
+        padding: clamp(20px, 4vw, 34px);
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+      .quetes .note {
+        margin: 0;
+      }
+      .quetes h3 {
+        margin: 0;
+        font-size: 26px;
+        line-height: 1.2;
+        color: var(--encre);
+      }
+      .stat {
+        background: var(--emplacement);
+        border-radius: 12px;
+        padding: 12px 18px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .stat span {
+        color: var(--doux);
+      }
+      .stat strong {
+        font-size: clamp(30px, 4vw, 42px);
+        line-height: 1.1;
+        color: var(--encre);
+        letter-spacing: -0.02em;
+      }
+      .stat strong.club {
+        font-size: 22px;
+      }
+      .stat sup {
+        font-size: 0.5em;
+      }
+      .stat small {
+        font-size: 20px;
+        font-weight: 700;
+        letter-spacing: 0;
+      }
+      .tampon {
+        position: absolute;
+        right: 16px;
+        top: -20px;
+        transform: rotate(9deg);
+        border: 3px solid var(--menthe-texte);
+        color: var(--menthe-texte);
+        border-radius: 8px;
+        padding: 4px 10px;
+        font: 800 15px/1.2 'Bricolage Grotesque';
+        text-align: center;
+        background: var(--panneau);
+      }
+      .pastilles {
+        display: flex;
+        gap: 8px 10px;
+        flex-wrap: wrap;
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+      .pastilles li {
+        border: 2px solid var(--encre);
+        border-radius: 999px;
+        padding: 4px 14px;
+        font-weight: 600;
+        color: var(--encre);
+        white-space: nowrap;
+      }
+
+      /* ---------- Forme A : pastilles rangées par famille ---------- */
+      .familles {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        border-top: 2px dashed var(--doux);
+        padding-top: 16px;
+      }
+      .famille h4 {
+        margin: 0 0 6px;
+        font-size: 15px;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--doux);
+      }
+      .famille-jeux .pastilles li {
+        background: var(--emplacement);
+      }
+
+      /* ---------- Forme B : l'inventaire (cases d'objets) ---------- */
+      .inventaire h4 {
+        margin: 0 0 8px;
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        font-size: 15px;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--doux);
+      }
+      .inventaire h4 small {
+        text-transform: none;
+        letter-spacing: 0;
+        font-size: 14px;
+        font-weight: 600;
+      }
+      .cases {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 8px;
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+      .cases li {
+        position: relative;
+        background: var(--emplacement);
+        border: 2px solid var(--encre);
+        border-radius: 10px;
+        padding: 22px 6px 10px;
+        min-height: 78px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        font-weight: 700;
+        font-size: 15px;
+        line-height: 1.15;
+        color: var(--encre);
+        overflow-wrap: break-word;
+        hyphens: manual;
+      }
+      .cases li::before {
+        content: attr(data-type);
+        position: absolute;
+        top: 5px;
+        left: 7px;
+        font-size: 11px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        padding: 0 5px;
+        border-radius: 4px;
+      }
+      .cases li[data-type='animé']::before {
+        background: var(--menthe);
+        color: var(--sur-menthe);
+      }
+      .cases li[data-type='jeu']::before {
+        background: var(--or);
+        color: var(--sur-or);
+      }
+
+      /* ---------- Forme C : un post-it « En ce moment » ---------- */
+      .colonne-c {
+        display: flex;
+        flex-direction: column;
+      }
+      .postit {
+        background: var(--or);
+        color: var(--sur-or);
+        padding: 20px 24px 24px;
+        transform: rotate(2.5deg);
+        box-shadow: var(--ombre);
+        max-width: 360px;
+        align-self: flex-end;
+        margin: -18px 10px 0 0;
+        position: relative;
+        z-index: 1;
+        font-family: 'Caveat', cursive;
+        font-weight: 700;
+        font-size: 25px;
+        line-height: 1.2;
+      }
+      .postit p {
+        margin: 0 0 8px;
+        font-size: 29px;
+      }
+      .postit dl {
+        margin: 0;
+      }
+      .postit dt {
+        text-decoration: underline;
+        text-underline-offset: 4px;
+      }
+      .postit dd {
+        margin: 0 0 8px;
+        font-size: 22px;
+      }
+
+      @media (max-width: 760px) {
+        .hors {
+          grid-template-columns: 1fr;
+          gap: 40px;
+        }
+        .ping {
+          max-width: 380px;
+        }
+        .ping::before {
+          left: -10px;
+        }
+        .ping::after {
+          right: -10px;
+        }
+      }
+      /* Forme B : sous 1021 px le panneau est étroit, les cases passent sur 2 colonnes */
+      @media (max-width: 1020px) {
+        .cases {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .cases li {
+          font-size: 14px;
+          min-height: 64px;
+        }
+      }
+      @media (max-width: 520px) {
+        .cases li {
+          font-size: 13px;
+        }
+        .cases {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .postit {
+          align-self: center;
+          margin: -12px 0 0;
+        }
+      }
+
+      /* Forme B, images 2 : un dessin au trait en fond de chaque case */
+      .cases-dessins li {
+        overflow: hidden;
+      }
+      .cases-dessins li span {
+        position: relative;
+        z-index: 1;
+      }
+      .cases-dessins .dessin {
+        position: absolute;
+        right: -6px;
+        bottom: -6px;
+        width: 54px;
+        height: 54px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 2.4;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        opacity: 0.3;
+        transform: rotate(-8deg);
+      }
+      .cases-dessins li[data-type='animé'] .dessin {
+        color: var(--menthe-texte);
+        opacity: 0.45;
+      }
+
+      /* Forme B, images 1 : le visuel en fond, voilé pour que le nom reste lisible */
+      .cases-images li {
+        overflow: hidden;
+        min-height: 92px;
+        color: #ffffff;
+        background-color: #14213d;
+        background-image:
+          linear-gradient(to top, rgba(15, 26, 46, 0.9) 0%, rgba(15, 26, 46, 0.55) 55%, rgba(15, 26, 46, 0.25) 100%),
+          var(--img);
+        background-size: var(--taille, cover);
+        background-position: var(--pos, center);
+        align-items: flex-end;
+        text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+      }
+      @media (max-width: 1020px) {
+        .cases-images li {
+          min-height: 84px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="bandeau"><strong>Forme A · Pastilles par famille</strong>On garde le panneau tel quel ; sous les chiffres, deux rangées de pastilles : animés, puis jeux vidéo.</div>
+    <div class="main">
+      <section aria-label="Forme A">
+        <h2>Hors du code</h2>
+        <p class="chapeau">Le tennis de table, en compétition. Et des animés, et des jeux vidéo.</p>
+        <div class="hors">
+          <figure class="photo ping">
+            <img src="img/ping-3.jpg" alt="Gwendoline en position d’attente pendant un match de tennis de table" />
+            <figcaption class="legende">en position d’attente</figcaption>
+          </figure>
+          <div class="quetes">
+            <div class="tampon">Saison<br />2026</div>
+            <p class="note">quêtes annexes</p>
+            <h3>Tennis de table, en compétition</h3>
+            <div class="stat"><span>Points</span><strong>1653</strong></div>
+            <div class="stat">
+              <span>Classement</span><strong>280<sup>e</sup> <small>française</small></strong>
+            </div>
+            <div class="stat"><span>Club</span><strong class="club">SAV TT Verdun</strong></div>
+            <div class="familles">
+              <div class="famille"><h4>Animés</h4><ul class="pastilles"><li>Naruto</li><li>Death Note</li><li>The Eminence in Shadow</li><li>Hunter&nbsp;× Hunter</li></ul></div>
+              <div class="famille famille-jeux"><h4>Jeux vidéo</h4><ul class="pastilles"><li>osu!</li><li>Fortnite</li><li>GTA&nbsp;6</li><li>Minecraft</li></ul></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+    <div class="bandeau"><strong>Forme B · Inventaire de jeu</strong>Sous les chiffres, une grille de cases comme les objets d'un jeu ; une étiquette menthe pour les animés, or pour les jeux.</div>
+    <div class="main">
+      <section aria-label="Forme B">
+        <h2>Hors du code</h2>
+        <p class="chapeau">Le tennis de table, en compétition. Et des animés, et des jeux vidéo.</p>
+        <div class="hors">
+          <figure class="photo ping">
+            <img src="img/ping-3.jpg" alt="Gwendoline en position d’attente pendant un match de tennis de table" />
+            <figcaption class="legende">en position d’attente</figcaption>
+          </figure>
+          <div class="quetes">
+            <div class="tampon">Saison<br />2026</div>
+            <p class="note">quêtes annexes</p>
+            <h3>Tennis de table, en compétition</h3>
+            <div class="stat"><span>Points</span><strong>1653</strong></div>
+            <div class="stat">
+              <span>Classement</span><strong>280<sup>e</sup> <small>française</small></strong>
+            </div>
+            <div class="stat"><span>Club</span><strong class="club">SAV TT Verdun</strong></div>
+            <div class="inventaire">
+              <h4>Inventaire <small>8 / 8</small></h4>
+              <ul class="cases"><li data-type="animé">Naruto</li><li data-type="animé">Death Note</li><li data-type="animé">The Eminence in Shadow</li><li data-type="animé">Hunter&nbsp;× Hunter</li><li data-type="jeu">osu!</li><li data-type="jeu">Fortnite</li><li data-type="jeu">GTA&nbsp;6</li><li data-type="jeu">Minecraft</li></ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+    <div class="bandeau"><strong>Forme B · images 1 : vraies images</strong>Les visuels choisis par Gwendoline en fond de chaque case, sous un voile sombre pour garder le nom lisible.</div>
+    <div class="main">
+      <section aria-label="Forme B, images">
+        <h2>Hors du code</h2>
+        <p class="chapeau">Le tennis de table, en compétition. Et des animés, et des jeux vidéo.</p>
+        <div class="hors">
+          <figure class="photo ping">
+            <img src="img/ping-3.jpg" alt="Gwendoline en position d’attente pendant un match de tennis de table" />
+            <figcaption class="legende">en position d’attente</figcaption>
+          </figure>
+          <div class="quetes">
+            <div class="tampon">Saison<br />2026</div>
+            <p class="note">quêtes annexes</p>
+            <h3>Tennis de table, en compétition</h3>
+            <div class="stat"><span>Points</span><strong>1653</strong></div>
+            <div class="stat">
+              <span>Classement</span><strong>280<sup>e</sup> <small>française</small></strong>
+            </div>
+            <div class="stat"><span>Club</span><strong class="club">SAV TT Verdun</strong></div>
+            <div class="inventaire">
+              <h4>Inventaire <small>8 / 8</small></h4>
+              <ul class="cases cases-images"><li data-type="animé" style="--img: url(img/loisir-naruto.jpg); --pos: 50% 25%"><span>Naruto</span></li><li data-type="animé" style="--img: url(img/loisir-deathnote.jpg); --pos: 50% 40%"><span>Death Note</span></li><li data-type="animé" style="--img: url(img/loisir-eminence.jpg); --pos: 50% 45%"><span>The Eminence in&nbsp;Shadow</span></li><li data-type="animé" style="--img: url(img/loisir-hxh.jpg); --pos: 50% 30%"><span>Hunter&nbsp;× Hunter</span></li><li data-type="jeu" style="--img: url(img/loisir-osu.jpg); --pos: 50% 50%"><span>osu!</span></li><li data-type="jeu" style="--img: url(img/loisir-fortnite.jpg); --pos: 50% 50%"><span>Fortnite</span></li><li data-type="jeu" style="--img: url(img/loisir-gta6.jpg); --pos: 45% 40%"><span>GTA&nbsp;6</span></li><li data-type="jeu" style="--img: url(img/loisir-minecraft.jpg); --pos: 55% 75%"><span>Minecraft</span></li></ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+    <div class="bandeau"><strong>Forme B · images 2 : petits dessins faits maison</strong>Un dessin au trait par titre, en fond de la case, sans reprendre d'image officielle.</div>
+    <div class="main">
+      <section aria-label="Forme B, dessins">
+        <h2>Hors du code</h2>
+        <p class="chapeau">Le tennis de table, en compétition. Et des animés, et des jeux vidéo.</p>
+        <div class="hors">
+          <figure class="photo ping">
+            <img src="img/ping-3.jpg" alt="Gwendoline en position d’attente pendant un match de tennis de table" />
+            <figcaption class="legende">en position d’attente</figcaption>
+          </figure>
+          <div class="quetes">
+            <div class="tampon">Saison<br />2026</div>
+            <p class="note">quêtes annexes</p>
+            <h3>Tennis de table, en compétition</h3>
+            <div class="stat"><span>Points</span><strong>1653</strong></div>
+            <div class="stat">
+              <span>Classement</span><strong>280<sup>e</sup> <small>française</small></strong>
+            </div>
+            <div class="stat"><span>Club</span><strong class="club">SAV TT Verdun</strong></div>
+            <div class="inventaire">
+              <h4>Inventaire <small>8 / 8</small></h4>
+              <ul class="cases cases-dessins"><li data-type="animé"><svg class="dessin" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4 28 20 44 24 28 28 24 44 20 28 4 24 20 20Z"/><circle cx="24" cy="24" r="4"/></svg><span>Naruto</span></li><li data-type="animé"><svg class="dessin" viewBox="0 0 48 48" aria-hidden="true"><rect x="10" y="5" width="28" height="38" rx="2"/><path d="M15 5v38M20 15h13M20 21h13M20 27h8"/></svg><span>Death Note</span></li><li data-type="animé"><svg class="dessin" viewBox="0 0 48 48" aria-hidden="true"><path d="M9 39 35 13l5-6-6 5L8 38M12 31l7 7M5 44l5-5"/><path d="M40 36a7 7 0 1 1-7-10 6 6 0 0 0 7 10Z"/></svg><span>The Eminence in&nbsp;Shadow</span></li><li data-type="animé"><svg class="dessin" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 42 36 6M36 6l4 24M40 30q0 5-4 4"/><circle cx="15" cy="33" r="3.5"/></svg><span>Hunter&nbsp;× Hunter</span></li><li data-type="jeu"><svg class="dessin" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="19" stroke-dasharray="3 4"/><circle cx="24" cy="24" r="11"/><circle cx="24" cy="24" r="3" fill="currentColor"/></svg><span>osu!</span></li><li data-type="jeu"><svg class="dessin" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="11" r="8"/><path d="M18 17l-3 10M30 17l3 10M24 19v8"/><rect x="13" y="27" width="22" height="16" rx="1"/><path d="M13 35h22M24 27v16"/></svg><span>Fortnite</span></li><li data-type="jeu"><svg class="dessin" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 44q-3-14 2-26"/><path d="M26 18q-10-7-18 0M26 18q8-8 16-2M26 18q-3-10-10-12M26 18q9 2 12 10M26 18q-8 3-11 11"/><path d="M6 44h36"/></svg><span>GTA&nbsp;6</span></li><li data-type="jeu"><svg class="dessin" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6 42 15 24 24 6 15Z"/><path d="M6 15v18l18 9V24M42 15v18l-18 9"/><path d="M6 20l4 3 4-1 4 3 6 1M42 20l-4 3-4-1-4 3-6 1"/></svg><span>Minecraft</span></li></ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+    <div class="bandeau"><strong>Forme C · Post-it « Et sinon… »</strong>Le panneau garde seulement le ping ; un post-it manuscrit posé dessous liste les animés et les jeux.</div>
+    <div class="main">
+      <section aria-label="Forme C">
+        <h2>Hors du code</h2>
+        <p class="chapeau">Le tennis de table, en compétition. Et des animés, et des jeux vidéo.</p>
+        <div class="hors">
+          <figure class="photo ping">
+            <img src="img/ping-3.jpg" alt="Gwendoline en position d’attente pendant un match de tennis de table" />
+            <figcaption class="legende">en position d’attente</figcaption>
+          </figure>
+          <div class="colonne-c">
+            <div class="quetes">
+            <div class="tampon">Saison<br />2026</div>
+            <p class="note">quêtes annexes</p>
+            <h3>Tennis de table, en compétition</h3>
+            <div class="stat"><span>Points</span><strong>1653</strong></div>
+            <div class="stat">
+              <span>Classement</span><strong>280<sup>e</sup> <small>française</small></strong>
+            </div>
+            <div class="stat"><span>Club</span><strong class="club">SAV TT Verdun</strong></div>
+            </div>
+            <div class="postit">
+              <p>Et sinon…</p>
+              <dl>
+                <dt>Animés</dt><dd>Naruto, Death Note, The Eminence in Shadow, Hunter&nbsp;× Hunter</dd>
+                <dt>Jeux vidéo</dt><dd>osu!, Fortnite, GTA&nbsp;6, Minecraft</dd>
+              </dl>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>
