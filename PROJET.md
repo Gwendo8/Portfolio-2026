@@ -27,13 +27,23 @@ Statut : faite — `a-plus.html` et `DESIGN.md` validés par l'utilisatrice (202
 - `design/variantes/palettes.html` : les 3 palettes proposées autour de `#e6f2ff`, en situation, en clair et en sombre. Dans l'accueil, le nom est un paragraphe `.titre` (plus un titre `h3`).
 - `design/variantes/img/` : copies allégées des photos, ignorées par Git.
 
-### Langues FR / EN
+### Langues FR / EN et thème
 
-Statut : à faire
+Statut : faite (bloc 1) — textes EN validés par l'utilisatrice (2026-12-17).
+
+- `client/src/i18n/fr.js`, `en.js` : tous les textes, même forme (un test compare les clés) ; `langues.js` (liste des langues), `LanguageProvider.jsx` + `LanguageContext.js` (fournisseur), `hooks/i18n/useLanguage.js` → `{ lang, setLang, t }`.
+- `client/src/hooks/theme/useTheme.js` ; `client/src/utils/preferences.js` (langue et thème initiaux, lecture protégée du `localStorage`).
+- `client/src/components/layout/` : `Header.jsx`, `LanguageToggle.jsx`, `ThemeToggle.jsx`, `outil.js` (apparence des boutons d'outil), `Layout.jsx`.
+- Fondations : `client/src/index.css` (variables de DESIGN.md, `@theme inline`, polices `@fontsource`, carreaux, classes `.btn`, `.trame`, `.vitesse`, `.bulle`, `.scotch-photo`) ; `client/src/components/ui/` : `Button`, `Section`, `Case`.
+- Anti-flash : script en tête de `client/index.html` (applique le thème mémorisé).
+- Comment ajouter les textes d'une section : une entrée par section dans `fr.js` et `en.js` (même clés), lue par `t.<section>`.
 
 ### Accueil
 
-Statut : à faire
+Statut : faite (bloc 1)
+
+- `client/src/components/home/HeroSection.jsx` (+ test), `client/public/img/portrait.jpg`, `client/src/pages/home/HomePage.jsx` (assemble les sections), `e2e/accueil.spec.js`.
+- Blocs 2 et 3 : `HomePage.jsx` affiche pour l'instant les 5 autres sections vides (`Section` : ancre, h2, chapeau, textes dans `t.sections`). Pour une section, remplacer son entrée de `SECTIONS_A_VENIR` par son composant. Le menu pointe déjà sur les ancres `#projets`, `#ia`, `#parcours`, `#hors`, `#contact`.
 
 ### Projets (cartes à retourner + autres projets)
 
@@ -78,10 +88,16 @@ Statut : à faire — à la main, ia-kit n'a pas de commande pour Cloudflare Pag
 - **Pas de maquettes Figma** (2026-12-17, choix de l'utilisatrice) : `a-plus.html` sert de maquette pour le front. Elle montre déjà tout le site en téléphone et en ordinateur, en clair et en sombre, avec les vrais contenus et les animations ; des maquettes Figma la recopieraient en version figée, avec deux sources à garder d'accord. Le connecteur Figma n'était pas non plus disponible ce jour-là.
 - **Portrait en entier** (2026-12-16, demande de l'utilisatrice) : la photo est verticale ; dans l'accueil elle occupe une case haute sur toute la hauteur (ordinateur) ou au format 4/5 (téléphone), pour ne jamais couper la tête.
 
+- **Langue et thème** (2026-12-17, réponses de l'utilisatrice) : français par défaut même si le navigateur est en anglais ; clair par défaut sans suivre l'appareil ; choix mémorisé (`localStorage`) seulement quand la personne clique ; `?theme=dark` dans l'adresse pour les captures et les tests (non mémorisé). Pas de bibliothèque d'i18n : un contexte React et deux fichiers de textes. Alternance en anglais : « work-study student » (pas « apprentice »).
+- **Page 404 gardée** (2026-12-17) : aux couleurs du site, FR et EN, bouton vers l'accueil.
+
 ## Pièges
 
 - À 320 px, « M-Energies » se coupe au trait d'union : utiliser un trait d'union insécable dans le texte du site.
 
+- Les espaces et traits d'union insécables des textes sont écrits en `\u00A0` et `\u2011` dans `fr.js` / `en.js` (ESLint refuse les espaces irrégulières écrites telles quelles).
+- `HTMLCanvasElement getContext not implemented` dans la sortie de `npm test` : message de jsdom lié à axe-core, sans effet.
+- Tests : `src/test/setup.js` vide `localStorage` et remet `data-theme` / `lang` après chaque test ; `src/test/render.jsx` (`renderWithSite`) fournit langue et routeur.
 - Le modèle ia-kit `templates/client/README.md` a un titre `# **NOM_PROJET** — client` (Prettier a transformé `__NOM_PROJET__`) : le remplacement automatique du nom ne s'y fait pas. Corrigé à la main ici.
 
 ## Journal
@@ -111,5 +127,6 @@ Statut : à faire — à la main, ia-kit n'a pas de commande pour Cloudflare Pag
 - 2026-12-16 — `a-plus.html` validée par l'utilisatrice (« c'est bon pour moi pour le moment »). `DESIGN.md` écrit d'après cette page, contrastes recalculés (tous ≥ 4,5 en clair et en sombre). Points ouverts : publication des photos hors Git sur Cloudflare Pages, conditions d'usage de la mascotte Claude Code, polices servies par le site (`@fontsource`) plutôt que par Google.
 - 2026-12-16 — `DESIGN.md` validé par l'utilisatrice, avec ses choix : photos du site dans Git, mascotte autorisée, polices `@fontsource`.
 - 2026-12-17 — Étape design terminée : maquettes Figma remplacées par `a-plus.html` (choix de l'utilisatrice) ; dossier `.playwright-mcp/` supprimé. Prochaine étape : front.
+- 2026-12-17 — Front, bloc 1 : thème, polices, langues FR/EN, en-tête, accueil, page 404 ; tests, e2e et vérification visuelle (320 à 1440 px, clair/sombre, FR/EN) faits. Reste : blocs 2 et 3.
 
-<!-- ia-kit:synchro arbre=52117b9ad93052768c262092954343e4a3bc4c22 projet=5732133df66b14e2f74ea45db0b9fa95ae6c1334 : point de synchro des hooks ia-kit, ne pas modifier -->
+<!-- ia-kit:synchro arbre=a8cc76aca0660ddc9e0ae7745b9b336f75e117f3 projet=131550b22df52b002ad0ad09490069ab49ff0d00 : point de synchro des hooks ia-kit, ne pas modifier -->
