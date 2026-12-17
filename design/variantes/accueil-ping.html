@@ -1,0 +1,818 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Accueil — 3 façons de montrer le ping</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Caveat:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      // ?theme=dark pour voir la version sombre (comme a-plus.html)
+      if (new URLSearchParams(location.search).get('theme') === 'dark')
+        document.documentElement.dataset.theme = 'dark';
+    </script>
+    <style>
+      /* Variante A+ : le carnet de match de A (carreaux, écriture manuscrite, photos scotchées),
+     avec l'accueil en cases manga de C, le parcours en échange de B, le panneau de jeu de D
+     pour « hors du code » et la liste à traits nets de E. Palette « Menthe et or ». */
+      :root {
+        --fond: #e6f2ff;
+        --panneau: #ffffff;
+        --encre: #14213d;
+        --texte: #14213d;
+        --doux: #4a5878;
+        --carreau: rgba(20, 33, 61, 0.08);
+        --emplacement: #d4e6fb;
+        --menthe: #00a88f;
+        --sur-menthe: #14213d;
+        --menthe-texte: #007a68;
+        --or: #ffc233;
+        --sur-or: #14213d;
+        --balle: #ff8a1f;
+        --scotch: rgba(255, 194, 51, 0.55);
+        --ombre: 0 1px 2px rgba(20, 33, 61, 0.18), 0 8px 18px -10px rgba(20, 33, 61, 0.35);
+        --trame: rgba(20, 33, 61, 0.16);
+        --vitesse: rgba(20, 33, 61, 0.07);
+      }
+      [data-theme='dark'] {
+        --fond: #0f1a2e;
+        --panneau: #17243d;
+        --encre: #e8f0ff;
+        --texte: #e8f0ff;
+        --doux: #a8b9d6;
+        --carreau: rgba(232, 240, 255, 0.06);
+        --emplacement: #22345a;
+        --menthe: #2fd3b4;
+        --sur-menthe: #0f1a2e;
+        --menthe-texte: #5fe3c9;
+        --scotch: rgba(255, 194, 51, 0.35);
+        --ombre: 0 1px 2px rgba(0, 0, 0, 0.5), 0 10px 22px -10px rgba(0, 0, 0, 0.8);
+        --trame: rgba(232, 240, 255, 0.16);
+        --vitesse: rgba(232, 240, 255, 0.06);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      /* Les bouts de scotch des photos dépassent un peu : on les coupe au bord de l'écran */
+      html {
+        scroll-behavior: smooth;
+        overflow-x: clip;
+      }
+      body {
+        margin: 0;
+        color: var(--texte);
+        font:
+          400 17px/1.6 'Bricolage Grotesque',
+          sans-serif;
+        background-color: var(--fond);
+        background-image:
+          linear-gradient(var(--carreau) 1px, transparent 1px),
+          linear-gradient(90deg, var(--carreau) 1px, transparent 1px);
+        background-size: 22px 22px;
+      }
+      a {
+        color: var(--menthe-texte);
+      }
+      :focus-visible {
+        outline: 3px solid var(--menthe-texte);
+        outline-offset: 3px;
+        border-radius: 4px;
+      }
+      .main {
+        max-width: 1240px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+      .surligne {
+        background: linear-gradient(transparent 45%, var(--or) 45%, var(--or) 90%, transparent 90%);
+        padding: 0 0.15em;
+      }
+      [data-theme='dark'] .surligne {
+        background: var(--or);
+        color: var(--sur-or);
+        border-radius: 2px;
+      }
+      .case {
+        position: relative;
+        background: var(--panneau);
+        border: 3px solid var(--encre);
+        overflow: hidden;
+      }
+      .trame {
+        background-image: radial-gradient(var(--trame) 1.5px, transparent 1.7px);
+        background-size: 8px 8px;
+      }
+      .vitesse {
+        background-image: repeating-conic-gradient(
+          from 0deg at 0% 100%,
+          var(--vitesse) 0 1.4deg,
+          transparent 1.4deg 5deg
+        );
+      }
+      .bulle {
+        position: relative;
+        margin: 0;
+        background: var(--panneau);
+        border: 3px solid var(--encre);
+        border-radius: 50% / 46%;
+        padding: 22px 28px;
+        text-align: center;
+        font-weight: 700;
+      }
+      .bulle::after {
+        content: '';
+        position: absolute;
+        bottom: -20px;
+        left: 26%;
+        width: 26px;
+        height: 22px;
+        background: var(--panneau);
+        border-right: 3px solid var(--encre);
+        border-bottom: 3px solid var(--encre);
+        transform: skewX(-35deg) rotate(12deg);
+      }
+      .photo {
+        position: relative;
+        margin: 0;
+        background: var(--panneau);
+        padding: 12px 12px 46px;
+        box-shadow: var(--ombre);
+      }
+      .photo img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .photo .legende {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 8px;
+        text-align: center;
+        font-family: 'Caveat', cursive;
+        font-weight: 700;
+        font-size: 22px;
+        color: var(--encre);
+      }
+      .photo::before,
+      .photo::after {
+        content: '';
+        position: absolute;
+        width: 90px;
+        height: 26px;
+        background: var(--scotch);
+        top: -12px;
+        z-index: 1;
+      }
+      .photo::before {
+        left: -18px;
+        transform: rotate(-32deg);
+      }
+      .photo::after {
+        right: -18px;
+        transform: rotate(30deg);
+      }
+      .insecable {
+        white-space: nowrap;
+      }
+
+      /* En-tête */
+      .entete {
+        position: sticky;
+        top: 0;
+        z-index: 5;
+        background: color-mix(in srgb, var(--fond) 92%, transparent);
+        backdrop-filter: blur(4px);
+        border-bottom: 2px solid var(--encre);
+      }
+      .entete .main {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        min-height: 60px;
+      }
+      .signature {
+        font-family: 'Caveat', cursive;
+        font-weight: 700;
+        font-size: 28px;
+        color: var(--encre);
+        text-decoration: none;
+        margin-right: auto;
+        white-space: nowrap;
+      }
+      .menu {
+        display: flex;
+        gap: 20px;
+      }
+      .menu a {
+        color: var(--encre);
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 15px;
+      }
+      .menu a:hover {
+        text-decoration: underline wavy var(--menthe);
+        text-underline-offset: 5px;
+      }
+      .outils {
+        display: flex;
+        gap: 8px;
+      }
+      .bouton-outil {
+        font:
+          600 14px/1 'Bricolage Grotesque',
+          sans-serif;
+        color: var(--encre);
+        background: transparent;
+        border: 2px solid var(--encre);
+        border-radius: 999px;
+        padding: 7px 11px;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+      .bouton-outil b {
+        color: var(--menthe-texte);
+      }
+      @media (max-width: 860px) {
+        .menu {
+          display: none;
+        }
+      }
+      @media (max-width: 360px) {
+        .entete .main {
+          gap: 8px;
+        }
+        .signature {
+          font-size: 24px;
+        }
+        .bouton-outil {
+          padding: 7px 9px;
+        }
+      }
+
+      section {
+        padding: 44px 0;
+      }
+      .titre-section {
+        display: flex;
+        align-items: baseline;
+        gap: 14px;
+        flex-wrap: wrap;
+        margin: 0 0 6px;
+      }
+      h2 {
+        font-size: clamp(34px, 5vw, 54px);
+        font-weight: 800;
+        line-height: 1.05;
+        color: var(--encre);
+        margin: 0;
+        letter-spacing: -0.02em;
+      }
+      .note {
+        font-family: 'Caveat', cursive;
+        font-weight: 700;
+        color: var(--menthe-texte);
+        font-size: 25px;
+        line-height: 1.2;
+      }
+      .chapeau {
+        color: var(--doux);
+        max-width: 60ch;
+        margin: 0 0 28px;
+      }
+
+      /* Accueil : trois cases de manga. Nom et bulle à gauche, portrait en pleine hauteur à droite. */
+      .accueil {
+        display: grid;
+        grid-template-columns: 1.9fr 1fr;
+        grid-template-rows: auto auto;
+        gap: 14px;
+        padding-top: 28px;
+      }
+      .case-nom {
+        padding: clamp(22px, 3vw, 36px);
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+      }
+      .case-nom h1 {
+        font-size: clamp(36px, 5vw, 66px);
+        font-weight: 800;
+        line-height: 1;
+        letter-spacing: -0.03em;
+        color: var(--encre);
+        margin: 0 0 14px;
+      }
+      .case-nom h1 span {
+        display: block;
+        color: var(--menthe-texte);
+      }
+      .situation {
+        list-style: none;
+        padding: 0;
+        margin: 0 0 20px;
+      }
+      .situation li {
+        font-family: 'Caveat', cursive;
+        font-weight: 700;
+        font-size: clamp(22px, 2.2vw, 26px);
+        color: var(--menthe-texte);
+        line-height: 1.3;
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+      }
+      .btn {
+        font:
+          700 17px/1 'Bricolage Grotesque',
+          sans-serif;
+        padding: 15px 22px;
+        border-radius: 10px;
+        text-decoration: none;
+        border: 2px solid var(--encre);
+        transition:
+          transform 0.15s,
+          box-shadow 0.15s;
+      }
+      .btn-plein {
+        background: var(--menthe);
+        color: var(--sur-menthe);
+        box-shadow: 4px 4px 0 var(--encre);
+      }
+      .btn-plein:hover {
+        transform: translate(-2px, -2px);
+        box-shadow: 6px 6px 0 var(--encre);
+      }
+      .btn-trait {
+        background: var(--panneau);
+        color: var(--encre);
+      }
+      .btn-trait:hover {
+        background: var(--or);
+        color: var(--sur-or);
+      }
+      .case-bulle {
+        display: grid;
+        place-items: center;
+        padding: 18px 22px 34px;
+      }
+      .case-bulle .bulle {
+        font-size: clamp(18px, 1.7vw, 21px);
+        line-height: 1.35;
+        max-width: 32ch;
+        padding: 20px 36px;
+      }
+      .case-portrait {
+        grid-column: 2;
+        grid-row: 1 / span 2;
+        margin: 0;
+        transform: rotate(1deg);
+      }
+      .case-portrait img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: 50% 20%;
+      }
+      @media (max-width: 760px) {
+        .accueil {
+          grid-template-columns: 1fr;
+          padding-top: 24px;
+        }
+        .case-nom {
+          min-height: 0;
+        }
+        .case-portrait {
+          grid-column: auto;
+          grid-row: auto;
+          order: -1;
+          min-height: 0;
+          aspect-ratio: 4 / 5;
+          max-height: 300px;
+        }
+      }
+
+
+      /* ================= Page d'essai : 3 façons de montrer le ping dès l'accueil ================= */
+      .bandeau {
+        background: var(--encre);
+        color: var(--fond);
+        padding: 14px 20px;
+        margin-top: 48px;
+        font:
+          600 15px/1.4 system-ui,
+          sans-serif;
+      }
+      .bandeau:first-of-type {
+        margin-top: 0;
+      }
+      .bandeau strong {
+        font-size: 18px;
+        display: block;
+      }
+      sup {
+        font-size: 0.6em;
+      }
+
+      /* ---------- Version 1 : une ligne de plus + autocollant sur le portrait ---------- */
+      .situation .ping-ligne {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .mini-balle {
+        flex: none;
+        width: 0.62em;
+        height: 0.62em;
+        border-radius: 50%;
+        background: var(--balle);
+        border: 2px solid var(--encre);
+      }
+      .autocollant {
+        position: absolute;
+        left: 14px;
+        bottom: 14px;
+        z-index: 1;
+        width: 132px;
+        height: 132px;
+        border-radius: 50%;
+        background: var(--balle);
+        color: #14213d;
+        border: 3px solid #14213d;
+        box-shadow: 3px 3px 0 #14213d;
+        display: grid;
+        place-content: center;
+        text-align: center;
+        transform: rotate(-9deg);
+        line-height: 1.05;
+        margin: 0;
+      }
+      .autocollant .gros {
+        font-size: 30px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+      }
+      .autocollant .petit {
+        font-family: 'Caveat', cursive;
+        font-weight: 700;
+        font-size: 18px;
+      }
+
+      /* ---------- Version 2 : une quatrième case de manga, le ping en action ---------- */
+      .accueil.v2 {
+        grid-template-columns: 1.25fr 0.65fr 1fr;
+      }
+      .v2 .case-nom {
+        grid-column: 1 / span 2;
+      }
+      .v2 .case-portrait {
+        grid-column: 3;
+      }
+      .case-ping {
+        margin: 0;
+        transform: rotate(-1.2deg);
+        min-height: 190px;
+      }
+      .case-ping img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: 50% 35%;
+      }
+      .case-ping figcaption {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: var(--or);
+        color: #14213d;
+        border-top: 3px solid var(--encre);
+        padding: 4px 10px 6px;
+        font-family: 'Caveat', cursive;
+        font-weight: 700;
+        font-size: 21px;
+        line-height: 1.15;
+        text-align: center;
+      }
+
+      /* ---------- Version 3 : le portrait devient une carte de joueuse ---------- */
+      .carte-joueuse {
+        background: var(--or);
+        padding: 10px 10px 0;
+        display: flex;
+        flex-direction: column;
+      }
+      .carte-joueuse .cadre {
+        position: relative;
+        flex: 1;
+        border: 3px solid #14213d;
+        overflow: hidden;
+        min-height: 0;
+      }
+      .carte-joueuse .cadre img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: 50% 20%;
+      }
+      .carte-joueuse .rang {
+        position: absolute;
+        top: 8px;
+        right: 8px;
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        background: var(--balle);
+        color: #14213d;
+        border: 3px solid #14213d;
+        display: grid;
+        place-content: center;
+        text-align: center;
+        line-height: 1;
+        font-weight: 800;
+        font-size: 22px;
+        margin: 0;
+      }
+      .carte-joueuse .rang small {
+        display: block;
+        font-family: 'Caveat', cursive;
+        font-size: 15px;
+        font-weight: 700;
+        margin-top: 2px;
+      }
+      .carte-joueuse figcaption {
+        color: #14213d;
+        padding: 8px 4px 10px;
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 8px;
+        flex-wrap: wrap;
+        line-height: 1.15;
+      }
+      .carte-joueuse .poste {
+        font-family: 'Caveat', cursive;
+        font-weight: 700;
+        font-size: 22px;
+      }
+      .carte-joueuse .pts {
+        font-weight: 800;
+        font-size: 18px;
+        white-space: nowrap;
+      }
+
+      @media (max-width: 760px) {
+        .accueil.v2 {
+          grid-template-columns: 1fr;
+        }
+        .v2 .case-nom,
+        .v2 .case-portrait {
+          grid-column: auto;
+        }
+        .case-ping {
+          aspect-ratio: 4 / 3;
+          max-height: 240px;
+          min-height: 0;
+        }
+        .autocollant {
+          width: 112px;
+          height: 112px;
+        }
+        .autocollant .gros {
+          font-size: 24px;
+        }
+        .autocollant .petit {
+          font-size: 16px;
+        }
+        .case-portrait.carte-joueuse {
+          aspect-ratio: auto;
+          max-height: none;
+          height: 360px;
+          max-width: 300px;
+          width: 100%;
+          justify-self: center;
+        }
+      }
+      /* ---------- Mélange A (choisi) : la case en plus devient la carte de joueuse ---------- */
+      .accueil.mix {
+        grid-template-columns: 1.1fr 0.9fr 1fr;
+      }
+      .mix .case-nom {
+        grid-column: 1 / span 2;
+      }
+      .mix .case-portrait {
+        grid-column: 3;
+      }
+      .case-ping.carte-joueuse {
+        min-height: 0;
+      }
+      .case-ping.carte-joueuse .cadre {
+        min-height: 150px;
+      }
+      .case-ping.carte-joueuse .cadre img {
+        object-position: 60% 12%;
+      }
+      .case-ping.carte-joueuse .rang {
+        width: 64px;
+        height: 64px;
+        font-size: 18px;
+        top: 6px;
+        left: 6px;
+        right: auto;
+      }
+      .case-ping.carte-joueuse .rang small {
+        font-size: 13px;
+      }
+      .case-ping.carte-joueuse figcaption {
+        position: static;
+        background: none;
+        border: 0;
+        text-align: left;
+        padding: 6px 2px 8px;
+      }
+      .case-ping.carte-joueuse .poste {
+        font-size: 20px;
+      }
+      @media (max-width: 760px) {
+        .accueil.mix {
+          grid-template-columns: 1fr;
+        }
+        .mix .case-nom,
+        .mix .case-portrait {
+          grid-column: auto;
+        }
+        .case-ping.carte-joueuse {
+          aspect-ratio: auto;
+          max-height: none;
+        }
+        .case-ping.carte-joueuse .cadre {
+          flex: none;
+          aspect-ratio: 3 / 2;
+          min-height: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ===================== MÉLANGE A (choisi) ===================== -->
+    <div class="bandeau">
+      <strong>Mélange A · La carte de joueuse en case de plus</strong>
+      La case de la version 2 devient la carte de la version 3, avec la photo au service ; le portrait reste simple.
+    </div>
+    <div class="main">
+      <section class="accueil mix" aria-label="Mélange A">
+        <div class="case case-nom vitesse">
+          <h1>Gwendoline <span>Dardari</span></h1>
+          <ul class="situation">
+            <li>Alternante DevOps chez <span class="insecable">M&#8209;Energies</span></li>
+            <li>En mastère au CESI</li>
+          </ul>
+          <div class="actions">
+            <a class="btn btn-plein" href="#">Voir mes projets</a>
+            <a class="btn btn-trait" href="#">Me contacter</a>
+          </div>
+        </div>
+        <div class="case case-bulle trame">
+          <p class="bulle">
+            Je crée des applis web de A&nbsp;à&nbsp;Z, avec une équipe d'agents IA que j'ai
+            construite moi&#8209;même.
+          </p>
+        </div>
+        <figure class="case case-ping carte-joueuse">
+          <div class="cadre">
+            <img src="img/ping.jpg" alt="Gwendoline au service pendant un match de tennis de table" />
+            <p class="rang"><span>280<sup>e</sup></span><small>française</small></p>
+          </div>
+          <figcaption>
+            <span class="poste">Tennis de table · <span class="insecable">SAV TT Verdun</span></span>
+            <span class="pts">1653 pts</span>
+          </figcaption>
+        </figure>
+        <figure class="case case-portrait">
+          <img src="img/portrait.jpg" alt="Portrait de Gwendoline" />
+        </figure>
+      </section>
+    </div>
+    <!-- ===================== VERSION 1 ===================== -->
+    <div class="bandeau">
+      <strong>Version 1 · La ligne en plus et l'autocollant</strong>
+      Le ping rejoint « qui je suis », et un autocollant-balle pose les chiffres sur le portrait.
+    </div>
+    <div class="main">
+      <section class="accueil" aria-label="Version 1">
+        <div class="case case-nom vitesse">
+          <h1>Gwendoline <span>Dardari</span></h1>
+          <ul class="situation">
+            <li>Alternante DevOps chez <span class="insecable">M&#8209;Energies</span></li>
+            <li>En mastère au CESI</li>
+            <li class="ping-ligne">
+              <span class="mini-balle" aria-hidden="true"></span>Joueuse de ping en compétition
+            </li>
+          </ul>
+          <div class="actions">
+            <a class="btn btn-plein" href="#">Voir mes projets</a>
+            <a class="btn btn-trait" href="#">Me contacter</a>
+          </div>
+        </div>
+        <div class="case case-bulle trame">
+          <p class="bulle">
+            Je crée des applis web de A&nbsp;à&nbsp;Z, avec une équipe d'agents IA que j'ai
+            construite moi&#8209;même.
+          </p>
+        </div>
+        <figure class="case case-portrait">
+          <img src="img/portrait.jpg" alt="Portrait de Gwendoline" />
+          <p class="autocollant">
+            <span class="gros">1653</span>
+            <span class="petit">points</span>
+            <span class="petit">280<sup>e</sup> française</span>
+          </p>
+        </figure>
+      </section>
+    </div>
+
+    <!-- ===================== VERSION 2 ===================== -->
+    <div class="bandeau">
+      <strong>Version 2 · Une case de plus</strong>
+      Une petite case de manga avec la photo en plein service, à côté de la bulle.
+    </div>
+    <div class="main">
+      <section class="accueil v2" aria-label="Version 2">
+        <div class="case case-nom vitesse">
+          <h1>Gwendoline <span>Dardari</span></h1>
+          <ul class="situation">
+            <li>Alternante DevOps chez <span class="insecable">M&#8209;Energies</span></li>
+            <li>En mastère au CESI</li>
+          </ul>
+          <div class="actions">
+            <a class="btn btn-plein" href="#">Voir mes projets</a>
+            <a class="btn btn-trait" href="#">Me contacter</a>
+          </div>
+        </div>
+        <div class="case case-bulle trame">
+          <p class="bulle">
+            Je crée des applis web de A&nbsp;à&nbsp;Z, avec une équipe d'agents IA que j'ai
+            construite moi&#8209;même.
+          </p>
+        </div>
+        <figure class="case case-ping">
+          <img src="img/ping.jpg" alt="Gwendoline au service pendant un match de tennis de table" />
+          <figcaption>Le week-end, en compétition</figcaption>
+        </figure>
+        <figure class="case case-portrait">
+          <img src="img/portrait.jpg" alt="Portrait de Gwendoline" />
+        </figure>
+      </section>
+    </div>
+
+    <!-- ===================== VERSION 3 ===================== -->
+    <div class="bandeau">
+      <strong>Version 3 · La carte de joueuse</strong>
+      Le portrait devient une carte de sport à collectionner : club, points et classement.
+    </div>
+    <div class="main">
+      <section class="accueil" aria-label="Version 3">
+        <div class="case case-nom vitesse">
+          <h1>Gwendoline <span>Dardari</span></h1>
+          <ul class="situation">
+            <li>Alternante DevOps chez <span class="insecable">M&#8209;Energies</span></li>
+            <li>En mastère au CESI</li>
+          </ul>
+          <div class="actions">
+            <a class="btn btn-plein" href="#">Voir mes projets</a>
+            <a class="btn btn-trait" href="#">Me contacter</a>
+          </div>
+        </div>
+        <div class="case case-bulle trame">
+          <p class="bulle">
+            Je crée des applis web de A&nbsp;à&nbsp;Z, avec une équipe d'agents IA que j'ai
+            construite moi&#8209;même.
+          </p>
+        </div>
+        <figure class="case case-portrait carte-joueuse">
+          <div class="cadre">
+            <img src="img/portrait.jpg" alt="Portrait de Gwendoline" />
+            <p class="rang"><span>280<sup>e</sup></span><small>française</small></p>
+          </div>
+          <figcaption>
+            <span class="poste">Tennis de table · <span class="insecable">SAV TT Verdun</span></span>
+            <span class="pts">1653 pts</span>
+          </figcaption>
+        </figure>
+      </section>
+    </div>
+  </body>
+</html>
