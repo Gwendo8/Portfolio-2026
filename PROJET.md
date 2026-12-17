@@ -42,9 +42,9 @@ Statut : faite (bloc 1) — textes EN validés par l'utilisatrice (2026-12-17).
 
 ### Accueil
 
-Statut : faite (bloc 1)
+Statut : faite (bloc 1) ; carte de joueuse (mélange A) ajoutée et validée par l'utilisatrice (2026-12-17).
 
-- `client/src/components/home/HeroSection.jsx` (+ test), `client/public/img/portrait.jpg`, `client/src/pages/home/HomePage.jsx` (assemble les sections), `e2e/accueil.spec.js`.
+- `client/src/components/home/HeroSection.jsx` (+ test), `PlayerCard.jsx` (carte de joueuse : 4e case, cadre or, photo `client/public/img/ping.jpg`, badge du classement en haut à gauche ; chiffres et club repris de `data/horsDuCode.js` ; textes `t.hero.carte*` et `t.hors.rang`), `client/public/img/portrait.jpg`, `client/src/pages/home/HomePage.jsx` (assemble les sections), `e2e/accueil.spec.js`.
 - Blocs 2 et 3 : `HomePage.jsx` affiche pour l'instant les 5 autres sections vides (`Section` : ancre, h2, chapeau, textes dans `t.sections`). Pour une section, remplacer son entrée de `SECTIONS_A_VENIR` par son composant. Le menu pointe déjà sur les ancres `#projets`, `#ia`, `#parcours`, `#hors`, `#contact`.
 
 ### Projets (cartes à retourner + autres projets)
@@ -75,9 +75,9 @@ Statut : faite (bloc 3) — validée par l'utilisatrice (2026-12-17). Stage SNCF
 
 ### Hors du code
 
-Statut : faite (bloc 3) — validée par l'utilisatrice (2026-12-17), sauf l'anglais du DUT.
+Statut : faite — photo ping-3 et inventaire en images (forme B « images 1 ») codés et validés par l'utilisatrice, textes EN compris (2026-12-17).
 
-- `client/src/components/beyond/BeyondSection.jsx` (photo scotchée avec `.scotch-photo`, panneau « quêtes annexes », pastilles) et `StatBox.jsx` (case de chiffre, `dl`) ; chiffres et club : `client/src/data/horsDuCode.js` ; textes : `t.hors` ; photo : `client/public/img/ping.jpg`.
+- `client/src/components/beyond/BeyondSection.jsx` (photo scotchée avec `.scotch-photo`, panneau « quêtes annexes », inventaire) et `StatBox.jsx` (case de chiffre, `dl`), `HobbyCase.jsx` (case d'inventaire : image en fond sous voile, nom blanc, étiquette animé/jeu ; 4 colonnes dès 1021 px, 2 en dessous) ; chiffres, club et liste `LOISIRS` (nom, type, image, cadrage) : `client/src/data/horsDuCode.js` ; textes : `t.hors` ; photo : `client/public/img/ping-3.jpg` ; images : `client/public/img/loisir-*.jpg` (osu! sans zoom).
 
 ### Contact
 
@@ -176,5 +176,6 @@ Statut : à faire — à la main, ia-kit n'a pas de commande pour Cloudflare Pag
 - 2026-12-17 — Contact validé par l'utilisatrice, textes EN compris (bulle gardée en « A job, a question? I reply fast. »). Prochaine étape : le ping visible dès l'accueil, puis animés et jeux vidéo dans « Hors du code », puis audit et mise en ligne.
 - 2026-12-17 — Ping dès l'accueil : recherche d'exemples (peu de portfolios de dev montrent leur sport dans l'accueil ; retenu : étiquettes « développeur · athlète » de tanishved.netlify.app). 3 versions dans `design/variantes/accueil-ping.html`, puis le mélange de la 2 et de la 3 demandé par l'utilisatrice (lecture A confirmée), avec la photo au service. Vérifié en 1280 px (clair et sombre), 800 et 320 px, sans débordement ; badge déplacé à gauche, il cachait le visage. Mélange A validé. En attente : la photo de « Hors du code » parmi `ping-1` à `ping-3`, puis codage par l'agent `front`.
 - 2026-12-17 — Photo de « Hors du code » : `ping-3` (t-shirt noir, en position d'attente, légende « en position d'attente »), choix de l'utilisatrice. Elle avait d'abord répondu « la 2 » au conseil du chef (`ping-2`), mais pensait à celle-ci : corrigé dans la page d'essai. Animés et jeux vidéo donnés par l'utilisatrice : Naruto, Death Note, The Eminence in Shadow (« le truc avec Shadow Garden », confirmé par l'utilisatrice), Hunter × Hunter ; osu!, Fortnite, GTA 6 (sorti sur console, confirmé par l'utilisatrice), Minecraft. 3 formes dans `design/variantes/hors-du-code.html` (A pastilles par famille, B inventaire de jeu, C post-it « Et sinon… »), avec la photo `ping-2`, vérifiées en 1280 px (clair), 800 et 320 px (sombre), sans débordement. Forme B (inventaire) choisie par l'utilisatrice ; sous 1021 px les cases passent sur 2 colonnes (sur 4, elles étaient trop serrées à 800 px), vérifié en 800 et 320 px. Petite image de fond dans chaque case (demande de l'utilisatrice) : le chef a signalé que les visuels officiels appartiennent aux studios (toléré, pas autorisé). Version « dessins au trait faits maison » ajoutée à la page (shuriken, cahier, épée et lune, canne à pêche, cercle d'osu!, ravitaillement, palmier, cube d'herbe), vérifiée en 1280 et 320 px (sombre). Wikipédia a refusé les téléchargements (erreur 429) ; l'utilisatrice a fourni les 8 visuels (originaux dans `explorations/photos/loisirs/`, copies allégées `design/variantes/img/loisir-*.jpg`, hors Git). Version « vraies images » ajoutée (visuel en fond sous un voile sombre, nom en blanc), vérifiée en 1280 et 320 px (sombre). Vraies images choisies et validées par l'utilisatrice (« franchement nickel »), avec ses 8 visuels tels quels : le chef avait signalé que celui d'Eminence est un poster de fan (« I AM ATOMIC », droits de son artiste). osu! affiché sans zoom (le zoom ne montrait que du rose, retour de l'utilisatrice). Prochaine étape : codage par l'agent `front` (carte de joueuse dans l'accueil, photo `ping-3` et inventaire en images dans « Hors du code »).
+- 2026-12-17 — Carte de joueuse (accueil) et « Hors du code » (photo `ping-3`, inventaire en images) codés par l'agent `front` ; lint, tests (83) et build relancés par le chef, vérifié par lui en 1280 px (clair, FR) et 320 px (sombre, EN), sans débordement. Validés par l'utilisatrice avec les textes EN (« ready position », « Inventory », « anime » / « game », « Table tennis »). La carte dorée garde ses couleurs en sombre. Pour l'audit : favicon manquant, contraste du texte blanc des cases d'inventaire à mesurer. Prochaine étape : audit, puis mise en ligne.
 
-<!-- ia-kit:synchro arbre=558abfdbe74e0df8524c496d2cae9626f5025cdf projet=e587625e4cb3cdadb5c91f3e85a48f6ab24962d0 : point de synchro des hooks ia-kit, ne pas modifier -->
+<!-- ia-kit:synchro arbre=09e9db4e4873bf83401a75c77615c26e7c121b7d projet=a72167682c11fb98e037ea3c72fca7d53ff14061 : point de synchro des hooks ia-kit, ne pas modifier -->
