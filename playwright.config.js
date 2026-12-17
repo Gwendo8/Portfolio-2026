@@ -1,7 +1,9 @@
 import { defineConfig, devices } from '@playwright/test';
 
 // Tests de bout en bout : un robot utilise le site comme une vraie personne, dans Chrome.
-// Le portfolio n'a ni API ni base de données : seul le front est lancé.
+// Le portfolio n'a ni API ni base de données : seul le front est lancé, dans sa version construite
+// (npm run build puis vite preview), celle que Cloudflare Pages servira. Raison : plus fidèle, et
+// vite preview n'est pas bloqué par un « npm run dev » déjà ouvert (Vite 8 refuse deux serveurs de dev).
 // Lancer : npm run test:e2e.
 const FRONT_PORT = 5181;
 
@@ -32,10 +34,10 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: `npx vite --port ${FRONT_PORT} --strictPort`,
+    command: `npm run build && npx vite preview --port ${FRONT_PORT} --strictPort`,
     cwd: './client',
     url: `http://localhost:${FRONT_PORT}`,
     reuseExistingServer: false,
-    timeout: 60_000,
+    timeout: 120_000,
   },
 });
