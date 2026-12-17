@@ -65,15 +65,24 @@ Statut : faite (bloc 2) — `client/src/components/layout/SkipLink.jsx` (+ test)
 
 ### Parcours (balle de ping)
 
-Statut : à faire
+Statut : faite (bloc 3) — validée par l'utilisatrice (2026-12-17), sauf l'anglais du DUT.
+
+- `client/src/components/career/` : `CareerSection.jsx` (piste + diplômes), `JobStep.jsx` (un poste), `DegreeCard.jsx` (diplôme épinglé) ; hook `client/src/hooks/career/useScrollProgress.js` (écouteurs `scroll`/`resize` passifs, `requestAnimationFrame`, écrit `--p` et `--x` sur la piste, nettoyé au démontage) ; calcul pur et testé : `client/src/utils/progression.js` ; CSS de la balle : `client/src/styles/parcours.css`.
+- Données (ordre des postes et des diplômes) : `client/src/data/parcours.js` ; textes : `t.parcours` (dates, postes, missions, diplômes).
+- La balle est décorative (`aria-hidden`). Avec `prefers-reduced-motion`, elle descend encore avec le défilement mais sans aller-retour (reste au centre de la piste) : décision de l'agent, conforme à DESIGN.md (« la balle peut rester »).
 
 ### Hors du code
 
-Statut : à faire
+Statut : faite (bloc 3) — validée par l'utilisatrice (2026-12-17), sauf l'anglais du DUT.
+
+- `client/src/components/beyond/BeyondSection.jsx` (photo scotchée avec `.scotch-photo`, panneau « quêtes annexes », pastilles) et `StatBox.jsx` (case de chiffre, `dl`) ; chiffres et club : `client/src/data/horsDuCode.js` ; textes : `t.hors` ; photo : `client/public/img/ping.jpg`.
 
 ### Contact
 
-Statut : à faire
+Statut : faite (bloc 3) — validée par l'utilisatrice (2026-12-17), sauf l'anglais du DUT.
+
+- `client/src/components/contact/ContactSection.jsx` : liste des coordonnées + post-it ; coordonnées dans `client/src/data/contact.js` (`externe` : LinkedIn et GitHub dans un nouvel onglet via `LienExterne`, mail et téléphone non) ; textes : `t.contact`. E-mail coupable après « @ » (`<wbr>`), `overflow-wrap: break-word`.
+- Tests : un fichier `.test.jsx` à côté de chaque section ; `e2e/parcours.spec.js` (balle qui bouge au défilement en ordinateur, contact en anglais, LinkedIn en nouvel onglet).
 
 ### Mise en ligne (Cloudflare Pages, gwendo.fr)
 
@@ -104,9 +113,10 @@ Statut : à faire — à la main, ia-kit n'a pas de commande pour Cloudflare Pag
 
 ## Pièges
 
-- **Tailwind `max-[Npx]` veut dire « moins de N px »** (et non « N px ou moins ») : à exactement 1020 px, `max-[1020px]` ne s'applique pas, alors que DESIGN.md dit « ≤ 1020 ». Dans le bloc 2, on écrit `max-[1021px]` pour couvrir « ≤ 1020 » (idem 861, 561, 521, 421). Le bloc 1 (`HeroSection`, `Header`) utilise encore `max-[760px]` et `max-[860px]` : décalage d'un pixel à exactement 760 et 860 px, à corriger avec le bloc 3.
+- **Tailwind `max-[Npx]` veut dire « moins de N px »** (et non « N px ou moins ») : à exactement 1020 px, `max-[1020px]` ne s'applique pas, alors que DESIGN.md dit « ≤ 1020 ». Dans le bloc 2, on écrit `max-[1021px]` pour couvrir « ≤ 1020 » (idem 861, 561, 521, 421). Le décalage d'un pixel du bloc 1 (`HeroSection`, `Header`) est corrigé (`max-[761px]`, `max-[861px]`, vérifié à 760, 761, 860 et 861 px). En CSS pur (`index.css`, `parcours.css`), `max-width: 760px` est déjà « ≤ 760 » : rien à décaler.
 - **Retournement des cartes** : la face qui apparaît doit être visible tout de suite (`transition: visibility 0s`), sinon le focus donné à « Retourner » échoue ; seule la face qui se cache attend la fin du demi-tour (0,3 s). En plus, `inert` sur la face cachée.
 - Tailwind remet les `h3` et les liens sans graisse ni soulignement : les `h3` des cartes, listes et post-it ont `font-bold`, les liens des cartes et des autres projets sont soulignés (comme la maquette).
+- **Balle du parcours** : sa position s'écrit directement dans le style de la piste (variables `--p` et `--x`), pas dans un état React, pour ne pas refaire le rendu de toute la section à chaque image. Dans la maquette la première étape est à droite (la balle compte comme un enfant dans `nth-of-type`) : reproduit avec `i % 2 === 0` → droite. La piste est un `div` (trait, balle, `ol` des étapes) : une balle posée directement dans l'`ol` serait un HTML invalide.
 - Un serveur `vite` déjà lancé empêche `npm run test:e2e` (verrou) : arrêter ce serveur, ou lancer Playwright avec une config temporaire ajoutant `--bypass-lock`.
 - À 320 px, « M-Energies » se coupe au trait d'union : utiliser un trait d'union insécable dans le texte du site.
 
@@ -144,5 +154,7 @@ Statut : à faire — à la main, ia-kit n'a pas de commande pour Cloudflare Pag
 - 2026-12-17 — Étape design terminée : maquettes Figma remplacées par `a-plus.html` (choix de l'utilisatrice) ; dossier `.playwright-mcp/` supprimé. Prochaine étape : front.
 - 2026-12-17 — Front, bloc 1 : thème, polices, langues FR/EN, en-tête, accueil, page 404 ; tests, e2e et vérification visuelle (320 à 1440 px, clair/sombre, FR/EN) faits. Validé par l'utilisatrice avec les textes EN ; « guards that watch on their own » devient « guards that run automatically ». Lien d'évitement ajouté au bloc 2, accepté par l'utilisatrice. Reste : blocs 2 et 3.
 - 2026-12-17 — Front, bloc 2 : cartes projets à retourner (clavier, focus, `inert`, mouvement réduit), autres projets, spécialité IA (équipe, post-it, phrase, bouton), lien d'évitement ; textes FR/EN, tests, e2e ; vérifié de 320 à 1440 px, clair et sombre, FR et EN, avant et après retournement. Validé par l'utilisatrice avec les textes EN. Liens externes passés en nouvel onglet (`LienExterne`, choix de l'utilisatrice) ; tests et e2e adaptés. Reste : bloc 3 (Parcours, Hors du code, Contact), et le décalage d'un pixel à 760 et 860 px du bloc 1.
+- 2026-12-17 — Front, bloc 3 : Parcours (piste, balle de ping suivant le défilement, diplômes épinglés), Hors du code (photo scotchée, quêtes annexes), Contact (coordonnées + post-it) ; textes FR/EN, tests, e2e ; correction du décalage d'un pixel du bloc 1 ; vérifié de 320 à 1440 px, clair et sombre, FR et EN, balle en haut et en bas de la piste. En attente : validation par l'utilisatrice, avec les textes EN.
+- 2026-12-17 — Bloc 3 validé par l'utilisatrice. Choix : balle actuelle gardée en mouvement réduit (descend sans aller-retour) ; téléphone gardé sur le site, après rappel du risque de démarchage. Retouches : « Une alternance » retiré du post-it du contact (FR et EN, demande de l'utilisatrice), « Saint‑Avold » en trait d'union insécable. En attente : (1) tutoiement ou vouvoiement des textes du site (« Clique », « Fais défiler », « Écris-moi »), conseil du chef : vouvoyer ; (2) stage SNCF : absent du CV `cv-alternance.pdf`, cité seulement sur la carte du BTS ; l'utilisatrice veut peut-être un poste à part dans le parcours (dates et missions à lui demander) ; (3) anglais du DUT : « 1-year fast track » proposé à la place de « 1-year bridge year », sans réponse. Ensuite : audit, puis mise en ligne.
 
-<!-- ia-kit:synchro arbre=0d5750f4acf268072e46940d2c67d05fc4abefa8 projet=baea9c7d51f934884ceeccc7ea8c70f2318f6ab9 : point de synchro des hooks ia-kit, ne pas modifier -->
+<!-- ia-kit:synchro arbre=b440353bf655566c65395d183c31f80a74ebaef8 projet=b672365c62d971ae395d259796a9ebdf4d03b859 : point de synchro des hooks ia-kit, ne pas modifier -->
