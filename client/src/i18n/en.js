@@ -188,6 +188,16 @@ const en = {
           'The website to download it and read its documentation.',
         ],
       },
+      sncf: {
+        date: '2021, 7 weeks',
+        titre: 'IT technician intern, SNCF',
+        lieu: 'Internship at the end of the first year of the BTS',
+        missions: [
+          'Re-imaging PCs: installing the system image, configuring and deploying workstations.',
+          'On-site support for staff: hardware and software troubleshooting, printers, network.',
+          'Tracking requests in the ticketing tool and keeping the IT inventory up to date.',
+        ],
+      },
       econocom: {
         date: '2022 to 2023, 11 months',
         titre: 'IT support technician, Econocom',
@@ -209,12 +219,12 @@ const en = {
         niveau: 'Bac+2',
         date: '2020 to 2022',
         titre: 'BTS Digital Systems, computing and networks',
-        lieu: 'Lycée Charles de Foucauld, Nancy; IT technician internship at SNCF',
+        lieu: 'Lycée Charles de Foucauld, Nancy',
       },
       dut: {
         niveau: 'Bac+2',
         date: '2023 to 2024',
-        titre: 'DUT Computer Science, 1-year bridge year',
+        titre: 'DUT Computer Science, 1-year fast track',
         lieu: 'Université de Lorraine, Metz',
       },
       but: {

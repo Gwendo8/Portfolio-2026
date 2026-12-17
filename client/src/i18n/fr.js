@@ -38,7 +38,7 @@ const fr = {
     projets: {
       titre: 'Mes projets',
       chapeau:
-        'Clique sur une photo pour la retourner : derrière, ce que fait l’appli et où la voir.',
+        'Cliquez sur une photo pour la retourner : derrière, ce que fait l’appli et où la voir.',
     },
     ia: {
       titre: 'Ma spécialité IA',
@@ -47,7 +47,8 @@ const fr = {
     },
     parcours: {
       titre: 'Parcours',
-      chapeau: 'Mes postes, du plus récent au plus ancien. Fais défiler : la balle suit l’échange.',
+      chapeau:
+        'Mes postes, du plus récent au plus ancien. Faites défiler : la balle suit l’échange.',
     },
     hors: {
       titre: 'Hors du code',
@@ -95,7 +96,7 @@ const fr = {
       },
       sneakai: {
         domaine: 'vision',
-        description: 'Prends une chaussure en photo : l’appli reconnaît sa marque.',
+        description: 'Prenez une chaussure en photo : l’appli reconnaît sa marque.',
         technos: 'Reconnaissance d’image',
         alts: [
           'SneakAI, écran d’accueil',
@@ -191,6 +192,16 @@ const fr = {
           'Le site pour le télécharger et lire sa documentation.',
         ],
       },
+      sncf: {
+        date: '2021, 7 semaines',
+        titre: 'Stage technicienne informatique, SNCF',
+        lieu: 'Stage de fin de 1re année de BTS',
+        missions: [
+          'Remasterisation des PC : installation de l’image système, configuration et mise en service des postes.',
+          'Interventions sur site auprès des agents : dépannage matériel et logiciel, imprimantes, réseau.',
+          'Suivi des demandes dans l’outil de tickets et mise à jour de l’inventaire du parc.',
+        ],
+      },
       econocom: {
         date: '2022 à 2023, 11 mois',
         titre: 'Technicienne support informatique, Econocom',
@@ -212,7 +223,7 @@ const fr = {
         niveau: 'Bac+2',
         date: '2020 à 2022',
         titre: 'BTS Systèmes numériques, informatique et réseaux',
-        lieu: 'Lycée Charles de Foucauld, Nancy ; stage de technicienne informatique à la SNCF',
+        lieu: 'Lycée Charles de Foucauld, Nancy',
       },
       dut: {
         niveau: 'Bac+2',
@@ -252,7 +263,7 @@ const fr = {
     telephone: 'Téléphone',
     linkedin: 'LinkedIn',
     github: 'GitHub',
-    postit: 'Un poste, une question ? Écris-moi, je réponds vite.',
+    postit: 'Un poste, une question ? Écrivez-moi, je réponds vite.',
   },
   notFound: {
     titre: 'Page introuvable',

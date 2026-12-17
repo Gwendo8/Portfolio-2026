@@ -5,7 +5,7 @@ import { renderWithSite } from '../../test/render.jsx';
 import CareerSection from './CareerSection.jsx';
 
 describe('CareerSection', () => {
-  it('affiche les 4 postes, du plus récent au plus ancien, avec leurs missions', () => {
+  it('affiche les 5 postes, du plus récent au plus ancien, avec leurs missions', () => {
     renderWithSite(<CareerSection />);
 
     const postes = within(screen.getAllByRole('list')[0]).getAllByRole('heading', { level: 3 });
@@ -14,6 +14,7 @@ describe('CareerSection', () => {
       'Développeuse web en alternance, Saint‑Gobain PAM',
       'Stage développeuse logiciel, VAD Concept',
       'Technicienne support informatique, Econocom',
+      'Stage technicienne informatique, SNCF',
     ]);
     expect(screen.getByText('En mission au Département de la Moselle')).toBeInTheDocument();
     expect(screen.getByText(/Leur mise en ligne sur Azure/)).toBeInTheDocument();

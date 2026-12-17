@@ -33,7 +33,7 @@ describe('ContactSection', () => {
 
   it('affiche le post-it, en français puis en anglais', () => {
     const { unmount } = renderWithSite(<ContactSection />);
-    expect(screen.getByText(/Écris-moi, je réponds vite/)).toBeInTheDocument();
+    expect(screen.getByText(/Écrivez-moi, je réponds vite/)).toBeInTheDocument();
     unmount();
 
     localStorage.setItem('portfolio-langue', 'en');
