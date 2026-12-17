@@ -100,7 +100,9 @@ Statut : faite — rapport `AUDIT.md` (2026-12-17) ; les 3 importants et les 6 m
 
 ### Mise en ligne (Cloudflare Pages, gwendo.fr)
 
-Statut : à faire — à la main, ia-kit n'a pas de commande pour Cloudflare Pages.
+Statut : en cours — à la main, ia-kit n'a pas de commande pour Cloudflare Pages.
+
+- `client/wrangler.jsonc` : réglages de mise en ligne, écrits pour **Cloudflare Workers** (site statique, sans code serveur) : nom `portfolio`, publication du dossier `client/dist/` construit par `npm run build`, une adresse inconnue renvoie `index.html` (`not_found_handling: single-page-application`, la page introuvable de React s'affiche). Passage de Pages à Workers : raison ❓ à demander.
 
 ## Décisions
 
@@ -191,5 +193,6 @@ Statut : à faire — à la main, ia-kit n'a pas de commande pour Cloudflare Pag
 - 2026-12-17 — `AUDIT.md` ajouté au suivi de Git (préparé, pas encore commité) ; contenu conforme à la section « Audit » (0 critique, 3 importants, 6 mineurs, 4 suggestions, tous « à corriger »). Statuts inchangés : audit en cours, corrections toujours à choisir par l'utilisatrice.
 - 2026-12-17 — Corrections de l'audit, toutes demandées par l'utilisatrice : aperçu du lien, icône (balle orange), noms accessibles des cartes et du bouton FR/EN, Zod retiré, couleurs fixes en variables, `_headers` (agent `front`, Sonnet, relu par le chef) ; e2e sur la version construite et 5 parcours ajoutés, carte de `PROJET.md` complétée, `DESIGN.md` mis à jour (carte de joueuse, inventaire, contact, balles, couleurs fixes, couple interdit ; thème clair par défaut corrigé) par le chef. Lint, 83 tests, build et 21 e2e passent. Prochaine étape : mise en ligne sur Cloudflare Pages.
 - 2026-12-17 — Carte de `PROJET.md` complétée pour deux fichiers des corrections de l'audit : `contact.css` (reflets des balles en variables `--reflet-balle` et `--balle-blanche`) et `ProjectsSection.test.jsx` (boutons des cartes cherchés par leur nouveau nom accessible, qui commence par le nom du projet). Statuts inchangés.
+- 2026-12-17 — Mise en ligne commencée : `client/wrangler.jsonc` ajouté (préparé, pas encore commité), réglages pour Cloudflare Workers en mode site statique (dossier `dist/`, adresses inconnues renvoyées vers `index.html`). Statut de la mise en ligne : en cours. La décision notée parle de Cloudflare Pages : raison du passage à Workers ❓ à demander.
 
-<!-- ia-kit:synchro arbre=7572aef8235a73a27061fe0288e75f56c214c076 projet=16097f929e194664fc3bfe61a04bd71bd1a20061 : point de synchro des hooks ia-kit, ne pas modifier -->
+<!-- ia-kit:synchro arbre=b123143ed176d1d062c5b3fdb999e27a7aa2d971 projet=28e846da4f1afeeb02ffb0095c11718704823d3a : point de synchro des hooks ia-kit, ne pas modifier -->

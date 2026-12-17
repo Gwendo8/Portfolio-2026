@@ -1,0 +1,11 @@
+// Réglages de mise en ligne sur Cloudflare Workers (site statique, sans code serveur).
+// Cloudflare construit le site (npm run build) puis publie le dossier dist/.
+{
+  "name": "portfolio",
+  "compatibility_date": "2026-12-17",
+  "assets": {
+    "directory": "./dist",
+    // Une adresse inconnue renvoie index.html : React affiche alors la page introuvable.
+    "not_found_handling": "single-page-application",
+  },
+}
