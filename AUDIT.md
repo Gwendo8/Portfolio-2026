@@ -35,7 +35,7 @@ Aucun problème critique. Trois points importants, tous à régler avant la mise
 - **Pourquoi c'est un problème** : LinkedIn, Slack, les messageries et Google lisent la page **sans lancer le JavaScript**. Exemple : une recruteuse colle `gwendo.fr` dans un message LinkedIn, et l'aperçu affiche « Gwendoline Dardari » sans phrase ni image. Pour un portfolio, cet aperçu est souvent le premier contact.
 - **Correction proposée** : écrire en dur dans `index.html` la description française (celle de `fr.js`, `meta.description`), le titre complet (`meta.titre`), et les balises `og:title`, `og:description`, `og:image` (une image 1200 × 630, par exemple l'accueil ou la carte de joueuse), `og:url` (`https://gwendo.fr`), `og:locale` (`fr_FR`) et `twitter:card` (`summary_large_image`). Facultatif : un `robots.txt` simple.
 - **Agent responsable** : `front` (image d'aperçu à choisir avec l'utilisatrice).
-- **Statut** : à corriger.
+- **Statut** : corrigé (2026-12-17), vérifié par le chef (lint, tests, e2e).
 
 ### I-2 — L'icône d'onglet manque
 
@@ -44,7 +44,7 @@ Aucun problème critique. Trois points importants, tous à régler avant la mise
 - **Pourquoi c'est un problème** : l'onglet affiche une icône grise générique, et une recruteuse qui ouvre la console voit une erreur dès le chargement. Sur iPhone, « Ajouter à l'écran d'accueil » donne une capture floue.
 - **Correction proposée** : une icône SVG (par exemple la balle de ping orange du site, ou les initiales « GD » en menthe), plus une version PNG 180 × 180 pour iPhone (`apple-touch-icon`), déclarées dans `index.html`.
 - **Agent responsable** : `front` (dessin de l'icône à valider par l'utilisatrice).
-- **Statut** : à corriger.
+- **Statut** : corrigé (2026-12-17), vérifié par le chef (lint, tests, e2e).
 
 ### I-3 — Les tests de bout en bout ne se lancent pas quand le serveur de dev tourne
 
@@ -53,7 +53,7 @@ Aucun problème critique. Trois points importants, tous à régler avant la mise
 - **Pourquoi c'est un problème** : on lance justement les tests pendant qu'on développe. Exemple : on modifie une carte, on lance les tests pour vérifier, et ils échouent sans rien tester. L'agent `front` avait déjà dû contourner ce verrou.
 - **Correction proposée** : tester la **version construite**, celle que Cloudflare servira : `webServer.command` = `npm run build && npx vite preview --port 5181 --strictPort`. `vite preview` n'est pas bloqué par le serveur de dev. Vérifié avec une copie temporaire de la configuration : les 12 parcours passent. C'est aussi plus fidèle à ce que verront les visiteurs.
 - **Agent responsable** : `auditeur` (configuration des e2e, partagée avec `front`).
-- **Statut** : à corriger (avec l'accord de l'utilisatrice).
+- **Statut** : corrigé (2026-12-17), vérifié par le chef (lint, tests, e2e).
 
 ## 🟡 Mineur
 
@@ -64,7 +64,7 @@ Aucun problème critique. Trois points importants, tous à régler avant la mise
 - **Pourquoi c'est un problème** : une personne qui pilote son ordinateur à la voix dit ce qu'elle voit : « clique sur FR EN ». Le bouton ne s'appelle pas comme ça, la commande ne marche pas.
 - **Correction proposée** : garder le texte visible au début du nom. Cartes : retirer `aria-label` et ajouter après le nom un texte masqué (`sr-only`) « , retourner la carte ». Langue : `aria-label` qui commence par « FR / EN », par exemple « FR / EN : passer en anglais ».
 - **Agent responsable** : `front`.
-- **Statut** : à corriger.
+- **Statut** : corrigé (2026-12-17), vérifié par le chef (lint, tests, e2e).
 
 ### M-2 — Zod est chargé sans servir
 
@@ -73,7 +73,7 @@ Aucun problème critique. Trois points importants, tous à régler avant la mise
 - **Pourquoi c'est un problème** : du code inutile à lire et à maintenir. Le poids est faible (mesuré : 1,4 Ko compressé).
 - **Correction proposée** : retirer l'import, les deux lignes de réglage et la dépendance.
 - **Agent responsable** : `front`.
-- **Statut** : à corriger.
+- **Statut** : corrigé (2026-12-17), vérifié par le chef (lint, tests, e2e).
 
 ### M-3 — Quelques couleurs écrites en dur hors du thème
 
@@ -82,7 +82,7 @@ Aucun problème critique. Trois points importants, tous à régler avant la mise
 - **Pourquoi c'est un problème** : ces couleurs sont voulues identiques en clair et en sombre, donc rien ne casse aujourd'hui. Mais si la palette change, elles seront oubliées.
 - **Correction proposée** : des variables nommées dans `index.css` (`--voile-inventaire`, `--cadre-tel`, `--reflet-balle`), citées dans `DESIGN.md`.
 - **Agent responsable** : `front`.
-- **Statut** : à corriger.
+- **Statut** : corrigé (2026-12-17), vérifié par le chef (lint, tests, e2e).
 
 ### M-4 — DESIGN.md ne décrit pas les trois derniers ajouts
 
@@ -91,7 +91,7 @@ Aucun problème critique. Trois points importants, tous à régler avant la mise
 - **Pourquoi c'est un problème** : `DESIGN.md` est la fiche que suit le front. Exemple : une retouche future du contact repartirait de l'ancien modèle.
 - **Correction proposée** : ajouter ces trois composants (couleurs, tailles, comportement, mouvement réduit), d'après le code actuel et les pages d'essai (`accueil-ping.html`, `hors-du-code.html`, `contact.html`).
 - **Agent responsable** : `design`.
-- **Statut** : à corriger.
+- **Statut** : corrigé (2026-12-17), vérifié par le chef (lint, tests, e2e).
 
 ### M-5 — Quatre fichiers absents de la carte de PROJET.md
 
@@ -100,7 +100,7 @@ Aucun problème critique. Trois points importants, tous à régler avant la mise
 - **Pourquoi c'est un problème** : la carte sert à trouver directement les fichiers d'une fonctionnalité. Exemple : pour changer l'ouverture des liens externes, on ne trouverait pas `LienExterne.jsx`.
 - **Correction proposée** : les ajouter, par exemple dans « Socle client » (`main.jsx`, `NotFoundPage.jsx`) et dans une ligne « Composants communs » (`Button.jsx`, `LienExterne.jsx`).
 - **Agent responsable** : chef de projet.
-- **Statut** : à corriger.
+- **Statut** : corrigé (2026-12-17), vérifié par le chef (lint, tests, e2e).
 
 ### M-6 — Pas d'en-têtes de sécurité prévus pour Cloudflare
 
@@ -109,7 +109,7 @@ Aucun problème critique. Trois points importants, tous à régler avant la mise
 - **Pourquoi c'est un problème** : le site n'a ni données ni formulaire, donc le risque est faible. Mais sans `frame-ancestors`, un autre site peut afficher le portfolio dans un cadre à l'intérieur de sa propre page. Ces en-têtes sont aussi un bon signal pour une recruteuse technique qui passe le site dans un outil comme securityheaders.com.
 - **Correction proposée** : à la mise en ligne, un `_headers` avec `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Content-Security-Policy: frame-ancestors 'none'` et `Permissions-Policy` vide. Une CSP complète demanderait l'empreinte (hash) du petit script de thème de `index.html` : à faire seulement si elle reste simple.
 - **Agent responsable** : `front` (au moment de la mise en ligne).
-- **Statut** : à corriger.
+- **Statut** : corrigé (2026-12-17), vérifié par le chef (lint, tests, e2e).
 
 ## 💡 Suggestions
 
@@ -145,7 +145,9 @@ Parcours existants (écrits par le `front`), lancés sur la version construite, 
 
 Résultat : 12 réussis, 2 ignorés exprès, 0 échec. Lancés avec une copie temporaire de la configuration (voir I-3), sans toucher au projet.
 
-Parcours à ajouter : à choisir avec l'utilisatrice (voir le compte rendu).
+Parcours ajoutés après l'audit (`e2e/robustesse.spec.js`, choisis par l'utilisatrice) : page introuvable en français et en anglais ; langue et thème gardés après rechargement ; mouvement réduit (cartes sans transition, balle sans aller-retour, balles posées) ; aucun débordement à 320 px (clair, sombre, FR, EN) ; liens du menu (ordinateur seulement, menu masqué sous 860 px).
+
+Après corrections (configuration sur la version construite, I-3) : **21 réussis, 3 ignorés exprès, 0 échec**, en lançant simplement `npm run test:e2e`.
 
 ## Ce qui va bien
 
