@@ -8,7 +8,7 @@
   border-radius: 50%;
   top: calc(var(--p, 0) * (100% - 28px));
   left: calc(50% - 14px + var(--x, 0) * 70px);
-  background: radial-gradient(circle at 35% 30%, #fff 0 16%, var(--balle) 62%);
+  background: radial-gradient(circle at 35% 30%, var(--reflet-balle) 0 16%, var(--balle) 62%);
   box-shadow: 0 8px 12px -6px rgba(0, 0, 0, 0.45);
   pointer-events: none;
 }

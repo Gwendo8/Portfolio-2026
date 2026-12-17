@@ -1,0 +1,8 @@
+# En-têtes de sécurité envoyés par Cloudflare Pages sur toutes les pages.
+# Pas de Content-Security-Policy complète : seulement l'interdiction d'être affiché dans le cadre d'un autre site.
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Content-Security-Policy: frame-ancestors 'none'
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  X-Frame-Options: DENY

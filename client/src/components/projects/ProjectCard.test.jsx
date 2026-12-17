@@ -14,7 +14,7 @@ describe('ProjectCard', () => {
   it('montre la face avant : nom, domaine, année et images décrites', () => {
     renderWithSite(<ProjectCard projet={platine} />);
 
-    const bouton = screen.getByRole('button', { name: 'Retourner la carte Platine' });
+    const bouton = screen.getByRole('button', { name: /Platine.*retourner la carte/ });
     expect(bouton).toHaveTextContent('Platine');
     expect(bouton).toHaveTextContent('musique · 2026');
     expect(screen.getAllByRole('img')).toHaveLength(3);
@@ -31,7 +31,7 @@ describe('ProjectCard', () => {
   it('se retourne au clic : face avant inaccessible, focus sur « Retourner »', async () => {
     const { container } = renderWithSite(<ProjectCard projet={platine} />);
 
-    await userEvent.click(screen.getByRole('button', { name: /Retourner la carte Platine/ }));
+    await userEvent.click(screen.getByRole('button', { name: /Platine.*retourner la carte/ }));
 
     expect(container.querySelector('article')).toHaveClass('retournee');
     expect(container.querySelector('.face-avant')).toHaveAttribute('inert');
@@ -45,7 +45,7 @@ describe('ProjectCard', () => {
 
   it('se retourne au clavier (Entrée) puis revient avec « Retourner », focus sur la face avant', async () => {
     renderWithSite(<ProjectCard projet={platine} />);
-    const avant = screen.getByRole('button', { name: /Retourner la carte Platine/ });
+    const avant = screen.getByRole('button', { name: /Platine.*retourner la carte/ });
 
     avant.focus();
     await userEvent.keyboard('{Enter}');
@@ -57,7 +57,7 @@ describe('ProjectCard', () => {
 
   it('revient à la face avant avec Échap', async () => {
     renderWithSite(<ProjectCard projet={platine} />);
-    const avant = screen.getByRole('button', { name: /Retourner la carte Platine/ });
+    const avant = screen.getByRole('button', { name: /Platine.*retourner la carte/ });
 
     await userEvent.click(avant);
     await userEvent.keyboard('{Escape}');
@@ -78,7 +78,7 @@ describe('ProjectCard', () => {
     localStorage.setItem(CLE_LANGUE, 'en');
     renderWithSite(<ProjectCard projet={sneakai} />);
 
-    await userEvent.click(screen.getByRole('button', { name: 'Flip the SneakAI card' }));
+    await userEvent.click(screen.getByRole('button', { name: /SneakAI.*flip the card/ }));
 
     expect(screen.getByText(/the app recognises its brand/)).toBeInTheDocument();
     expect(

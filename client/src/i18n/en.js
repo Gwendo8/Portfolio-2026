@@ -18,7 +18,7 @@ const en = {
       hors: 'Beyond code',
       contact: 'Contact',
     },
-    langue: 'Language: English. Switch to French',
+    langue: 'FR / EN: switch to French',
     theme: 'Theme',
     themeLabel: 'Switch theme',
     evitement: 'Skip to content',
@@ -59,7 +59,7 @@ const en = {
     },
   },
   projets: {
-    retournerCarte: 'Flip the {nom} card',
+    retournerCarte: ', flip the card',
     retourner: 'Flip back',
     voirEnLigne: 'See it online',
     voirLeCode: 'See the code',

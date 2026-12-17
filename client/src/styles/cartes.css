@@ -104,7 +104,7 @@
     height: 74%;
     width: auto;
     aspect-ratio: 1 / 2;
-    border: 3px solid #14213d;
+    border: 3px solid var(--cadre-tel);
     border-radius: 12px;
   }
   .v-duo .tel:nth-of-type(2) {

@@ -19,7 +19,7 @@ const fr = {
       hors: 'Hors du code',
       contact: 'Contact',
     },
-    langue: 'Langue : français. Passer en anglais',
+    langue: 'FR / EN : passer en anglais',
     theme: 'Thème',
     themeLabel: 'Changer de thème',
     evitement: 'Aller au contenu',
@@ -63,7 +63,7 @@ const fr = {
     },
   },
   projets: {
-    retournerCarte: 'Retourner la carte {nom}',
+    retournerCarte: ', retourner la carte',
     retourner: 'Retourner',
     voirEnLigne: 'Voir en ligne',
     voirLeCode: 'Voir le code',

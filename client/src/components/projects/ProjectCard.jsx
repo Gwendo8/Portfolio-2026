@@ -24,7 +24,6 @@ export default function ProjectCard({ projet }) {
           ref={avantRef}
           type="button"
           className="face face-avant"
-          aria-label={t.projets.retournerCarte.replace('{nom}', projet.nom)}
           inert={retournee}
           onClick={retourner}
         >
@@ -34,6 +33,7 @@ export default function ProjectCard({ projet }) {
             <small>
               {textes.domaine} · {projet.annee}
             </small>
+            <span className="sr-only">{t.projets.retournerCarte}</span>
           </span>
         </button>
         <div className="face face-arriere" inert={!retournee}>

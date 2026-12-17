@@ -11,7 +11,9 @@ describe('ProjectsSection', () => {
 
     expect(screen.getByRole('heading', { level: 2, name: 'Mes projets' })).toBeInTheDocument();
     for (const nom of ['Platine', 'Mijote', 'ia-kit', 'SneakAI']) {
-      expect(screen.getByRole('button', { name: `Retourner la carte ${nom}` })).toBeInTheDocument();
+      expect(
+        screen.getByRole('button', { name: new RegExp(`${nom}.*retourner la carte`) }),
+      ).toBeInTheDocument();
     }
     expect(screen.getByText('musique · 2026')).toBeInTheDocument();
     expect(screen.getByText('vision · 2025')).toBeInTheDocument();
@@ -31,7 +33,7 @@ describe('ProjectsSection', () => {
   it('retourne chaque carte indépendamment', async () => {
     const { container } = renderWithSite(<ProjectsSection />);
 
-    await userEvent.click(screen.getByRole('button', { name: /carte Mijote/ }));
+    await userEvent.click(screen.getByRole('button', { name: /Mijote.*retourner la carte/ }));
 
     expect(container.querySelectorAll('.retournee')).toHaveLength(1);
     expect(screen.getByText(/tables officielles \(Ciqual\)/)).toBeInTheDocument();
@@ -41,7 +43,7 @@ describe('ProjectsSection', () => {
     const { container } = renderWithSite(<ProjectsSection />);
     await expectNoA11yViolations(container);
 
-    await userEvent.click(screen.getByRole('button', { name: /carte Platine/ }));
+    await userEvent.click(screen.getByRole('button', { name: /Platine.*retourner la carte/ }));
     await expectNoA11yViolations(container);
   });
 });

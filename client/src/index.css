@@ -20,6 +20,11 @@
   --or: #ffc233;
   --sur-or: #14213d;
   --balle: #ff8a1f;
+  --reflet-balle: #fff;
+  --balle-blanche: #e9eef6;
+  --cadre-tel: #14213d;
+  --voile-inventaire-fond: #14213d;
+  --voile-inventaire: 15, 26, 46;
   --scotch: rgba(255, 194, 51, 0.55);
   --trame: rgba(20, 33, 61, 0.16);
   --vitesse: rgba(20, 33, 61, 0.07);
