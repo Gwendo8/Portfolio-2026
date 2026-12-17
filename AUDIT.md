@@ -125,9 +125,13 @@ Sous 860 px, le menu disparaît (choix de `DESIGN.md`) : sur téléphone, on ne 
 
 React Router ne sert qu'à afficher la page 404. Le garder simplifie l'ajout de pages plus tard (choix du squelette) : à laisser tel quel, sauf si on veut alléger le site.
 
+- **Statut** : gardé, choix de l'utilisatrice (2026-12-17).
+
 ### S-4 — Un contraste limite à noter dans DESIGN.md
 
 `--menthe-texte` posé sur `--emplacement` en clair donne 4,14:1, sous le minimum de 4,5. Ce couple n'est utilisé nulle part aujourd'hui (vérifié). Il vaut la peine de le signaler comme interdit dans `DESIGN.md`. Agent : `design`.
+
+- **Statut** : fait, règle « Couple interdit » dans `DESIGN.md` (2026-12-17).
 
 ## Tests de bout en bout
 
