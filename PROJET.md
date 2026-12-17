@@ -79,7 +79,7 @@ Statut : faite (bloc 3) — validée par l'utilisatrice (2026-12-17), sauf l'ang
 
 ### Contact
 
-Statut : faite, en attente de validation par l'utilisatrice (avec les textes EN). Refonte « mélange A » de `design/variantes/contact.html` (inspirations : `design/inspirations/contact/`).
+Statut : faite — validée par l'utilisatrice avec les textes EN (2026-12-17). Refonte « mélange A » de `design/variantes/contact.html` (inspirations : `design/inspirations/contact/`).
 
 - `client/src/components/contact/ContactSection.jsx` : case de manga (tampon, titre, disponibilité, grand e-mail, boutons « Écrivez-moi » / « Copier l'adresse », petits liens) + case de droite (bulle centrée, pile de balles). `PileBalles.jsx` (affichage, `aria-hidden`), `IconeContact.jsx` (icônes). Données : `client/src/data/contact.js` (`EMAIL`, `PETITS_LIENS`) ; textes : `t.contact`.
 - Hooks : `hooks/contact/useChuteBalles.js` (IntersectionObserver sur la case de droite : balles à un tiers visible, pile vidée seulement quand la case a quitté l'écran, recalcul au redimensionnement), `useCopie.js` (copie + retour 2,5 s, annoncé par une zone `role="status"`). Calcul du tas : `utils/balles.js`. Animation : `styles/contact.css` (supprimée en mouvement réduit).
@@ -170,5 +170,6 @@ Statut : à faire — à la main, ia-kit n'a pas de commande pour Cloudflare Pag
 - 2026-12-17 — Mélange A validé par l'utilisatrice avec la bulle centrée. Sa demande : les balles retombent à chaque retour sur la section, pas seulement la première fois. Page d'essai corrigée : la pile se vide quand la case a complètement quitté l'écran et se remplit quand un tiers de la case est visible. Testé en aller-retour à 1280 px. Prochaine étape : coder ce contact dans le site (agent `front`).
 - 2026-12-17 — Inspirations et pages d'essai du contact enregistrées (`design/inspirations/contact/`, dont `sources.md` : les 4 exemples de Footer.design et ce qu'on y retient ; `design/variantes/contact.html`).
 - 2026-12-17 — Contact codé dans le site par l'agent `front` (mélange A : bulle centrée, balles qui retombent à chaque retour, copie de l'adresse, textes FR et EN). Lint, tests (83) et build passent (relancés par le chef) ; e2e passés chez l'agent (12, 2 ignorés en téléphone) avec un verrou contourné, car un serveur `vite` de l'utilisatrice occupait le terrain. Vérifié par le chef en 320, 768 (sombre, EN) et 1280 px. En attente : validation par l'utilisatrice, avec les textes EN.
+- 2026-12-17 — Contact validé par l'utilisatrice, textes EN compris (bulle gardée en « A job, a question? I reply fast. »). Prochaine étape : le ping visible dès l'accueil, puis animés et jeux vidéo dans « Hors du code », puis audit et mise en ligne.
 
-<!-- ia-kit:synchro arbre=b02f7a4d0fbec6d4979b08896d8efdcfd9d28546 projet=d6b7634925b87c606181a79e48600951331e8b62 : point de synchro des hooks ia-kit, ne pas modifier -->
+<!-- ia-kit:synchro arbre=7fc459459c1d9e43806a6a3744103b12137798c1 projet=60658826da3d17de4a20f37658c991fb002847a6 : point de synchro des hooks ia-kit, ne pas modifier -->
