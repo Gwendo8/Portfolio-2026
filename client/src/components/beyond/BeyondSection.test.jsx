@@ -5,6 +5,15 @@ import { renderWithSite } from '../../test/render.jsx';
 import BeyondSection from './BeyondSection.jsx';
 
 describe('BeyondSection', () => {
+  it('propose « Prenez la raquette » sous les chiffres, avant l’inventaire', () => {
+    renderWithSite(<BeyondSection />);
+    const bouton = screen.getByRole('button', { name: 'Prenez la raquette' });
+    const inventaire = screen.getByRole('heading', { level: 4 });
+    expect(
+      bouton.compareDocumentPosition(inventaire) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+  });
+
   it('affiche la photo, la légende, les chiffres, le club et les 8 loisirs', () => {
     renderWithSite(<BeyondSection />);
 

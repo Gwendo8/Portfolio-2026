@@ -1,5 +1,6 @@
 import { CLASSEMENT, CLUB, LOISIRS, POINTS } from '../../data/horsDuCode.js';
 import useLanguage from '../../hooks/i18n/useLanguage.js';
+import BoutonRaquette from '../game/BoutonRaquette.jsx';
 import Section from '../ui/Section.jsx';
 import HobbyCase from './HobbyCase.jsx';
 import StatBox from './StatBox.jsx';
@@ -48,6 +49,7 @@ export default function BeyondSection() {
               {CLUB}
             </StatBox>
           </dl>
+          <BoutonRaquette variante="panneau" />
           <div>
             <h4 className="m-0 mb-2 flex items-baseline justify-between text-[15px] font-bold tracking-[0.08em] text-doux uppercase">
               {hors.inventaire}

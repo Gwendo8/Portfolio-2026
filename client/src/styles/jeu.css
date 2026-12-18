@@ -1,0 +1,303 @@
+/* Mini-jeu de ping « Prenez la raquette » (components/game). Valeurs de DESIGN.md, « Mini-jeu de ping »,
+   habillage « La table ». Breakpoint : max-width: 860px = « 860 px ou moins » en CSS pur (téléphone). */
+
+/* ---------- Bouton d'ouverture, à deux places : bouton « trait » avec une raquette dessinée en CSS ---------- */
+.btn-raquette {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  cursor: pointer;
+  font:
+    700 17px/1 'Bricolage Grotesque Variable',
+    sans-serif;
+  padding: 12px 20px 12px 14px;
+  border-radius: 10px;
+  border: 2px solid var(--encre);
+  background: var(--panneau);
+  color: var(--encre);
+}
+.btn-raquette:hover {
+  background: var(--or);
+  color: var(--sur-or);
+}
+.btn-raquette .raquette {
+  position: relative;
+  flex: none;
+  width: 22px;
+  height: 22px;
+  margin-bottom: 8px;
+  border-radius: 50%;
+  border: 2px solid var(--encre);
+  background: var(--jeu-rouge);
+  transform: rotate(-35deg);
+}
+.btn-raquette .raquette::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  width: 6px;
+  height: 11px;
+  margin-left: -3px;
+  border-radius: 0 0 2px 2px;
+  background: var(--encre);
+}
+.btn-raquette-panneau {
+  align-self: flex-start;
+}
+/* Carte de joueuse : toute la largeur, mais moins haut ; couleurs fixes comme la carte */
+.btn-raquette-carte {
+  width: 100%;
+  gap: 8px;
+  margin: 7px 0 1px;
+  padding: 6px 12px 6px 9px;
+  border-radius: 8px;
+  border-color: var(--sur-or);
+  background: #fff;
+  color: var(--sur-or);
+  font-size: 14px;
+}
+.btn-raquette-carte:hover {
+  background: var(--menthe);
+  color: var(--sur-menthe);
+}
+.btn-raquette-carte .raquette {
+  width: 15px;
+  height: 15px;
+  margin-bottom: 5px;
+  border-color: var(--sur-or);
+}
+.btn-raquette-carte .raquette::after {
+  width: 4px;
+  height: 8px;
+  margin-left: -2px;
+  background: var(--sur-or);
+}
+
+/* ---------- Fenêtre : colonne (en-tête, onglets, score, table qui prend le reste) ---------- */
+.jeu-voile {
+  position: fixed;
+  z-index: 8;
+  inset: 0;
+  background: var(--jeu-voile);
+}
+.jeu-fenetre {
+  position: fixed;
+  z-index: 9;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  width: 420px;
+  max-width: calc(100vw - 28px);
+  /* Écran bas : 40 px de marge au moins en haut et en bas */
+  height: min(560px, calc(100dvh - 80px));
+  transform: translate(-50%, -50%);
+  background: var(--panneau);
+  border: 3px solid var(--encre);
+  box-shadow: 0 6px 0 var(--encre);
+}
+.jeu-panneau {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+/* Téléphone : tout l'écran sous l'en-tête (sa hauteur est posée par useJeuPage), bordure seulement en haut,
+   pas de voile (l'en-tête reste utilisable) */
+@media (max-width: 860px) {
+  .jeu-voile {
+    display: none;
+  }
+  .jeu-fenetre {
+    top: var(--haut-entete, 90px);
+    right: 0;
+    bottom: 0;
+    left: 0;
+    width: auto;
+    max-width: none;
+    height: auto;
+    transform: none;
+    border-width: 3px 0 0;
+    box-shadow: none;
+  }
+}
+/* La page derrière ne défile plus (en ordinateur aussi : la fenêtre est modale). Seulement `html` : avec
+   `overflow: hidden` aussi sur `body`, l'en-tête collé (sticky) quitterait l'écran si la page est défilée. */
+html.jeu-ouvert {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}
+
+/* ---------- En-tête : titre, Son, croix ---------- */
+.jeu-haut {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+}
+.jeu-haut h2 {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.15;
+}
+.jeu-son {
+  flex: none;
+  height: 32px;
+  padding: 0 11px;
+  cursor: pointer;
+  border-radius: 999px;
+  border: 2px solid var(--encre);
+  background: var(--panneau);
+  color: var(--encre);
+  font-size: 14px;
+  font-weight: 600;
+}
+.jeu-son[aria-pressed='false'] {
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+}
+.jeu-son[aria-pressed='true'] {
+  background: var(--or);
+  color: var(--sur-or);
+}
+.jeu-fermer {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  cursor: pointer;
+  border-radius: 50%;
+  border: 2px solid var(--encre);
+  background: var(--panneau);
+  color: var(--encre);
+  font-weight: 800;
+}
+
+/* ---------- Onglets : les intercalaires du menu en téléphone ---------- */
+.jeu-onglets {
+  display: flex;
+  gap: 4px;
+  padding: 4px 12px 0;
+  border-bottom: 2px solid var(--encre);
+}
+.jeu-onglets button {
+  max-width: 30ch;
+  padding: 7px 14px;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 600;
+  border: 2px solid var(--encre);
+  border-bottom: 0;
+  border-radius: 8px 8px 0 0;
+  background: var(--panneau);
+  color: var(--encre);
+}
+.jeu-onglets [aria-selected='true'] {
+  background: var(--or);
+  color: var(--sur-or);
+  transform: translateY(-3px);
+}
+
+/* ---------- Score ---------- */
+.jeu-score {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 12px;
+  border-bottom: 2px solid var(--encre);
+  font-size: 14px;
+  color: var(--doux);
+}
+.jeu-score p {
+  margin: 0;
+}
+.jeu-cote {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+.jeu-cote b {
+  font-size: 20px;
+  color: var(--encre);
+}
+.jeu-milieu {
+  font-size: 13px;
+  text-align: center;
+}
+.jeu-cote[data-sert='true'] span::before {
+  content: '';
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 5px;
+  border-radius: 50%;
+  background: var(--balle);
+  border: 1.5px solid var(--encre);
+}
+
+/* ---------- Table et message de début ou de fin ---------- */
+.jeu-zone {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+.jeu-zone canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: none;
+  touch-action: none;
+}
+.jeu-zone canvas:focus-visible {
+  outline: 3px solid var(--menthe-texte);
+  outline-offset: -3px;
+}
+.jeu-message {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 16px;
+  text-align: center;
+  background: color-mix(in srgb, var(--panneau) 84%, transparent);
+}
+.jeu-message p {
+  max-width: 30ch;
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.45;
+}
+.jeu-message strong {
+  display: block;
+  margin-bottom: 2px;
+  font:
+    700 28px/1.15 'Caveat',
+    cursive;
+  color: var(--menthe-texte);
+}
+.jeu-message button {
+  padding: 9px 16px;
+  cursor: pointer;
+  font-weight: 700;
+  border: 2px solid var(--encre);
+  border-radius: 8px;
+  background: var(--menthe);
+  color: var(--sur-menthe);
+  box-shadow: 4px 4px 0 var(--encre);
+}
+
+/* Focus visible sur les boutons de la fenêtre */
+.jeu-fenetre button:focus-visible {
+  outline: 3px solid var(--menthe-texte);
+  outline-offset: 2px;
+}

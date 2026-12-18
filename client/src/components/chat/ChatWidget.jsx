@@ -1,4 +1,5 @@
-import { useCallback, useRef } from 'react';
+import { useCallback, useEffect, useRef } from 'react';
+import useJeu from '../../hooks/game/useJeu.js';
 import useChat from '../../hooks/chat/useChat.js';
 import useChatPage from '../../hooks/chat/useChatPage.js';
 import useMotAccueil from '../../hooks/chat/useMotAccueil.js';
@@ -25,6 +26,14 @@ export default function ChatWidget() {
     [chat.fermer], // eslint-disable-line react-hooks/exhaustive-deps
   );
   useChatPage(chat.ouvert, fermer);
+
+  // Tant que le jeu est ouvert, la balle du chat n'est pas affichée (choix de l'utilisatrice) ; un chat
+  // resté ouvert se ferme (sa conversation est gardée), sinon sa case resterait sans balle pour la fermer.
+  const jeu = useJeu();
+  useEffect(() => {
+    if (jeu.ouvert) chat.fermer();
+  }, [jeu.ouvert, chat.fermer]); // eslint-disable-line react-hooks/exhaustive-deps
+  if (jeu.ouvert) return null;
 
   return (
     <>

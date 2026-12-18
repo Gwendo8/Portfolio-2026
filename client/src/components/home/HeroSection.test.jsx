@@ -4,6 +4,12 @@ import { renderWithSite } from '../../test/render.jsx';
 import HeroSection from './HeroSection.jsx';
 
 describe('HeroSection', () => {
+  it('met « Prenez la raquette » sur la carte de joueuse, sous la photo', () => {
+    renderWithSite(<HeroSection />);
+    const carte = screen.getByRole('button', { name: 'Prenez la raquette' }).closest('figure');
+    expect(carte.querySelector('img')).toHaveAttribute('src', '/img/ping.jpg');
+  });
+
   it('affiche le nom, la situation, l’accroche, le portrait et les deux boutons en français', () => {
     renderWithSite(<HeroSection />);
 
