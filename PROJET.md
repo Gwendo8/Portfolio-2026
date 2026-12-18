@@ -79,8 +79,8 @@ Fiche : [fonctionnalites/audit.md](fonctionnalites/audit.md)
 
 ### Chat « posez-moi une question »
 
-Statut : design et textes FR / EN validés (2026-12-18) ; code à faire
-Fichiers : `DESIGN.md` (composant « Chat »), `design/variantes/chat-bulle.html`, `design/inspirations/chat/`
+Statut : codé (2026-12-18), tests, lint, build et e2e passent ; à regarder par l'utilisatrice (téléphone et ordinateur)
+Fichiers : `client/src/components/chat/` (`ChatWidget.jsx` dans `Layout.jsx`), `hooks/chat/`, `styles/chat.css`, textes `chat` de `fr.js` / `en.js`, `e2e/chat.spec.js` ; maquette `DESIGN.md` et `design/variantes/chat-bulle.html`
 Fiche : [fonctionnalites/chat.md](fonctionnalites/chat.md)
 
 ### Mise en ligne (Cloudflare Workers, gwendo.fr)
@@ -112,8 +112,6 @@ Fiche : [fonctionnalites/mise-en-ligne.md](fonctionnalites/mise-en-ligne.md)
 
 ## Journal
 
-- 2026-12-17 — Menu en téléphone (S-2), demandé par l'utilisatrice, qui abandonne S-1 (WebP) : recherche sur 3 portfolios réels (`design/inspirations/menu-tel/`), puis 3 formes dans `design/variantes/menu-telephone.html` (A intercalaires, B page de sommaire avec FR/EN et Thème dedans, C balle de service en bas), mesurées sans débordement à 320 et 390 px. Forme A (intercalaires) choisie par l'utilisatrice, décrite dans `DESIGN.md` (en-tête) ; prochaine étape : codage.
-- 2026-12-18 — Menu en téléphone codé par le chef (méthode de l'agent `front`, travail court) : intercalaires sous 860 px, onglet de la section en cours en or, ancres décalées sous l'en-tête. Lint, 92 tests, build et 24 parcours e2e passent (le parcours « chaque lien amène à sa section » tourne aussi en téléphone). À vérifier par l'utilisatrice.
 - 2026-12-18 — Menu en téléphone validé par l'utilisatrice ; à sa demande, la section en cours est aussi surlignée en or dans la barre en ordinateur (`DESIGN.md`, `intercalaires.css`, e2e). Lint, 92 tests et 25 e2e passent. Phrase d'accroche « deux faces » (code avec les agents IA et tennis de table) en discussion.
 - 2026-12-18 — Accroche de la bulle de l'accueil remplacée, choix de l'utilisatrice : « Deux faces : le code avec mes agents IA, et le tennis de table. » / « Two sides: coding with my AI agents, and table tennis. » (`fr.js`, `en.js`, deux tests). Lint et 92 tests passent. Validée par l'utilisatrice à l'affichage.
 - 2026-12-18 — Cartes des projets centrées en téléphone (colonne unique sous 560 px, `mx-auto` dans `ProjectsSection.jsx`), à la demande de l'utilisatrice, qui a validé l'affichage. Photo de « Hors du code » laissée telle quelle. Lint, 92 tests et build passent.
@@ -122,5 +120,7 @@ Fiche : [fonctionnalites/mise-en-ligne.md](fonctionnalites/mise-en-ligne.md)
 - 2026-12-18 — Chat (1re idée « plus tard », ordre choisi par l'utilisatrice : chat, mini-jeu, infra, CV quand il sera à jour) : bulle visible partout plutôt qu'une section, à sa demande ; recherche d'inspiration et 3 formes de bulle dans `design/variantes/chat-bulle.html`, sans débordement à 320 px.
 - 2026-12-18 — Design du chat validé par l'utilisatrice (mélange balle de ping et case de manga) et décrit dans `DESIGN.md` : composant « Chat », animation « elle écrit », accessibilité de la fenêtre ; prochaine étape : écrire les questions et réponses.
 - 2026-12-18 — Questions et réponses du chat écrites avec l'utilisatrice et validées (6 questions pour faire connaissance, FR et EN, dans `fonctionnalites/chat.md`) ; brouillon de `chat-bulle.html` remplacé. Prochaine étape : coder le chat.
+- 2026-12-18 — Plan du chat de l'agent `front` validé par l'utilisatrice (mot d'accueil 5 s, « × » sur la balle ouverte, case non modale en ordinateur, onglet du menu qui ferme le chat en téléphone) et reporté dans `DESIGN.md`.
+- 2026-12-18 — Chat codé par l'agent `front` : balle fixe dans `Layout`, case de manga, 6 questions, « elle écrit » 0,8 s, mot d'accueil 5 s ; réservation de place en bas de la case en téléphone pour la balle posée dessus. Lint, 111 tests, build et 31 e2e passent ; reste à regarder par l'utilisatrice.
 
-<!-- ia-kit:synchro arbre=65388629614ca2abb80ed7ad2bc83324af628861 projet=e3dff9be060ede6bd07ca0e535593b4c584cbe40 : point de synchro des hooks ia-kit, ne pas modifier -->
+<!-- ia-kit:synchro arbre=3d792bc6ad044686aa44d8a6d9aa2df47790fe55 projet=2c82d4e24f3ea1d5d260e88c1c882dab0c87db66 : point de synchro des hooks ia-kit, ne pas modifier -->

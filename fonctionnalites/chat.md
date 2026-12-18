@@ -1,18 +1,30 @@
 # Chat « posez-moi une question »
 
-Statut : design validé par l'utilisatrice (2026-12-18), décrit dans `DESIGN.md` (composant « Chat « posez-moi une question » » et ligne « Chat : balles « elle écrit » » des animations) ; questions et réponses validées (FR et EN, 2026-12-18) ; prochaine étape : coder.
+Statut : codé (2026-12-18) ; lint, tests, build et e2e passent ; affichage à vérifier par l'utilisatrice (téléphone dès 320 px et ordinateur, clair et sombre, FR et EN).
 
 Idée « plus tard » du cahier des charges : des questions préparées (personnalité, ping, loisirs) avec les réponses écrites par Gwendoline, sans IA qui répond en direct.
 
 ## Fichiers
 
-- `DESIGN.md` : la référence pour coder. Balle fermée (58 px, « ? », fixée en bas à droite sur toutes les sections), mot « Une question ? » qui disparaît après quelques secondes, case de manga ouverte (plein écran sous l'en-tête sous 860 px, 380 × 390 px au-dessus de la balle en ordinateur), messages en bulles (Gwendoline à gauche, visiteur à droite en or), trois balles « elle écrit » environ 0,8 s avant chaque réponse, questions en pilules qui disparaissent une fois posées, mention « pas une IA » fixe. Accessibilité : fenêtre `dialog`, focus dans la case à l'ouverture, Échap ferme et rend le focus à la balle, messages annoncés (`aria-live="polite"`). Mouvement réduit : balles « elle écrit » immobiles.
-- `design/variantes/chat-bulle.html` : en tête, le mélange retenu (fermé : balle de ping orange avec « ? » en bas à droite, mot « Une question ? » à l'arrivée ; ouvert : case de manga, plein écran sous l'en-tête en téléphone, au-dessus de la balle en ordinateur, la balle refermant le chat). Puis les 3 formes d'origine (A balle de service en bas à droite, B bulle de manga qui se réduit en lisant, C bouton dans l'en-tête), en téléphone à 320 px (fermé et ouvert) et en ordinateur, clair et sombre. Les questions et réponses de la page sont les textes validés.
-- `design/inspirations/chat/` : captures et `sources.md` de la recherche d'inspiration.
+- `client/src/components/layout/Layout.jsx` : monte `<ChatWidget />` après `<main>` : le chat est sur toutes les pages et toutes les sections.
+- `client/src/components/chat/ChatWidget.jsx` : la balle (« ? » fermée, « × » ouverte), le mot « Une question ? » et la case ; relie les hooks.
+- `ChatPanneau.jsx` : la case ouverte (dialog, en-tête, conversation en `aria-live="polite"`, pilules, ligne de fin et lien « Écrivez-moi » une fois les 6 questions posées, mention « pas une IA »). `Message.jsx` : une bulle. `ElleEcrit.jsx` : les 3 balles.
+- `client/src/hooks/chat/useChat.js` : état (ouvert, numéros des questions posées, nombre de réponses arrivées) ; une réponse à la fois, 0,8 s chacune. `useMotAccueil.js` : le mot visible 5 s ou jusqu'à l'ouverture. `useChatPage.js` : Échap, verrou de la page et hauteur de l'en-tête (`--haut-entete`), fermeture au clic sur un lien de l'en-tête (téléphone).
+- `client/src/styles/chat.css` : position fixe, case (trame, ombre dure), animation « elle écrit », mouvement réduit, bascule téléphone / ordinateur à 860 px.
+- Textes : bloc `chat` de `client/src/i18n/fr.js` et `en.js` (les 6 questions sont un tableau `{ q, r }`).
+- Tests : `useChat.test.jsx`, `useMotAccueil.test.jsx`, `ChatWidget.test.jsx` (ouverture, focus, Échap, question et réponse, conversation gardée et retraduite, fin, menu en téléphone, axe) ; e2e `e2e/chat.spec.js` (parcours « Café ou thé ? » puis Échap ; 320 px sans débordement ni recouvrement par la balle ; en bas de page la balle ne cache aucun lien).
+- Références de design : `DESIGN.md` (composant « Chat »), `design/variantes/chat-bulle.html`, `design/inspirations/chat/`.
+
+## Fonctionnement
+
+- Ouvrir : clic sur la balle ; fermer : la balle (« × »), le bouton « Fermer » ou Échap (le focus revient sur la balle). Le focus entre sur le titre de la case.
+- Ordinateur : case non modale de 380 × 390 au-dessus de la balle, page utilisable derrière. Téléphone (≤ 860 px) : plein écran sous l'en-tête, page bloquée (`html.chat-ouvert`), un clic sur un onglet du menu ou sur la signature ferme le chat.
+- La conversation est gardée à la fermeture et au changement de langue (on stocke des numéros de questions, pas des textes), perdue au rechargement.
+- Après les 6 questions : ligne de fin et lien « Écrivez-moi » vers `#contact`, qui ferme le chat.
 
 ## Questions et réponses
 
-Validées par l'utilisatrice (2026-12-18), dans cet ordre. À recopier dans `fr.js` / `en.js` au codage (ce tableau sert de référence jusque-là).
+Validées par l'utilisatrice (2026-12-18), dans cet ordre. Recopiées dans `fr.js` / `en.js` (bloc `chat.questions`).
 
 | #   | Français                                                                                                                                                                                          | English                                                                                                                                                                                      |
 | --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -23,7 +35,7 @@ Validées par l'utilisatrice (2026-12-18), dans cet ordre. À recopier dans `fr.
 | 5   | **Café ou thé ?** Ni l'un ni l'autre : chocolat chaud. Encore une enfant 😄                                                                                                                       | **Coffee or tea?** Neither: hot chocolate. Still a kid at heart 😄                                                                                                                           |
 | 6   | **Si vous n'étiez pas développeuse ?** Architecte d'intérieur, peut-être ! Plus jeune, c'est le métier dont je rêvais : créer de beaux intérieurs 🏡                                              | **If you weren't a developer?** An interior designer, maybe! When I was younger, that was my dream job: creating beautiful interiors 🏡                                                      |
 
-Restent à traduire au codage : le message d'accueil (« Bonjour ! Choisissez une question en bas, je vous réponds. »), le sous-titre (« je réponds tout de suite »), « Une question ? », la mention « pas une IA » et les noms accessibles.
+Les autres textes du chat (accueil, sous-titre, mention, noms accessibles, fin) sont dans le bloc `chat` de `fr.js` / `en.js`.
 
 ## Décisions
 
@@ -36,3 +48,7 @@ Restent à traduire au codage : le message d'accueil (« Bonjour ! Choisissez un
 ## Pièges
 
 - Forme C : à 320 px, un bouton « Question ? » en toutes lettres fait déborder l'en-tête de 45 px (mesuré) ; en téléphone, il se réduit à « ? ».
+- En téléphone, la balle (58 px) est posée sur le coin bas droit de la case : la mention garde 76 px de haut et 84 px de marge à droite pour que ni elle ni la dernière pilule ne passent dessous. La conversation garde 120 px au moins ; si les pilules sont trop hautes (écran bas), c'est leur liste qui défile.
+- La case d'ordinateur (390 px de haut) ne montre que 3 à 4 pilules d'un coup au départ ; la liste défile.
+- Le test de la mention mesure le texte (`Range`) et non le bloc, car le bloc garde volontairement la place de la balle.
+- `useChat` : les réponses s'enchaînent par un effet (une minuterie par réponse) ; dans un test, avancer le temps réponse par réponse.
