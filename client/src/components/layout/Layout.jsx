@@ -1,4 +1,5 @@
 import { Outlet } from 'react-router';
+import ChatWidget from '../chat/ChatWidget.jsx';
 import Header from './Header.jsx';
 import SkipLink from './SkipLink.jsx';
 
@@ -11,6 +12,7 @@ export default function Layout() {
       <main id="contenu" tabIndex={-1} className="mx-auto max-w-[1240px] px-5">
         <Outlet />
       </main>
+      <ChatWidget />
     </>
   );
 }

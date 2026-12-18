@@ -274,6 +274,46 @@ const en = {
     github: 'GitHub',
     bulle: 'A job, a question? I reply fast.',
   },
+  chat: {
+    ouvrir: 'Ask me a question',
+    fermerChat: 'Close chat',
+    mot: 'A question?',
+    titre: 'Ask me a question',
+    sous: 'I answer right away',
+    fermer: 'Close',
+    accueil: 'Hi! Pick a question below and I’ll answer.',
+    mention: 'Answers written in advance by me, not by an AI.',
+    ecrit: 'Gwendoline is typing…',
+    listeQuestions: 'Questions you can ask',
+    fin: 'That’s all my answers, thanks! For anything else, write to me.',
+    ecrire: 'Write to me',
+    questions: [
+      {
+        q: 'Three words to describe you?',
+        r: 'Sporty, funny, and a bit of a geek 🤓',
+      },
+      {
+        q: 'Table tennis, since when?',
+        r: 'I started at 7 🏓 Around 14, I took a 5-year break, then came back to it.',
+      },
+      {
+        q: 'Favourite anime, and why?',
+        r: 'Naruto! I really love the characters’ pasts and what they bring out: the bonds between them, especially the friendship and hatred between Naruto and Sasuke 🍥',
+      },
+      {
+        q: 'Something people wouldn’t guess about you?',
+        r: 'I’m really good at knitting 🧶',
+      },
+      {
+        q: 'Coffee or tea?',
+        r: 'Neither: hot chocolate. Still a kid at heart 😄',
+      },
+      {
+        q: 'If you weren’t a developer?',
+        r: 'An interior designer, maybe! When I was younger, that was my dream job: creating beautiful interiors 🏡',
+      },
+    ],
+  },
   notFound: {
     titre: 'Page not found',
     texte: 'This page does not exist (anymore). The notebook goes on at the home page.',

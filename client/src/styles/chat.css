@@ -1,0 +1,139 @@
+/* Chat « posez-moi une question » (components/chat). Valeurs de DESIGN.md, composant « Chat ».
+   Breakpoint : max-width: 860px = « 860 px ou moins » en CSS pur (téléphone). */
+
+/* Balle fermée : fixée en bas à droite, au-dessus du contenu */
+.chat-balle {
+  position: fixed;
+  z-index: 7;
+  right: 14px;
+  bottom: 14px;
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  padding: 0;
+  cursor: pointer;
+  border: 3px solid var(--encre);
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 30%, #fff 0 9%, transparent 10%), var(--balle);
+  box-shadow: 0 4px 0 var(--encre);
+  /* #14213d dans les deux thèmes : l'encre du thème sombre est claire, illisible sur l'orange */
+  color: #14213d;
+  font:
+    700 30px/1 'Caveat',
+    cursive;
+}
+.chat-balle:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 var(--encre);
+}
+
+/* Mot d'accueil à gauche de la balle ; décoratif (la balle a son nom accessible) */
+.chat-mot {
+  position: fixed;
+  z-index: 7;
+  right: 80px;
+  bottom: 30px;
+  font:
+    700 21px/1 'Caveat',
+    cursive;
+  color: var(--menthe-texte);
+  transform: rotate(-4deg);
+  white-space: nowrap;
+  pointer-events: none;
+  transition: opacity 0.4s;
+}
+.chat-mot::after {
+  content: '→';
+  margin-left: 4px;
+}
+.chat-mot[data-visible='false'] {
+  opacity: 0;
+}
+
+/* Case ouverte : case de manga, ordinateur d'abord */
+.chat-case {
+  position: fixed;
+  z-index: 6;
+  right: 22px;
+  bottom: 90px;
+  display: flex;
+  flex-direction: column;
+  width: 380px;
+  max-width: calc(100vw - 28px);
+  height: 390px;
+  max-height: calc(100dvh - 150px);
+  overflow: hidden;
+  background-color: var(--panneau);
+  border: 3px solid var(--encre);
+  box-shadow: 8px 8px 0 var(--encre);
+}
+@media (min-width: 861px) {
+  .chat-balle,
+  .chat-mot {
+    right: 22px;
+  }
+  .chat-balle {
+    bottom: 22px;
+  }
+  .chat-mot {
+    right: 88px;
+    bottom: 38px;
+  }
+}
+
+/* Téléphone : tout l'écran sous l'en-tête (sa hauteur est posée par useChatPage ; 90 px = deux lignes) */
+@media (max-width: 860px) {
+  .chat-case {
+    top: var(--haut-entete, 90px);
+    right: 0;
+    bottom: 0;
+    left: 0;
+    width: auto;
+    max-width: none;
+    height: auto;
+    max-height: none;
+    border-width: 3px 0 0;
+    box-shadow: none;
+  }
+  /* La balle (58 px + 14 px de marge) est posée sur le coin bas droit de la case : la mention
+     garde cette place libre, ainsi ni elle ni la dernière pilule ne passent dessous. */
+  .chat-mention {
+    min-height: 76px;
+    padding-right: 84px;
+  }
+  /* La page derrière ne défile plus tant que le chat est ouvert */
+  html.chat-ouvert,
+  html.chat-ouvert body {
+    overflow: hidden;
+  }
+}
+
+/* « Elle écrit » : trois balles de ping qui rebondissent de 5 px, décalées de 0,15 s */
+.chat-ecrit i {
+  display: block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--balle);
+  animation: chat-rebond 0.9s infinite;
+}
+.chat-ecrit i:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.chat-ecrit i:nth-child(3) {
+  animation-delay: 0.3s;
+}
+@keyframes chat-rebond {
+  50% {
+    transform: translateY(-5px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .chat-ecrit i {
+    animation: none;
+  }
+  .chat-mot {
+    transition: none;
+  }
+}

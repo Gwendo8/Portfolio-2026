@@ -277,6 +277,46 @@ const fr = {
     github: 'GitHub',
     bulle: 'Un poste, une question ? Je réponds vite.',
   },
+  chat: {
+    ouvrir: 'Posez-moi une question',
+    fermerChat: 'Fermer le chat',
+    mot: 'Une question\u00A0?',
+    titre: 'Posez-moi une question',
+    sous: 'je réponds tout de suite',
+    fermer: 'Fermer',
+    accueil: 'Bonjour\u00A0! Choisissez une question en bas, je vous réponds.',
+    mention: 'Réponses écrites à l’avance par moi, pas par une IA.',
+    ecrit: 'Gwendoline écrit…',
+    listeQuestions: 'Questions à poser',
+    fin: 'Vous avez fait le tour, merci\u00A0! Pour la suite, écrivez-moi.',
+    ecrire: 'Écrivez-moi',
+    questions: [
+      {
+        q: 'Trois mots pour vous décrire\u00A0?',
+        r: 'Sportive, drôle, et un peu geek sur les bords 🤓',
+      },
+      {
+        q: 'Le ping, depuis quand\u00A0?',
+        r: 'J’ai commencé à 7 ans 🏓 Vers 14 ans, j’ai fait une pause de 5 ans, puis j’ai repris.',
+      },
+      {
+        q: 'Votre animé préféré, et pourquoi\u00A0?',
+        r: 'Naruto\u00A0! J’aime vraiment le passé des personnages et ce qu’il fait ressortir\u00A0: les liens entre eux, surtout l’amitié et la haine entre Naruto et Sasuke 🍥',
+      },
+      {
+        q: 'Une chose qu’on ne devinerait pas sur vous\u00A0?',
+        r: 'Je tricote super bien 🧶',
+      },
+      {
+        q: 'Café ou thé\u00A0?',
+        r: 'Ni l’un ni l’autre\u00A0: chocolat chaud. Encore une enfant 😄',
+      },
+      {
+        q: 'Si vous n’étiez pas développeuse\u00A0?',
+        r: 'Architecte d’intérieur, peut-être\u00A0! Plus jeune, c’est le métier dont je rêvais\u00A0: créer de beaux intérieurs 🏡',
+      },
+    ],
+  },
   notFound: {
     titre: 'Page introuvable',
     texte: 'Cette page n’existe pas (ou plus). Le carnet continue sur la page d’accueil.',

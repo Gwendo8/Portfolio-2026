@@ -6,6 +6,7 @@
 @import './styles/parcours.css';
 @import './styles/contact.css';
 @import './styles/intercalaires.css';
+@import './styles/chat.css';
 
 /* Couleurs du thème clair (par défaut) et du thème sombre : valeurs de DESIGN.md, section 2. */
 :root {
