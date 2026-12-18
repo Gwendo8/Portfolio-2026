@@ -5,6 +5,7 @@
 @import './styles/cartes.css';
 @import './styles/parcours.css';
 @import './styles/contact.css';
+@import './styles/intercalaires.css';
 
 /* Couleurs du thème clair (par défaut) et du thème sombre : valeurs de DESIGN.md, section 2. */
 :root {
@@ -74,6 +75,10 @@
     scroll-behavior: smooth;
     /* Décalage sous l'en-tête collé (60 px) pour les liens du menu */
     scroll-padding-top: 72px;
+    /* Sous 860 px, l'en-tête a une deuxième ligne d'onglets : décalage vérifié par e2e/menu.spec.js */
+    @media (max-width: 860px) {
+      scroll-padding-top: 118px;
+    }
     /* Les bouts de scotch dépassent un peu : on les coupe au bord de l'écran */
     overflow-x: clip;
   }

@@ -76,10 +76,8 @@ test('aucun débordement sur les côtés à 320 px, en clair, en sombre, en fran
   }
 });
 
-test('chaque lien du menu amène à sa section, titre visible sous l’en-tête', async ({
-  page,
-}, testInfo) => {
-  test.skip(testInfo.project.name !== 'pc', 'menu masqué sous 860 px');
+// En ordinateur, les liens de la barre ; en téléphone, les onglets sous la barre (en-tête plus haut).
+test('chaque lien du menu amène à sa section, titre visible sous l’en-tête', async ({ page }) => {
   await page.goto('/');
   const menu = page.getByRole('navigation', { name: /./ });
   const enTete = page.locator('header');

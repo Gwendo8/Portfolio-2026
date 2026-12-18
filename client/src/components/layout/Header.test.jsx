@@ -1,6 +1,6 @@
 import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { renderWithSite } from '../../test/render.jsx';
 import Header from './Header.jsx';
 
@@ -35,5 +35,40 @@ describe('Header', () => {
 
     expect(bouton).toHaveAttribute('aria-pressed', 'true');
     expect(document.documentElement.dataset.theme).toBe('dark');
+  });
+
+  describe('onglet de la section en cours', () => {
+    afterEach(() => {
+      vi.restoreAllMocks();
+      document.body.querySelectorAll('section').forEach((section) => section.remove());
+    });
+
+    it('marque l’onglet de la section lue, et aucun dans l’accueil', () => {
+      // jsdom ne calcule pas la mise en page : « projets » est passée sous la ligne de lecture
+      vi.spyOn(document.documentElement, 'scrollHeight', 'get').mockReturnValue(5000);
+      for (const id of ['projets', 'ia']) {
+        const section = document.createElement('section');
+        section.id = id;
+        document.body.append(section);
+      }
+      vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(
+        function position() {
+          return { top: this.id === 'projets' ? 50 : 900 };
+        },
+      );
+
+      renderWithSite(<Header />);
+
+      expect(screen.getByRole('link', { name: 'Projets' })).toHaveAttribute('aria-current', 'true');
+      expect(screen.getByRole('link', { name: 'Spécialité IA' })).not.toHaveAttribute(
+        'aria-current',
+      );
+    });
+
+    it('ne marque aucun onglet sans section dans la page', () => {
+      renderWithSite(<Header />);
+      const menu = screen.getByRole('navigation', { name: 'Sections' });
+      expect(menu.querySelector('[aria-current]')).toBeNull();
+    });
   });
 });
