@@ -41,7 +41,7 @@ describe('HomePage', () => {
     await userEvent.click(screen.getByRole('button', { name: /passer en anglais/i }));
 
     expect(screen.getByRole('region', { name: 'My projects' })).toBeInTheDocument();
-    expect(screen.getByText(/I build web apps from A/)).toBeInTheDocument();
+    expect(screen.getByText(/coding with my AI agents, and table tennis/)).toBeInTheDocument();
     expect(screen.queryByText('Mes projets')).not.toBeInTheDocument();
   });
 

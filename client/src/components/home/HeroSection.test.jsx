@@ -12,7 +12,9 @@ describe('HeroSection', () => {
     ).toBeInTheDocument();
     expect(screen.getByText('Alternante DevOps chez M‑Energies')).toBeInTheDocument();
     expect(screen.getByText('En mastère au CESI')).toBeInTheDocument();
-    expect(screen.getByText(/Je crée des applis web/)).toBeInTheDocument();
+    expect(
+      screen.getByText(/le code avec mes agents IA, et le tennis de table/),
+    ).toBeInTheDocument();
     expect(screen.getByRole('img', { name: 'Portrait de Gwendoline' })).toHaveAttribute(
       'src',
       '/img/portrait.jpg',

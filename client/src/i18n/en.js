@@ -27,7 +27,7 @@ const en = {
     prenom: 'Gwendoline',
     nom: 'Dardari',
     situation: ['DevOps work-study student at M‑Energies', 'Master’s student at CESI'],
-    accroche: 'I build web apps from A to Z, with a team of AI agents I built myself.',
+    accroche: 'Two sides: coding with my AI agents, and table tennis.',
     voirProjets: 'See my projects',
     contact: 'Contact me',
     portraitAlt: 'Portrait of Gwendoline',

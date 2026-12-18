@@ -28,8 +28,7 @@ const fr = {
     prenom: 'Gwendoline',
     nom: 'Dardari',
     situation: ['Alternante DevOps chez M‑Energies', 'En mastère au CESI'],
-    accroche:
-      'Je crée des applis web de A à Z, avec une équipe d’agents IA que j’ai construite moi‑même.',
+    accroche: 'Deux faces\u00A0: le code avec mes agents IA, et le tennis de table.',
     voirProjets: 'Voir mes projets',
     contact: 'Me contacter',
     portraitAlt: 'Portrait de Gwendoline',
