@@ -14,7 +14,7 @@
       /* Chat de questions préparées, visible partout, sans nouvelle section (choix de
          l'utilisatrice, 2026-12-18). Trois façons de faire la bulle, avec les couleurs de
          DESIGN.md. Chaque forme montre le téléphone (320 px) fermé et ouvert, puis l'ordinateur.
-         Les questions et réponses sont un brouillon, à réécrire par Gwendoline. */
+         Les questions et réponses sont celles validées par Gwendoline (2026-12-18). */
       :root {
         --fond: #e6f2ff;
         --panneau: #ffffff;
@@ -692,8 +692,8 @@
       </div>
       <p class="intro">
         Une bulle visible partout, sans nouvelle section. Chaque forme montre le téléphone à 320 px
-        (fermé, puis ouvert) et l'ordinateur ouvert. Les questions et les réponses sont un
-        <strong>brouillon</strong> : vous les réécrirez. Les petites questions en bas de chaque
+        (fermé, puis ouvert) et l'ordinateur ouvert. Les questions et les réponses sont celles
+        validées par Gwendoline. Les petites questions en bas de chaque
         conversation sont cliquables, pour voir l'effet.
       </p>
 
@@ -1132,27 +1132,23 @@
         bouton.querySelector('.actif').textContent = sombre ? 'sombre' : 'clair';
       });
 
-      // Brouillon des questions et réponses : à réécrire par Gwendoline
+      // Questions et réponses validées par Gwendoline (2026-12-18) ; version anglaise dans
+      // fonctionnalites/chat.md
       const QR = [
+        ['Trois mots pour vous décrire ?', 'Sportive, drôle, et un peu geek sur les bords 🤓'],
         [
-          'Pourquoi le tennis de table ?',
-          "Brouillon : j'y joue en compétition au SAV TT Verdun (1653 points). C'est un sport de réflexes et de tactique, un peu comme le débogage.",
+          'Le ping, depuis quand ?',
+          "J'ai commencé à 7 ans 🏓 Vers 14 ans, j'ai fait une pause de 5 ans, puis j'ai repris.",
         ],
         [
-          'Plutôt comment en équipe ?',
-          "Brouillon : j'aime comprendre le besoin avant de coder, et je pose beaucoup de questions. Le sport m'a appris à encaisser une défaite et à repartir.",
+          'Votre animé préféré, et pourquoi ?',
+          "Naruto ! J'aime vraiment le passé des personnages et ce qu'il fait ressortir : les liens entre eux, surtout l'amitié et la haine entre Naruto et Sasuke 🍥",
         ],
+        ["Une chose qu'on ne devinerait pas sur vous ?", 'Je tricote super bien 🧶'],
+        ['Café ou thé ?', "Ni l'un ni l'autre : chocolat chaud. Encore une enfant 😄"],
         [
-          'Votre animé préféré ?',
-          'Brouillon : Naruto, Death Note, Hunter × Hunter… difficile de choisir.',
-        ],
-        [
-          'Pourquoi les agents IA ?',
-          "Brouillon : je les utilise tous les jours pour coder, et je construis ma propre équipe d'agents (ia-kit).",
-        ],
-        [
-          'Disponible quand ?',
-          'Brouillon : en CDI dès septembre 2027, dans le Grand Est ou au Luxembourg.',
+          "Si vous n'étiez pas développeuse ?",
+          "Architecte d'intérieur, peut-être ! Plus jeune, c'est le métier dont je rêvais : créer de beaux intérieurs 🏡",
         ],
       ];
 
