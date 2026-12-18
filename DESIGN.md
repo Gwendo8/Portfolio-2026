@@ -198,7 +198,7 @@ Références (choix de l'utilisatrice, 2026-12-18) : la fenêtre est l'habillage
 - **Message de début et de fin**, par-dessus la table : fond `--panneau` à 84 %, centré ; titre en Caveat 700 28 px `--menthe-texte`, texte 15 px (hauteur de ligne 1,45, 30 caractères de large au plus), bouton plein (« Servir », « Commencer le match », « Rejouer », « Revanche »).
 - **Son de la balle** : `balle.mp3` (0,45 s) joué par Web Audio à chaque départ de raquette ; votre raquette 6 % plus aiguë.
 - **Ouverture et fermeture** : à l'ouverture, le focus va sur le bouton du message de début ; la balle du chat est cachée tant que le jeu est ouvert ; la page derrière ne défile plus. Échap ou la croix ferment le jeu, la partie s'arrête (records gardés : `mini-jeu-echange`, `mini-jeu-victoires`) et le focus revient sur le bouton qui l'a ouvert. En téléphone, toucher un onglet du menu ferme le jeu.
-- **Accessibilité** : fenêtre modale (`dialog`, `aria-modal`) ; onglets en `tablist` (flèches gauche et droite) ; table au clavier (flèches pour la raquette, Espace ou Entrée pour servir), avec un nom qui explique ces touches ; score annoncé (`aria-live="polite"`) ; Son en `aria-pressed`.
+- **Accessibilité** : fenêtre modale (`dialog`, `aria-modal`) ; onglets en `tablist` (flèches gauche et droite) ; table au clavier (flèches pour la raquette, Espace ou Entrée pour servir), avec un nom qui explique ces touches ; annonces pour lecteur d'écran seulement aux points du match (« Point pour vous. Vous 3, moi 2. ») et aux messages de fin, pas à chaque frappe de l'échange (textes dans `fonctionnalites/mini-jeu.md`) ; Son en `aria-pressed`.
 
 ### États vides
 
