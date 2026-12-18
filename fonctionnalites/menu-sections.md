@@ -1,6 +1,6 @@
 # Menu des sections (en-tête)
 
-Statut : fait, validé en téléphone par l'utilisatrice. En ordinateur, les liens des sections sont dans la barre de l'en-tête ; sous 860 px, ce sont les « intercalaires », une rangée d'onglets de carnet sous la barre (forme A de `design/variantes/menu-telephone.html`, choisie par l'utilisatrice). Répond à la suggestion S-2 de l'audit.
+Statut : fait, validé par l'utilisatrice en téléphone et en ordinateur (2026-12-18). En ordinateur, les liens des sections sont dans la barre de l'en-tête ; sous 860 px, ce sont les « intercalaires », une rangée d'onglets de carnet sous la barre (forme A de `design/variantes/menu-telephone.html`, choisie par l'utilisatrice). Répond à la suggestion S-2 de l'audit.
 
 ## Fichiers
 

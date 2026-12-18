@@ -67,13 +67,13 @@ Fiche : [fonctionnalites/contact.md](fonctionnalites/contact.md)
 
 ### Menu des sections (intercalaires en téléphone)
 
-Statut : fait (2026-12-18), validé en téléphone ; surlignage en ordinateur à vérifier par l'utilisatrice
+Statut : fait (2026-12-18), validé par l'utilisatrice en téléphone et en ordinateur (surlignage en or)
 Fichiers : `client/src/components/layout/MenuSections.jsx`, `client/src/hooks/layout/useSectionActive.js`, `client/src/styles/intercalaires.css`
 Fiche : [fonctionnalites/menu-sections.md](fonctionnalites/menu-sections.md)
 
 ### Audit
 
-Statut : faite (2026-12-17), tout corrigé ; S-1, S-3 et S-4 réglées, menu en téléphone (S-2) en conception (voir la fiche)
+Statut : faite (2026-12-17), tout corrigé ; suggestions réglées, menu en téléphone (S-2) fait (voir la fiche)
 Fichiers : `AUDIT.md`, `e2e/robustesse.spec.js`, `client/index.html`
 Fiche : [fonctionnalites/audit.md](fonctionnalites/audit.md)
 
@@ -116,4 +116,4 @@ Fiche : [fonctionnalites/mise-en-ligne.md](fonctionnalites/mise-en-ligne.md)
 - 2026-12-18 — Cartes des projets centrées en téléphone (colonne unique sous 560 px, `mx-auto` dans `ProjectsSection.jsx`), à la demande de l'utilisatrice, qui a validé l'affichage. Photo de « Hors du code » laissée telle quelle. Lint, 92 tests et build passent.
 - 2026-12-18 — Description du site (Google, aperçu des liens) alignée sur l'accroche « deux faces », validée par l'utilisatrice : `client/index.html` (`description` et `og:description`), `meta.description` de `fr.js` / `en.js`. Lint, 92 tests et build passent.
 
-<!-- ia-kit:synchro arbre=b442d952ae85aab0f4cef4fd95ba6d15c2afd05c projet=6e768b1e48ee245d197a300e20387a1f4f1c3f54 : point de synchro des hooks ia-kit, ne pas modifier -->
+<!-- ia-kit:synchro arbre=82b42e1f70d4119cf1cec9a1b54edaa1df34c43a projet=6d7fac1d9f92307f5ef8a930c75b433dad1adc84 : point de synchro des hooks ia-kit, ne pas modifier -->
