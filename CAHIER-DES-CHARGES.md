@@ -14,7 +14,7 @@ Elle veut un nouveau portfolio, à jour et à son image, pour être prête le jo
 - Être lisible par des recruteurs français et luxembourgeois : **français par défaut, anglais disponible**.
 - Sortir rapidement une **première version simple**, puis l'enrichir petit à petit avec des effets plus ludiques.
 
-Phrase d'accroche (provisoire, à retravailler plus tard) : « Je code des applis, et les agents IA qui m'aident à les coder. »
+Phrase d'accroche (choisie par Gwendoline, 2026-12-18) : « Deux faces : le code avec mes agents IA, et le tennis de table. »
 
 ## 3. Utilisateurs et rôles
 
@@ -131,7 +131,6 @@ Le site n'enregistre rien : tout son contenu est écrit par Gwendoline.
 
 ## 9. Questions ouvertes
 
-- **Phrase d'accroche** : la formule actuelle est provisoire, Gwendoline n'en est pas convaincue. À retravailler en voyant l'ébauche.
 - **Photos de match** : retrouver l'original de la photo au maillot noir (bannière Joola), pour l'utiliser en grand.
 - **Visuels des projets** : captures d'écran de Platine, Mijote, ia-kit et SneakAI à rassembler.
 - **Style visuel** : à définir avec l'agent design, en partant de ce qui plaît (cartes à retourner, univers manga, univers ping).
