@@ -103,8 +103,9 @@
     padding-right: 84px;
   }
   /* La page derrière ne défile plus tant que le chat est ouvert */
-  html.chat-ouvert,
-  html.chat-ouvert body {
+  /* Seulement `html` : avec `overflow: hidden` aussi sur `body`, l'en-tête collé (sticky) quitte l'écran
+     quand la page est défilée, et la case (calée sous lui) sort de l'écran. */
+  html.chat-ouvert {
     overflow: hidden;
   }
 }

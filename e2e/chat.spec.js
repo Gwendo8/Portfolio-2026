@@ -67,3 +67,17 @@ test('en bas de page, la balle ne cache aucun lien ni bouton', async ({ page }) 
   });
   expect(cache).toEqual([]);
 });
+
+test('en téléphone, page défilée : l’en-tête reste visible et la case commence sous lui', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 360, height: 700 });
+  await page.goto('/');
+  await page.evaluate(() => window.scrollTo(0, 2500));
+  await page.getByRole('button', { name: 'Posez-moi une question' }).click();
+  const entete = await page.locator('header').boundingBox();
+  const fenetre = await page.getByRole('dialog').boundingBox();
+  expect(entete.y).toBeGreaterThanOrEqual(0);
+  expect(fenetre.y).toBeGreaterThanOrEqual(entete.y + entete.height - 1);
+  expect(fenetre.y + fenetre.height).toBeLessThanOrEqual(700);
+});
