@@ -77,6 +77,12 @@ Statut : faite (2026-12-17), tout corrigé ; suggestions réglées, menu en tél
 Fichiers : `AUDIT.md`, `e2e/robustesse.spec.js`, `client/index.html`
 Fiche : [fonctionnalites/audit.md](fonctionnalites/audit.md)
 
+### Chat « posez-moi une question »
+
+Statut : design validé (balle de ping, case de manga, `DESIGN.md`) ; textes puis code à faire
+Fichiers : `design/variantes/chat-bulle.html`, `design/inspirations/chat/`
+Fiche : [fonctionnalites/chat.md](fonctionnalites/chat.md)
+
 ### Mise en ligne (Cloudflare Workers, gwendo.fr)
 
 Statut : faite (2026-12-17), en ligne sur https://gwendo.fr
@@ -106,7 +112,6 @@ Fiche : [fonctionnalites/mise-en-ligne.md](fonctionnalites/mise-en-ligne.md)
 
 ## Journal
 
-- 2026-12-17 — Mise en ligne commencée : `client/wrangler.jsonc` ajouté, réglages pour Cloudflare Workers en mode site statique (dossier `dist/`, adresses inconnues renvoyées vers `index.html`). Statut de la mise en ligne : en cours. Workers choisi par l'utilisatrice à la place de Pages.
 - 2026-12-17 — Site en ligne sur https://gwendo.fr (Cloudflare Workers, HTTPS valide). Vérifié par le chef en ligne de commande : en-têtes de `_headers` envoyés, adresse inconnue → page introuvable de React, image d'aperçu, icônes, `robots.txt` et photos servis. Vérifié par l'utilisatrice en téléphone et en ordinateur. Reste : mesure PageSpeed (suggestion de l'audit).
 - 2026-12-17 — Suggestions de l'audit, demandées par l'utilisatrice : PageSpeed lancé par elle (téléphone et ordinateur : performances 99, accessibilité 100, bonnes pratiques 96, SEO 100) ; React Router gardé (S-3) et couple interdit déjà dans `DESIGN.md` (S-4), notés dans `AUDIT.md`. En attente : décision sur S-1 (WebP, gain faible vu le 99), puis menu en téléphone (S-2).
 - 2026-12-17 — Menu en téléphone (S-2), demandé par l'utilisatrice, qui abandonne S-1 (WebP) : recherche sur 3 portfolios réels (`design/inspirations/menu-tel/`), puis 3 formes dans `design/variantes/menu-telephone.html` (A intercalaires, B page de sommaire avec FR/EN et Thème dedans, C balle de service en bas), mesurées sans débordement à 320 et 390 px. Forme A (intercalaires) choisie par l'utilisatrice, décrite dans `DESIGN.md` (en-tête) ; prochaine étape : codage.
@@ -116,5 +121,6 @@ Fiche : [fonctionnalites/mise-en-ligne.md](fonctionnalites/mise-en-ligne.md)
 - 2026-12-18 — Cartes des projets centrées en téléphone (colonne unique sous 560 px, `mx-auto` dans `ProjectsSection.jsx`), à la demande de l'utilisatrice, qui a validé l'affichage. Photo de « Hors du code » laissée telle quelle. Lint, 92 tests et build passent.
 - 2026-12-18 — Description du site (Google, aperçu des liens) alignée sur l'accroche « deux faces », validée par l'utilisatrice : `client/index.html` (`description` et `og:description`), `meta.description` de `fr.js` / `en.js`. Lint, 92 tests et build passent.
 - 2026-12-18 — Idées « Plus tard » du cahier des charges revues par l'utilisatrice : CV, chat, mini-jeu de ping et infrastructure en fausse 3D gardés ; niveau manga, bureau, île 3D et formulaire de contact abandonnés.
+- 2026-12-18 — Chat (1re idée « plus tard », ordre choisi par l'utilisatrice : chat, mini-jeu, infra, CV quand il sera à jour) : bulle visible partout plutôt qu'une section, à sa demande ; recherche d'inspiration et 3 formes de bulle dans `design/variantes/chat-bulle.html`, sans débordement à 320 px.
 
-<!-- ia-kit:synchro arbre=2a49f99cef934ad8e0572656ad822c18a0d88675 projet=671e1359cc2c17ac020cbd68d75a09038f7d09eb : point de synchro des hooks ia-kit, ne pas modifier -->
+<!-- ia-kit:synchro arbre=21556c7f540edf9dd16a2a06fb3f20bd5559abf6 projet=8639dc555c1c5d9be63fa97053fca2f5e1dd4663 : point de synchro des hooks ia-kit, ne pas modifier -->
