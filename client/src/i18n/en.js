@@ -3,7 +3,7 @@ const en = {
   meta: {
     titre: 'Gwendoline Dardari — Web and DevOps developer',
     description:
-      'Gwendoline Dardari’s portfolio: web apps from A to Z, a team of AI agents, career and projects.',
+      'Portfolio of Gwendoline Dardari, web and DevOps developer. Two sides: coding with my AI agents, and table tennis.',
   },
   commun: {
     nouvelOnglet: '(opens in a new tab)',

@@ -4,7 +4,7 @@ const fr = {
   meta: {
     titre: 'Gwendoline Dardari — Développeuse web et DevOps',
     description:
-      'Portfolio de Gwendoline Dardari : applis web de A à Z, équipe d’agents IA, parcours et projets.',
+      'Portfolio de Gwendoline Dardari, développeuse web et DevOps. Deux faces\u00A0: le code avec mes agents IA, et le tennis de table.',
   },
   commun: {
     nouvelOnglet: '(nouvel onglet)',
