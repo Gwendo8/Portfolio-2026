@@ -121,6 +121,8 @@ La page charge 1,7 Mo (avant compression), surtout des JPEG. Exemple : `ping.jpg
 
 Sous 860 px, le menu disparaît (choix de `DESIGN.md`) : sur téléphone, on ne peut que faire défiler la page. C'est acceptable pour une page unique. Un menu repliable reste possible plus tard. Agent : `design` puis `front`, si l'utilisatrice le souhaite.
 
+- **Statut** : fait (2026-12-18), intercalaires sous 860 px (`fonctionnalites/menu-sections.md`) ; S-1 abandonnée par l'utilisatrice (PageSpeed : 99 en performances).
+
 ### S-3 — React Router pour une seule page
 
 React Router ne sert qu'à afficher la page 404. Le garder simplifie l'ajout de pages plus tard (choix du squelette) : à laisser tel quel, sauf si on veut alléger le site.
