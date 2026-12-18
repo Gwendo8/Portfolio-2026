@@ -1,6 +1,6 @@
 # Mini-jeu de ping
 
-Statut : en conception — forme A choisie par l'utilisatrice (2026-12-18), avec deux onglets ; 3 habillages de la fenêtre à comparer.
+Statut : en conception — forme A à deux onglets, habillage « La table » choisi par l'utilisatrice (2026-12-18) ; vitesse et bruit de la balle à faire valider en jouant.
 
 Idée « plus tard » du cahier des charges, deuxième dans l'ordre choisi par l'utilisatrice (chat, mini-jeu, infra, CV).
 
@@ -8,7 +8,9 @@ Idée « plus tard » du cahier des charges, deuxième dans l'ordre choisi par l
 
 - **Forme A** (choix de l'utilisatrice, 2026-12-18) : table vue de dessus, raquette qui suit le doigt ou la souris (flèches au clavier), dans une fenêtre ouverte par-dessus le site depuis un bouton « Prenez la raquette » ; plein écran sous l'en-tête en téléphone, case au centre en ordinateur. Les formes B (vue de côté) et C (jongles) sont écartées : leur dessin ne lui plaît pas.
 - **Deux onglets dans la même fenêtre** (idée de l'utilisatrice) : « Échange » (sans fin, on compte les échanges, record gardé) et « Match » (premier à 5 points contre moi). Changer d'onglet remet la table à zéro.
-- **Difficulté adoucie** (A devenait dur trop vite) : la balle accélère de 2,5 % par échange (au lieu de 4,5 %), avec une vitesse maximale ; je renvoie d'abord vers le milieu, puis de plus en plus large.
+- **Habillage « La table »** (choix de l'utilisatrice, 2026-12-18) : onglets en intercalaires, score sur une ligne. « Le marqueur de club » et « L'impact » sont écartés.
+- **Vitesse** (retours de l'utilisatrice, 2026-12-18 : A devenait dur trop vite, puis le début était trop long et trop lent) : départ à 0,8 hauteur de table par seconde, +1,5 % à chaque frappe, plafond à 1,25 (réglages `VITESSE` du script) ; à l'échange, je renvoie d'abord vers le milieu, puis de plus en plus large. Mêmes réglages au match, dont la difficulté convient à l'utilisatrice.
+- **Bruit de la balle** (demande de l'utilisatrice) : un « toc » court chaque fois que la balle part d'une raquette (frappes et services, la vôtre un peu plus aiguë), fabriqué dans le navigateur (Web Audio), sans fichier son.
 - **Match** : ma raquette court à vitesse limitée vers l'endroit où je crois que la balle arrive, avec une erreur qui grandit avec la vitesse et quand on frappe du bord de la raquette : je peux donc rater. Service alterné tous les 2 points ; c'est à vous de servir (toucher, clic ou Espace, ou service tout seul après 2,5 s).
 
 ## Fichiers
