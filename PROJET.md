@@ -67,7 +67,7 @@ Fiche : [fonctionnalites/contact.md](fonctionnalites/contact.md)
 
 ### Menu des sections (intercalaires en téléphone)
 
-Statut : fait (2026-12-18), à vérifier par l'utilisatrice en téléphone et en ordinateur
+Statut : fait (2026-12-18), validé en téléphone ; surlignage en ordinateur à vérifier par l'utilisatrice
 Fichiers : `client/src/components/layout/MenuSections.jsx`, `client/src/hooks/layout/useSectionActive.js`, `client/src/styles/intercalaires.css`
 Fiche : [fonctionnalites/menu-sections.md](fonctionnalites/menu-sections.md)
 
@@ -105,7 +105,6 @@ Fiche : [fonctionnalites/mise-en-ligne.md](fonctionnalites/mise-en-ligne.md)
 
 ## Journal
 
-- 2026-12-17 — Carte de joueuse (accueil) et « Hors du code » (photo `ping-3`, inventaire en images) codés par l'agent `front` ; lint, tests (83) et build relancés par le chef, vérifié par lui en 1280 px (clair, FR) et 320 px (sombre, EN), sans débordement. Validés par l'utilisatrice avec les textes EN (« ready position », « Inventory », « anime » / « game », « Table tennis »). La carte dorée garde ses couleurs en sombre. Pour l'audit : favicon manquant, contraste du texte blanc des cases d'inventaire à mesurer. Prochaine étape : audit, puis mise en ligne.
 - 2026-12-17 — Audit complet fait par le chef (méthode de l'agent `auditeur`, même modèle) → `AUDIT.md`. Lint, 83 tests, build, `npm audit` (0 faille) et 12 parcours e2e (sur la version construite) passent ; axe et parcours clavier en 1440 et 320 px, clair/sombre, FR/EN. 0 critique, 3 importants, 6 mineurs, 4 suggestions. En attente : choix des corrections par l'utilisatrice et des parcours e2e à ajouter.
 - 2026-12-17 — `AUDIT.md` ajouté au suivi de Git ; contenu conforme à la section « Audit » (0 critique, 3 importants, 6 mineurs, 4 suggestions, tous « à corriger »). Statuts inchangés : audit en cours, corrections toujours à choisir par l'utilisatrice.
 - 2026-12-17 — Corrections de l'audit, toutes demandées par l'utilisatrice : aperçu du lien, icône (balle orange), noms accessibles des cartes et du bouton FR/EN, Zod retiré, couleurs fixes en variables, `_headers` (agent `front`, Sonnet, relu par le chef) ; e2e sur la version construite et 5 parcours ajoutés, carte de `PROJET.md` complétée, `DESIGN.md` mis à jour (carte de joueuse, inventaire, contact, balles, couleurs fixes, couple interdit ; thème clair par défaut corrigé) par le chef. Lint, 83 tests, build et 21 e2e passent. Prochaine étape : mise en ligne sur Cloudflare Pages.
@@ -115,5 +114,6 @@ Fiche : [fonctionnalites/mise-en-ligne.md](fonctionnalites/mise-en-ligne.md)
 - 2026-12-17 — Suggestions de l'audit, demandées par l'utilisatrice : PageSpeed lancé par elle (téléphone et ordinateur : performances 99, accessibilité 100, bonnes pratiques 96, SEO 100) ; React Router gardé (S-3) et couple interdit déjà dans `DESIGN.md` (S-4), notés dans `AUDIT.md`. En attente : décision sur S-1 (WebP, gain faible vu le 99), puis menu en téléphone (S-2).
 - 2026-12-17 — Menu en téléphone (S-2), demandé par l'utilisatrice, qui abandonne S-1 (WebP) : recherche sur 3 portfolios réels (`design/inspirations/menu-tel/`), puis 3 formes dans `design/variantes/menu-telephone.html` (A intercalaires, B page de sommaire avec FR/EN et Thème dedans, C balle de service en bas), mesurées sans débordement à 320 et 390 px. Forme A (intercalaires) choisie par l'utilisatrice, décrite dans `DESIGN.md` (en-tête) ; prochaine étape : codage.
 - 2026-12-18 — Menu en téléphone codé par le chef (méthode de l'agent `front`, travail court) : intercalaires sous 860 px, onglet de la section en cours en or, ancres décalées sous l'en-tête. Lint, 92 tests, build et 24 parcours e2e passent (le parcours « chaque lien amène à sa section » tourne aussi en téléphone). À vérifier par l'utilisatrice.
+- 2026-12-18 — Menu en téléphone validé par l'utilisatrice ; à sa demande, la section en cours est aussi surlignée en or dans la barre en ordinateur (`DESIGN.md`, `intercalaires.css`, e2e). Lint, 92 tests et 25 e2e passent. Phrase d'accroche « deux faces » (code avec les agents IA et tennis de table) en discussion.
 
-<!-- ia-kit:synchro arbre=3f5027180f200bd33704cb008716f1d87063a84b projet=f2d6696c6f21f8ea0a2665ce39f10cfdae5e3fc7 : point de synchro des hooks ia-kit, ne pas modifier -->
+<!-- ia-kit:synchro arbre=04610e775232f7867dbd04e74afbb672c52a8bb3 projet=cea764fd75bfa11779e048805dd6edebb1543371 : point de synchro des hooks ia-kit, ne pas modifier -->

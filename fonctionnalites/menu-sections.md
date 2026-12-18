@@ -1,6 +1,6 @@
 # Menu des sections (en-tête)
 
-Statut : fait. En ordinateur, les liens des sections sont dans la barre de l'en-tête ; sous 860 px, ce sont les « intercalaires », une rangée d'onglets de carnet sous la barre (forme A de `design/variantes/menu-telephone.html`, choisie par l'utilisatrice). Répond à la suggestion S-2 de l'audit.
+Statut : fait, validé en téléphone par l'utilisatrice. En ordinateur, les liens des sections sont dans la barre de l'en-tête ; sous 860 px, ce sont les « intercalaires », une rangée d'onglets de carnet sous la barre (forme A de `design/variantes/menu-telephone.html`, choisie par l'utilisatrice). Répond à la suggestion S-2 de l'audit.
 
 ## Fichiers
 
@@ -14,5 +14,5 @@ Statut : fait. En ordinateur, les liens des sections sont dans la barre de l'en-
 
 ## Décisions
 
-- En ordinateur, l'onglet actif n'a pas d'apparence propre (DESIGN.md inchangé à cette largeur), mais `aria-current` est posé pour les lecteurs d'écran.
+- En ordinateur aussi, le lien de la section en cours est surligné en or (demande de l'utilisatrice), comme l'onglet actif en téléphone.
 - Toucher un onglet fait défiler en douceur (`scroll-behavior: smooth` existant).
