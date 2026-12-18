@@ -1,6 +1,6 @@
 # Mini-jeu de ping
 
-Statut : en conception — forme A à deux onglets, habillage « La table », bouton Son, bruit de la balle et vitesse validés par l'utilisatrice (2026-12-18) ; places du bouton et balle du chat décidées (2026-12-18) ; bouton « Prenez la raquette » choisi (forme 2, « à la raquette ») ; jeu décrit dans `DESIGN.md` (« Mini-jeu de ping ») ; prochaine étape : textes FR et EN, puis code (agent `front`).
+Statut : design validé et décrit dans `DESIGN.md` (« Mini-jeu de ping ») ; textes FR et EN validés par l'utilisatrice (2026-12-18) ; prochaine étape : le code (agent `front`).
 
 Idée « plus tard » du cahier des charges, deuxième dans l'ordre choisi par l'utilisatrice (chat, mini-jeu, infra, CV).
 
@@ -16,6 +16,38 @@ Idée « plus tard » du cahier des charges, deuxième dans l'ordre choisi par l
 - **Bouton « à la raquette »** (choix de l'utilisatrice, 2026-12-18, forme 2 de `design/variantes/mini-jeu-bouton.html`) : bouton « trait » du site (fond blanc) avec une petite raquette rouge dessinée en CSS devant le texte ; survol or (menthe sur la carte, déjà or). Sur la carte : toute la largeur, en petit (14 px, environ 32 px de haut). Le bouton plein et l'étiquette scotchée sont écartés. Photo de la carte moins haute : 2/1 en téléphone (au lieu de 3/2), 110 px au plus bas en ordinateur (au lieu de 150).
 - **Balle du chat cachée pendant le jeu** (choix de l'utilisatrice, 2026-12-18) : tant que la fenêtre du jeu est ouverte, la balle du chat n'est pas affichée.
 - **Match** : ma raquette court à vitesse limitée vers l'endroit où je crois que la balle arrive, avec une erreur qui grandit avec la vitesse et quand on frappe du bord de la raquette : je peux donc rater. Service alterné tous les 2 points ; c'est à vous de servir (toucher, clic ou Espace, ou service tout seul après 2,5 s).
+
+## Textes FR et EN
+
+Validés par l'utilisatrice (2026-12-18). À ranger dans `fr.js` / `en.js` (clé `miniJeu`), jamais en dur dans un composant.
+
+| Où | Français | Anglais |
+|---|---|---|
+| Bouton d'ouverture et titre de la fenêtre | Prenez la raquette | Grab a paddle |
+| Bouton Son | Son | Sound |
+| Croix (nom accessible) | Fermer le jeu | Close the game |
+| Rangée d'onglets (nom accessible) | Choisir le jeu | Choose a game |
+| Onglets | Échange · Match | Rally · Match |
+| Score de l'échange | Échanges · Record | Hits · Best |
+| Score du match | Vous · Moi · premier à 5 | You · Me · first to 5 |
+| Début de l'échange, titre | Tenez l’échange | Keep the rally going |
+| Début, texte en téléphone | Glissez le doigt pour renvoyer la balle. Je renvoie toujours ; ça accélère doucement. | Slide your finger to return the ball. I always send it back, and it slowly speeds up. |
+| Début, texte en ordinateur | Bougez la souris pour renvoyer la balle. Je renvoie toujours ; ça accélère doucement. | Move your mouse to return the ball. I always send it back, and it slowly speeds up. |
+| Bouton de l'échange | Servir | Serve |
+| Début du match, titre | Premier à 5 points | First to 5 points |
+| Début du match, texte | Je peux rater : visez avec le bord de la raquette pour me faire courir. | I can miss: hit with the edge of your paddle to make me run. |
+| Bouton du match | Commencer le match | Start the match |
+| Sur la table, au service (téléphone / ordinateur) | À vous de servir : touchez / À vous de servir : cliquez | Your serve: tap / Your serve: click |
+| Sur la table, après un point | Point pour vous · Point pour moi | Your point · My point |
+| Fin du match, vous gagnez | titre « Vous m’avez battue ! », texte « {vous} à {moi}. Victoires contre moi : {n}. », bouton « Rejouer » | « You beat me! », « {you}–{me}. Wins against me: {n}. », « Play again » |
+| Fin du match, je gagne | titre « Je gagne {moi} à {vous} », texte « Visez les coins, avec le bord de la raquette. », bouton « Revanche » | « I win {me}–{you} », « Aim for the corners, with the edge of your paddle. », « Rematch » |
+| Fin de l'échange, titre | moins de 5 : « Échauffement terminé » ; 5 à 14 : « Joli bras ! » ; 15 et plus : « Vous avez votre place au club » | « Warm-up over » ; « Nice touch! » ; « You’ve earned a spot at the club » |
+| Fin de l'échange, texte | « {n} échange. » (0 ou 1) / « {n} échanges. » ; avec un nouveau record : « …, nouveau record. » | « {n} hit. » (1) / « {n} hits. » (0 et plus de 1) ; « …, new best. » |
+| Table (nom accessible) | Table de ping vue de dessus. Flèches gauche et droite pour bouger la raquette, Espace ou Entrée pour servir. | Table tennis table seen from above. Left and right arrows move your paddle; Space or Enter to serve. |
+| Annonce pour lecteur d'écran, après un point du match | Point pour vous. Vous 3, moi 2. / Point pour moi. Vous 2, moi 3. | Your point. You 3, me 2. / My point. You 2, me 3. |
+
+- **« Paddle »** plutôt que « bat » (compris partout, pas de confusion avec la chauve-souris) ; **« Hits »** pour le compteur (il avance à chaque renvoi), l'onglet reste « Rally ».
+- **Annonces pour lecteur d'écran** (choix de l'utilisatrice, 2026-12-18) : seulement les points du match (phrase ci-dessus) et les messages de fin. La ligne du score n'est pas lue à chaque changement : à l'échange, elle parlerait à chaque frappe.
 
 ## Fichiers
 

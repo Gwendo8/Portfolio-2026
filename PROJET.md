@@ -85,7 +85,7 @@ Fiche : [fonctionnalites/chat.md](fonctionnalites/chat.md)
 
 ### Mini-jeu de ping
 
-Statut : design validé et décrit dans DESIGN.md (2026-12-18) ; reste les textes FR et EN, puis le code (agent `front`)
+Statut : design validé et décrit dans DESIGN.md, textes FR et EN validés (2026-12-18) ; reste le code (agent `front`)
 Fichiers : `DESIGN.md` (« Mini-jeu de ping »), `design/variantes/mini-jeu-onglets.html`, `design/variantes/mini-jeu-bouton.html`, `design/inspirations/jeu/sources.md`
 Fiche : [fonctionnalites/mini-jeu.md](fonctionnalites/mini-jeu.md)
 
@@ -118,7 +118,6 @@ Fiche : [fonctionnalites/mise-en-ligne.md](fonctionnalites/mise-en-ligne.md)
 
 ## Journal
 
-- 2026-12-18 — Questions et réponses du chat écrites avec l'utilisatrice et validées (6 questions pour faire connaissance, FR et EN, dans `fonctionnalites/chat.md`) ; brouillon de `chat-bulle.html` remplacé. Prochaine étape : coder le chat.
 - 2026-12-18 — Plan du chat de l'agent `front` validé par l'utilisatrice (mot d'accueil 5 s, « × » sur la balle ouverte, case non modale en ordinateur, onglet du menu qui ferme le chat en téléphone) et reporté dans `DESIGN.md`.
 - 2026-12-18 — Chat codé par l'agent `front` : balle fixe dans `Layout`, case de manga, 6 questions, « elle écrit » 0,8 s, mot d'accueil 5 s ; réservation de place en bas de la case en téléphone pour la balle posée dessus. Lint, 111 tests, build et 31 e2e passent ; reste à regarder par l'utilisatrice.
 - 2026-12-18 — Chat retouché à la demande de l'utilisatrice : case d'ordinateur agrandie (440 × 600, validée), bouton « Fermer » retiré (doublon de la balle « × »), mention devenue « Réponses écrites par moi, à l'avance. » (FR et EN).
@@ -128,5 +127,6 @@ Fiche : [fonctionnalites/mise-en-ligne.md](fonctionnalites/mise-en-ligne.md)
 - 2026-12-18 — Mini-jeu : forme A choisie par l'utilisatrice (B et C écartées), avec deux onglets dans la même fenêtre (son idée) : « Échange » adouci et « Match » premier à 5 points. 3 habillages jouables dans `design/variantes/mini-jeu-onglets.html` (la table, le marqueur de club, l'impact manga) ; à choisir.
 - 2026-12-18 — Mini-jeu : places du bouton « Prenez la raquette » et balle du chat cachée pendant le jeu notées (choix de l'utilisatrice) ; 3 formes du bouton dans `design/variantes/mini-jeu-bouton.html`, à choisir avant d'écrire `DESIGN.md`.
 - 2026-12-18 — Mini-jeu : bouton « à la raquette » choisi par l'utilisatrice (toute la largeur de la carte, moins haut) ; fenêtre, bouton et comportement décrits dans `DESIGN.md`. Prochaine étape : textes FR et EN, puis code.
+- 2026-12-18 — Mini-jeu : textes FR et EN validés par l'utilisatrice et notés dans la fiche (« Grab a paddle », compteur « Hits », annonces au lecteur d'écran seulement aux points du match et en fin de partie). Prochaine étape : code par l'agent `front`.
 
-<!-- ia-kit:synchro arbre=34d1103fdb806f4f4528edfc983abe8b09a63a75 projet=c92403e8a63819c2867a727948af9f07ed7d610f : point de synchro des hooks ia-kit, ne pas modifier -->
+<!-- ia-kit:synchro arbre=be3742aa6328634904b2eed2deeb1800e8fd4444 projet=f8d13118ec43caddfee54d64a42d25e6bc70923a : point de synchro des hooks ia-kit, ne pas modifier -->
