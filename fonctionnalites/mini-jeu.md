@@ -1,6 +1,6 @@
 # Mini-jeu de ping
 
-Statut : en conception — forme A à deux onglets, habillage « La table » choisi par l'utilisatrice (2026-12-18) ; vraie frappe enregistrée, 4 extraits à comparer ; vitesse à faire valider en jouant.
+Statut : en conception — forme A à deux onglets, habillage « La table » choisi par l'utilisatrice (2026-12-18) ; bruit de la balle choisi (vraie frappe enregistrée) ; vitesse à faire valider en jouant.
 
 Idée « plus tard » du cahier des charges, deuxième dans l'ordre choisi par l'utilisatrice (chat, mini-jeu, infra, CV).
 
@@ -10,14 +10,14 @@ Idée « plus tard » du cahier des charges, deuxième dans l'ordre choisi par l
 - **Deux onglets dans la même fenêtre** (idée de l'utilisatrice) : « Échange » (sans fin, on compte les échanges, record gardé) et « Match » (premier à 5 points contre moi). Changer d'onglet remet la table à zéro.
 - **Habillage « La table »** (choix de l'utilisatrice, 2026-12-18) : onglets en intercalaires, score sur une ligne. « Le marqueur de club » et « L'impact » sont écartés.
 - **Vitesse** (retours de l'utilisatrice, 2026-12-18 : A devenait dur trop vite, puis le début était trop long et trop lent) : départ à 0,8 hauteur de table par seconde, +1,5 % à chaque frappe, plafond à 1,25 (réglages `VITESSE` du script) ; à l'échange, je renvoie d'abord vers le milieu, puis de plus en plus large. Mêmes réglages au match, dont la difficulté convient à l'utilisatrice.
-- **Bruit de la balle** (choix de l'utilisatrice, 2026-12-18) : une vraie frappe enregistrée, tirée de la vidéo YouTube « Table Tennis Sound Effect » (chaîne « Sound Effects », `x9BNz7M3A5g`) ; licence non indiquée, l'utilisatrice assure qu'on peut l'utiliser. Un « toc » chaque fois que la balle part d'une raquette (frappes et services), joué par Web Audio ; votre raquette est lue 6 % plus vite (un peu plus aiguë). Frappe n° 1 choisie parmi 4, mais jugée trop sèche et trop courte : 4 retouches à comparer dans `design/variantes/sons/` (sec 0,2 s, long 0,45 s, écho de salle 0,66 s, rond et plus grave avec écho 0,66 s ; 3 à 9 Ko) ; choix en attente. La frappe d'origine s'éteint d'elle-même en 0,25 s : seul l'écho l'allonge vraiment. Le son fabriqué dans le navigateur est abandonné : il ne ressemblait pas à une balle de ping.
+- **Bruit de la balle** (choix de l'utilisatrice, 2026-12-18) : une vraie frappe enregistrée, tirée de la vidéo YouTube « Table Tennis Sound Effect » (chaîne « Sound Effects », `x9BNz7M3A5g`) ; licence non indiquée, l'utilisatrice assure qu'on peut l'utiliser. Un « toc » chaque fois que la balle part d'une raquette (frappes et services), joué par Web Audio ; votre raquette est lue 6 % plus vite (un peu plus aiguë). Retenue par l'utilisatrice (2026-12-18) : la frappe n° 1 de la vidéo, coupée longue (0,45 s, 6 Ko, `design/variantes/sons/balle.mp3`), sans écho ; la version de 0,2 s était trop sèche et trop courte.
 - **Bouton « Son »** (accord de l'utilisatrice, 2026-12-18) : dans l'en-tête de la fenêtre, entre le titre et la croix ; son **coupé par défaut** (mot « Son » barré), activé = fond or ; choix gardé dans le navigateur (`localStorage`, clé `mini-jeu-son`).
 - **Match** : ma raquette court à vitesse limitée vers l'endroit où je crois que la balle arrive, avec une erreur qui grandit avec la vitesse et quand on frappe du bord de la raquette : je peux donc rater. Service alterné tous les 2 points ; c'est à vous de servir (toucher, clic ou Espace, ou service tout seul après 2,5 s).
 
 ## Fichiers
 
 - `design/variantes/mini-jeu-onglets.html` : la fenêtre à onglets en 3 habillages jouables (canvas), chacun en téléphone (320 px) et en ordinateur, avec bouton de thème. Records dans le navigateur (`localStorage`, clés `mini-jeu-echange` et `mini-jeu-victoires`).
-- `design/variantes/sons/balle-1*.mp3` : la frappe choisie et ses 3 retouches (long, écho, rond), aussi intégrées dans la page d'essai (sinon une page ouverte en `file://` ne peut pas les charger).
+- `design/variantes/sons/balle.mp3` : le bruit de la balle retenu, aussi intégré dans la page d'essai (sinon une page ouverte en `file://` ne peut pas le charger).
 - `design/variantes/mini-jeu.html` : les 3 formes de départ (A, B, C), gardées pour mémoire.
 - `design/inspirations/jeu/sources.md` : recherche d'inspiration.
 
