@@ -292,6 +292,36 @@
         font-weight: 800;
         line-height: 1.15;
       }
+      .jeu .haut h3 {
+        flex: 1;
+        min-width: 0;
+      }
+      /* Bouton « Son » : coupé par défaut, mot barré ; activé, fond or */
+      .jeu .son {
+        flex: none;
+        height: 32px;
+        padding: 0 11px;
+        border-radius: 999px;
+        border: 2px solid var(--encre);
+        background: var(--panneau);
+        color: var(--encre);
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .jeu .son[aria-pressed='false'] {
+        text-decoration: line-through;
+        text-decoration-thickness: 2px;
+      }
+      .jeu .son[aria-pressed='true'] {
+        background: var(--or);
+        color: var(--sur-or);
+      }
+      .h-club .son {
+        background: var(--sol);
+        color: #fff;
+        border-color: #fff;
+      }
       .jeu .fermer {
         width: 36px;
         height: 36px;
@@ -603,7 +633,8 @@
       <p class="intro">
         Difficulté corrigée partout : la balle part plus vite qu'avant, puis accélère doucement (1,5 % par frappe,
         au lieu de 4,5 %), jusqu'à une vitesse maximale ; je renvoie d'abord vers le milieu de la table avant
-        d'élargir peu à peu. Un petit « toc » sonne à chaque fois que la balle part d'une raquette.
+        d'élargir peu à peu. Un petit « toc » sonne à chaque fois que la balle part d'une raquette, si le bouton « Son » de la fenêtre
+        est activé (coupé par défaut).
       </p>
 
       <section class="forme" aria-labelledby="titre-1">
@@ -668,41 +699,64 @@
       // Vitesse de la balle, en hauteur de table par seconde : départ, hausse à chaque frappe, plafond
       const VITESSE = { depart: 0.8, hausse: 1.015, max: 1.25 };
 
-      // Bruit de la balle qui part de la raquette, fabriqué dans le navigateur (aucun fichier son) :
-      // un claquement très court, un peu plus aigu pour votre raquette que pour la mienne.
-      // Le navigateur n'autorise le son qu'après un geste (clic sur « Servir ») : c'est le cas ici.
+      // Bruit de la balle qui part de la raquette, fabriqué dans le navigateur (aucun fichier son).
+      // Deux couches très courtes, sans glissement de note (qui sonnait comme un « bip ») :
+      // le claquement sec de la balle creuse (bruit filtré, 15 ms) et le « tok » du bois de la raquette
+      // (note grave qui s'éteint en 40 ms). Votre raquette sonne un peu plus aigu que la mienne.
+      // Coupé par défaut ; le bouton « Son » de la fenêtre l'active (choix gardé dans le navigateur).
+      const CLE_SON = 'mini-jeu-son';
       let audio;
-      function toc(aigu) {
+      function toc(vous) {
+        if (localStorage.getItem(CLE_SON) !== '1') return;
         try {
           audio ??= new (window.AudioContext || window.webkitAudioContext)();
           if (audio.state === 'suspended') audio.resume();
           const t = audio.currentTime;
-          const bruit = audio.createBuffer(1, Math.round(audio.sampleRate * 0.02), audio.sampleRate);
+          const sortie = audio.createGain();
+          sortie.gain.value = 0.5;
+          sortie.connect(audio.destination);
+
+          const bruit = audio.createBuffer(1, Math.round(audio.sampleRate * 0.015), audio.sampleRate);
           const d = bruit.getChannelData(0);
-          for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / d.length) ** 3;
+          for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.exp((-i / d.length) * 6);
           const claque = audio.createBufferSource();
           claque.buffer = bruit;
           const filtre = audio.createBiquadFilter();
           filtre.type = 'bandpass';
-          filtre.frequency.value = aigu ? 3200 : 2600;
-          filtre.Q.value = 2.5;
-          const osc = audio.createOscillator();
-          osc.frequency.setValueAtTime(aigu ? 1250 : 1050, t);
-          osc.frequency.exponentialRampToValueAtTime(600, t + 0.05);
-          const volume = audio.createGain();
-          volume.gain.setValueAtTime(0.0001, t);
-          volume.gain.exponentialRampToValueAtTime(0.3, t + 0.002);
-          volume.gain.exponentialRampToValueAtTime(0.0001, t + 0.06);
-          claque.connect(filtre).connect(volume);
-          osc.connect(volume);
-          volume.connect(audio.destination);
+          filtre.frequency.value = vous ? 2600 : 2300;
+          filtre.Q.value = 1.2;
+          claque.connect(filtre).connect(sortie);
+
+          const bois = audio.createOscillator();
+          bois.type = 'triangle';
+          bois.frequency.value = vous ? 540 : 480;
+          const corps = audio.createGain();
+          corps.gain.setValueAtTime(0.0001, t);
+          corps.gain.exponentialRampToValueAtTime(0.6, t + 0.001);
+          corps.gain.exponentialRampToValueAtTime(0.0001, t + 0.04);
+          bois.connect(corps).connect(sortie);
+
           claque.start(t);
-          osc.start(t);
-          osc.stop(t + 0.07);
+          bois.start(t);
+          bois.stop(t + 0.05);
         } catch {
           // Pas de son possible : le jeu continue en silence
         }
       }
+
+      // Bouton « Son » : un seul réglage pour toutes les fenêtres de la page
+      function majBoutonsSon() {
+        const actif = localStorage.getItem(CLE_SON) === '1';
+        document.querySelectorAll('.son').forEach((b) => b.setAttribute('aria-pressed', actif));
+      }
+      document.addEventListener('click', (e) => {
+        const b = e.target.closest('.son');
+        if (!b) return;
+        const actif = localStorage.getItem(CLE_SON) !== '1';
+        localStorage.setItem(CLE_SON, actif ? '1' : '0');
+        majBoutonsSon();
+        if (actif) toc(true);
+      });
 
       const moinsAnimer = matchMedia('(prefers-reduced-motion: reduce)');
       const borne = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -750,6 +804,7 @@
         el.innerHTML = `
           <div class="haut">
             <h3 id="${id}-titre">${TEXTES.titre}${sousTitre}</h3>
+            <button class="son" type="button" aria-pressed="false">Son</button>
             <button class="fermer" type="button" aria-label="Fermer le jeu">×</button>
           </div>
           <div class="onglets" role="tablist" aria-label="Choisir le jeu">${onglet('echange', true)}${onglet('match', false)}</div>
@@ -1254,6 +1309,7 @@
             new Ping(el, zone.dataset.habillage, format);
           }
         });
+        majBoutonsSon();
       });
     </script>
   </body>
