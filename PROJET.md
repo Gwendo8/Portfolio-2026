@@ -129,4 +129,6 @@ Fiche : [fonctionnalites/mise-en-ligne.md](fonctionnalites/mise-en-ligne.md)
 - 2026-12-18 — Mini-jeu : textes FR et EN validés par l'utilisatrice et notés dans la fiche (« Grab a paddle », compteur « Hits », annonces au lecteur d'écran seulement aux points du match et en fin de partie). Prochaine étape : code par l'agent `front`.
 - 2026-12-18 — Mini-jeu codé par l'agent `front` : moteur canvas hors de React (`utils/ping/`), fenêtre modale partagée par les deux boutons, balle du chat cachée, textes FR/EN, 166 tests et 39 e2e au vert. Correction au passage : blocage de la page en téléphone (chat et jeu) qui faisait sortir l'en-tête de l'écran quand la page était défilée. Reste à regarder par l'utilisatrice.
 
-<!-- ia-kit:synchro arbre=b453e1021722724cb64e10f0d1a35b9e7327928d projet=dd8c775604ddb40b85b3827410d718d28fa6b490 : point de synchro des hooks ia-kit, ne pas modifier -->
+faudra mettre a jour par rapport a mon dernier commit claude, la ta pas pu le faire car t'avais plus de token
+
+<!-- ia-kit:synchro arbre=56c509c555945893140006c41da6c0c68cb5e07c projet=ded1b3367a43a8628a507fa38205b325441a3971 : point de synchro des hooks ia-kit, ne pas modifier -->

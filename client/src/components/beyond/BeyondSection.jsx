@@ -25,7 +25,7 @@ export default function BeyondSection() {
           </figcaption>
         </figure>
 
-        <div className="relative flex flex-col gap-4 rounded-[14px] border-3 border-encre bg-panneau p-[clamp(20px,4vw,34px)] shadow-[0_6px_0_var(--encre)]">
+        <div className="relative flex flex-col gap-3 rounded-[14px] border-3 border-encre bg-panneau p-[clamp(20px,4vw,34px)] shadow-[0_6px_0_var(--encre)]">
           <p
             aria-hidden="true"
             className="absolute -top-5 right-4 m-0 rotate-[9deg] rounded-lg border-3 border-menthe-texte bg-panneau px-2.5 py-1 text-center text-[15px] leading-[1.2] font-extrabold text-menthe-texte"
@@ -38,7 +38,7 @@ export default function BeyondSection() {
             {hors.note}
           </p>
           <h3 className="m-0 text-[26px] leading-[1.2] font-bold text-encre">{hors.titre}</h3>
-          <dl className="m-0 flex flex-col gap-4">
+          <dl className="m-0 flex flex-col gap-2.5">
             <StatBox libelle={hors.points}>{POINTS}</StatBox>
             <StatBox libelle={hors.classement}>
               {CLASSEMENT}

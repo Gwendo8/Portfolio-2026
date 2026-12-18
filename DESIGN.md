@@ -156,9 +156,9 @@ Piste centrale en pointillés `--menthe-texte` (3 px, tirets de 10 px), une past
 
 ### Panneau « quêtes annexes » (hors du code)
 
-Bordure 3 px, rayon 14 px, ombre dure de 6 px en bas. Chiffres dans des blocs `--emplacement` (rayon 12 px), pastilles à bordure 2 px, tampon penché à 9° en haut à droite (« Saison 2026 »).
+Bordure 3 px, rayon 14 px, ombre dure de 6 px en bas. Blocs espacés de 12 px. Chiffres dans des blocs `--emplacement` (rayon 12 px, marges 8 × 18 px, 10 px entre deux), pastilles à bordure 2 px, tampon penché à 9° en haut à droite (« Saison 2026 »).
 
-**Inventaire en images** : 8 cases (4 animés, 4 jeux), 4 colonnes dès 1021 px, 2 en dessous. Chaque case : bordure 2 px `--encre`, rayon 10 px, visuel en fond (décoratif, en CSS) sous le voile sombre, nom en blanc gras 14–15 px avec ombre portée, étiquette en haut à gauche (« animé » sur `--menthe`, « jeu » sur `--or`, 11 px majuscules). Compteur « 8 / 8 » à droite du titre.
+**Inventaire en images** : 8 cases (4 animés, 4 jeux), 4 colonnes dès 1021 px, 2 en dessous. Chaque case (84 px de haut au moins) : bordure 2 px `--encre`, rayon 10 px, visuel en fond (décoratif, en CSS) sous le voile sombre, nom en blanc gras 14–15 px avec ombre portée, étiquette en haut à gauche (« animé » sur `--menthe`, « jeu » sur `--or`, 11 px majuscules). Compteur « 8 / 8 » à droite du titre.
 
 ### Contact
 
@@ -183,7 +183,7 @@ Référence : mélange retenu en haut de `design/variantes/chat-bulle.html` (cho
 Références (choix de l'utilisatrice, 2026-12-18) : la fenêtre est l'habillage « 1. La table » de `design/variantes/mini-jeu-onglets.html`, le bouton est la forme 2 de `design/variantes/mini-jeu-bouton.html`. Les règles du jeu (vitesses, renvois, match) sont dans `fonctionnalites/mini-jeu.md` et dans le script de la page d'essai, à reprendre tel quel.
 
 - **Bouton d'ouverture, à deux places** : bouton « trait » (fond `--panneau`, texte `--encre`, bordure 2 px, rayon 10 px), avec devant le texte une petite raquette dessinée en CSS : rond `#e63946` de 22 px, bordure 2 px, manche `--encre` de 6 × 11 px, le tout penché à −35°, 12 px avant le texte. Survol : fond `--or`.
-  - **Panneau « Hors du code »** : sous les chiffres du ping (après le club), avant l'inventaire, calé à gauche ; 17 px, 700, marges intérieures 12 × 20 px (14 px à gauche).
+  - **Panneau « Hors du code »** : sous les chiffres du ping (après le club), avant l'inventaire, calé à gauche ; 15 px, 700, marges intérieures 9 × 18 px (14 px à gauche). Espaces du panneau resserrés pour qu'il garde sa hauteur d'avant le bouton (choix de l'utilisatrice, 2026-12-18).
   - **Carte de joueuse** : sur toute la largeur de la carte, mais moins haut, 7 px sous la photo : 14 px, 700, marges intérieures 6 × 12 px (9 px à gauche), rayon 8 px, raquette de 15 px (manche 4 × 8 px), 8 px avant le texte. Couleurs fixes, comme la carte : fond `#fff`, texte et traits `--sur-or` ; survol : fond `#00a88f`.
 - **Fenêtre** : fond `--panneau`, bordure 3 px `--encre`, en colonne (en-tête, onglets, score, table qui prend le reste).
   - Téléphone (sous 860 px) : tout l'écran sous l'en-tête du site, bordure seulement en haut.
