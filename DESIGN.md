@@ -105,7 +105,9 @@ Caveat ne sert jamais pour un paragraphe : seulement des mots ou une phrase cour
 
 ### En-tête
 
-Collé en haut (`sticky`), fond `--fond` à 92 % avec flou léger, trait de 2 px en bas, 60 px de haut. Signature « Gwendoline D. » à gauche, menu des sections, puis les boutons « FR / EN » et « Thème ». Sous 860 px, le menu de la barre laisse place aux **intercalaires**, comme les onglets sur la tranche d'un carnet :
+Collé en haut (`sticky`), fond `--fond` à 92 % avec flou léger, trait de 2 px en bas, 60 px de haut. Signature « Gwendoline D. » à gauche, menu des sections, puis les boutons « FR / EN » et « Thème ». Dans la barre (au-dessus de 860 px), le lien de la section en cours est surligné : fond `--or`, texte `--sur-or`, marge intérieure 4 × 6 px, coins arrondis à 4 px.
+
+Sous 860 px, le menu de la barre laisse place aux **intercalaires**, comme les onglets sur la tranche d'un carnet :
 
 - Une rangée d'onglets sous la barre, dans l'en-tête collé (environ 40 px de plus) : marge haute 8 px, côtés 12 px, trait de 2 px `--encre` en bas.
 - Onglet : texte Bricolage 600, 14 px, fond `--panneau`, bordure 2 px `--encre` sans bordure basse, coins hauts arrondis à 8 px, espacement 9 × 11 px, 4 px entre deux onglets.

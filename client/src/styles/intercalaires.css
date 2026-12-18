@@ -2,13 +2,21 @@
    Sous 860 px : les « intercalaires » de DESIGN.md (onglets d'un carnet sous la barre). */
 .intercalaires {
   display: flex;
-  gap: 20px;
+  /* 20 px entre deux mots : 8 px d'écart + 2 × 6 px de marge intérieure (place du surligneur) */
+  gap: 8px;
 }
 .intercalaires a {
   font-size: 15px;
   font-weight: 600;
   color: var(--encre);
   text-decoration: none;
+  padding: 4px 6px;
+  border-radius: 4px;
+}
+/* Section en cours : surlignée en or, comme l'onglet actif en téléphone */
+.intercalaires a[aria-current] {
+  background: var(--or);
+  color: var(--sur-or);
 }
 .intercalaires a:hover {
   text-decoration: underline wavy var(--menthe);

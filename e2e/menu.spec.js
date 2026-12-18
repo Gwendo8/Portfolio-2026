@@ -50,4 +50,12 @@ test('en ordinateur, le menu reste dans la barre de l’en-tête', async ({ page
   await expect(
     page.getByRole('navigation', { name: 'Sections' }).getByRole('link', { name: 'Parcours' }),
   ).toBeVisible();
+
+  // La section en cours est surlignée en or, comme en téléphone
+  const lien = page
+    .getByRole('navigation', { name: 'Sections' })
+    .getByRole('link', { name: 'Parcours' });
+  await lien.click();
+  await expect(lien).toHaveAttribute('aria-current', 'true');
+  await expect(lien).toHaveCSS('background-color', 'rgb(255, 194, 51)');
 });
