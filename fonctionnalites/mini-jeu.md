@@ -1,6 +1,6 @@
 # Mini-jeu de ping
 
-Statut : en conception — forme A à deux onglets, habillage « La table » choisi par l'utilisatrice (2026-12-18) ; bruit de la balle et vitesse validés (2026-12-18) ; prochaine étape : décrire le jeu dans `DESIGN.md`.
+Statut : en conception — forme A à deux onglets, habillage « La table », bouton Son, bruit de la balle et vitesse validés par l'utilisatrice (2026-12-18) ; places du bouton et balle du chat décidées (2026-12-18) ; prochaine étape : décrire le jeu dans `DESIGN.md`, puis textes FR et EN, puis code (agent `front`).
 
 Idée « plus tard » du cahier des charges, deuxième dans l'ordre choisi par l'utilisatrice (chat, mini-jeu, infra, CV).
 
@@ -12,6 +12,8 @@ Idée « plus tard » du cahier des charges, deuxième dans l'ordre choisi par l
 - **Vitesse** (retours de l'utilisatrice, 2026-12-18 : A devenait dur trop vite, puis le début était trop long et trop lent) : départ à 0,8 hauteur de table par seconde, +1,5 % à chaque frappe, plafond à 1,25 (réglages `VITESSE` du script) ; à l'échange, je renvoie d'abord vers le milieu, puis de plus en plus large. Mêmes réglages au match, dont la difficulté convient à l'utilisatrice. Validée en jouant par l'utilisatrice, échange et match (2026-12-18).
 - **Bruit de la balle** (choix de l'utilisatrice, 2026-12-18) : une vraie frappe enregistrée, tirée de la vidéo YouTube « Table Tennis Sound Effect » (chaîne « Sound Effects », `x9BNz7M3A5g`) ; licence non indiquée, l'utilisatrice assure qu'on peut l'utiliser. Un « toc » chaque fois que la balle part d'une raquette (frappes et services), joué par Web Audio ; votre raquette est lue 6 % plus vite (un peu plus aiguë). Retenue par l'utilisatrice (2026-12-18) : la frappe n° 1 de la vidéo, coupée longue (0,45 s, 6 Ko, `design/variantes/sons/balle.mp3`), sans écho ; la version de 0,2 s était trop sèche et trop courte.
 - **Bouton « Son »** (accord de l'utilisatrice, 2026-12-18) : dans l'en-tête de la fenêtre, entre le titre et la croix ; son **coupé par défaut** (mot « Son » barré), activé = fond or ; choix gardé dans le navigateur (`localStorage`, clé `mini-jeu-son`).
+- **Bouton « Prenez la raquette » à deux endroits** (choix de l'utilisatrice, 2026-12-18) : sur la carte de joueuse de l'accueil (`client/src/components/home/PlayerCard.jsx`), sous la photo au service, en réduisant la hauteur de la photo pour lui faire place ; et dans « Hors du code », sous les chiffres du ping.
+- **Balle du chat cachée pendant le jeu** (choix de l'utilisatrice, 2026-12-18) : tant que la fenêtre du jeu est ouverte, la balle du chat n'est pas affichée.
 - **Match** : ma raquette court à vitesse limitée vers l'endroit où je crois que la balle arrive, avec une erreur qui grandit avec la vitesse et quand on frappe du bord de la raquette : je peux donc rater. Service alterné tous les 2 points ; c'est à vous de servir (toucher, clic ou Espace, ou service tout seul après 2,5 s).
 
 ## Fichiers

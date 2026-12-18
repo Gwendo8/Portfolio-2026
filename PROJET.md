@@ -85,7 +85,7 @@ Fiche : [fonctionnalites/chat.md](fonctionnalites/chat.md)
 
 ### Mini-jeu de ping
 
-Statut : en conception ; forme A à deux onglets (Échange, Match), habillage « La table » choisi (2026-12-18) ; vitesse et son à valider
+Statut : en conception ; forme A à deux onglets, habillage « La table », son et vitesse validés (2026-12-18) ; reste DESIGN.md, textes FR et EN, code
 Fichiers : `design/variantes/mini-jeu-onglets.html`, `design/variantes/mini-jeu.html`, `design/inspirations/jeu/sources.md`
 Fiche : [fonctionnalites/mini-jeu.md](fonctionnalites/mini-jeu.md)
 
@@ -129,4 +129,4 @@ Fiche : [fonctionnalites/mise-en-ligne.md](fonctionnalites/mise-en-ligne.md)
 - 2026-12-18 — Mini-jeu de ping (2e idée « plus tard ») : recherche d'inspiration et 3 formes jouables dans `design/variantes/mini-jeu.html` (échange sans fin, match « Prenez-moi un point », jongles), en téléphone et en ordinateur ; à choisir par l'utilisatrice.
 - 2026-12-18 — Mini-jeu : forme A choisie par l'utilisatrice (B et C écartées), avec deux onglets dans la même fenêtre (son idée) : « Échange » adouci et « Match » premier à 5 points. 3 habillages jouables dans `design/variantes/mini-jeu-onglets.html` (la table, le marqueur de club, l'impact manga) ; à choisir.
 
-<!-- ia-kit:synchro arbre=4f4f004052175074c03005d6b3637c488a4d0744 projet=1fd433ebd9cb31aa1b44ed495439d76da9139f85 : point de synchro des hooks ia-kit, ne pas modifier -->
+<!-- ia-kit:synchro arbre=e49e021b790fe908d65965c7df3459d1f8c3fa25 projet=8de7b0cea38f06e2948941f60dfd46b83a917c52 : point de synchro des hooks ia-kit, ne pas modifier -->
