@@ -1,0 +1,1216 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mini-jeu de ping — une fenêtre, deux onglets, 3 habillages</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Caveat:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* Mini-jeu de ping, suite (2026-12-18) : la forme A (table vue de dessus, fenêtre par-dessus
+         le site) choisie par l'utilisatrice, avec deux onglets dans la même fenêtre : « Échange »
+         (sans fin, difficulté adoucie) et « Match » (premier à 5 points, je peux rater).
+         Trois habillages de cette fenêtre, chacun en téléphone (320 px) et en ordinateur.
+         Couleurs de DESIGN.md ; le sol de la salle (#1d3157), les revêtements des raquettes et la
+         balle sont un décor de jeu, identique dans les deux thèmes. */
+      :root {
+        --fond: #e6f2ff;
+        --panneau: #ffffff;
+        --encre: #14213d;
+        --doux: #4a5878;
+        --carreau: rgba(20, 33, 61, 0.08);
+        --emplacement: #d4e6fb;
+        --menthe: #00a88f;
+        --menthe-texte: #007a68;
+        --or: #ffc233;
+        --sur-or: #14213d;
+        --balle: #ff8a1f;
+        --rouge: #e63946;
+        --noir: #1b1b1b;
+        --ligne-table: #ffffff;
+        --voile: rgba(20, 33, 61, 0.35);
+        --trame: rgba(20, 33, 61, 0.16);
+        --sol: #1d3157;
+        --sol-fonce: #0f1a2e;
+        --sol-panneau: #2a4370;
+        --sol-texte: #c8d6ee;
+      }
+      [data-theme='dark'] {
+        --fond: #0f1a2e;
+        --panneau: #17243d;
+        --encre: #e8f0ff;
+        --doux: #a8b9d6;
+        --carreau: rgba(232, 240, 255, 0.06);
+        --emplacement: #22345a;
+        --menthe: #2fd3b4;
+        --menthe-texte: #5fe3c9;
+        --voile: rgba(0, 0, 0, 0.55);
+        --trame: rgba(232, 240, 255, 0.16);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font:
+          400 17px/1.6 'Bricolage Grotesque',
+          system-ui,
+          sans-serif;
+        color: var(--encre);
+        background-color: var(--fond);
+        background-image:
+          linear-gradient(var(--carreau) 1px, transparent 1px),
+          linear-gradient(90deg, var(--carreau) 1px, transparent 1px);
+        background-size: 22px 22px;
+      }
+      button {
+        font: inherit;
+        color: inherit;
+      }
+      button:focus-visible,
+      canvas:focus-visible {
+        outline: 3px solid var(--menthe-texte);
+        outline-offset: 3px;
+      }
+      .page {
+        max-width: 1240px;
+        margin: 0 auto;
+        padding: 24px 20px 80px;
+      }
+      .barre-essai {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        align-items: center;
+        justify-content: space-between;
+      }
+      h1 {
+        font-size: clamp(28px, 5vw, 40px);
+        line-height: 1.1;
+        margin: 0;
+      }
+      .intro {
+        max-width: 72ch;
+        color: var(--doux);
+      }
+      .outil {
+        font:
+          600 14px/1 'Bricolage Grotesque',
+          sans-serif;
+        background: transparent;
+        border: 2px solid var(--encre);
+        border-radius: 999px;
+        padding: 7px 11px;
+        cursor: pointer;
+      }
+
+      /* ---------- une forme ---------- */
+      .forme {
+        margin-top: 56px;
+        padding-top: 28px;
+        border-top: 2px solid var(--encre);
+      }
+      .forme h2 {
+        font-size: clamp(24px, 4vw, 32px);
+        line-height: 1.15;
+        margin: 0 0 6px;
+      }
+      .forme p {
+        max-width: 72ch;
+        margin: 6px 0;
+      }
+      .forme .limites {
+        color: var(--doux);
+        font-size: 15px;
+      }
+      .ecrans {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 26px;
+        align-items: flex-start;
+        margin-top: 18px;
+      }
+      .legende {
+        font:
+          700 22px/1.2 'Caveat',
+          cursive;
+        color: var(--menthe-texte);
+        margin: 0 0 6px;
+      }
+
+      /* ---------- cadres téléphone et ordinateur ---------- */
+      /* Le bloc du téléphone porte la largeur : sinon il se rétrécit à son contenu */
+      .bloc-tel {
+        flex: none;
+        width: min(320px, 100%);
+      }
+      .tel {
+        width: 100%;
+        height: 600px;
+        border: 10px solid var(--encre);
+        border-radius: 30px;
+        overflow: hidden;
+        position: relative;
+        background-color: var(--fond);
+      }
+      .bloc-ordi {
+        flex: 1 1 560px;
+        min-width: 0;
+      }
+      .ordi {
+        border: 3px solid var(--encre);
+        border-radius: 10px;
+        overflow: hidden;
+        background-color: var(--fond);
+      }
+      .ordi .navigateur {
+        height: 28px;
+        border-bottom: 2px solid var(--encre);
+        background: var(--panneau);
+        display: flex;
+        gap: 6px;
+        align-items: center;
+        padding: 0 10px;
+      }
+      .ordi .navigateur i {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        border: 2px solid var(--encre);
+      }
+      .ordi .ecran {
+        position: relative;
+        height: 620px;
+        overflow: hidden;
+        padding: 0 26px;
+      }
+      .site {
+        filter: blur(2px);
+        padding: 0 12px;
+      }
+      .ordi .site {
+        padding: 0;
+      }
+      .entete-site {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px 0;
+        border-bottom: 2px solid var(--encre);
+        font:
+          700 26px/1 'Caveat',
+          cursive;
+      }
+      .entete-site small {
+        font:
+          600 13px/1 'Bricolage Grotesque',
+          sans-serif;
+        color: var(--doux);
+      }
+      .titre-section {
+        font-size: 30px;
+        font-weight: 800;
+        line-height: 1.05;
+        margin: 18px 0 4px;
+      }
+      .chapeau {
+        font-size: 15px;
+        color: var(--doux);
+        margin: 0 0 14px;
+      }
+      .chiffres {
+        display: flex;
+        gap: 10px;
+      }
+      .chiffre {
+        background: var(--emplacement);
+        border-radius: 12px;
+        padding: 8px 12px;
+        font-size: 13px;
+        color: var(--doux);
+      }
+      .chiffre b {
+        display: block;
+        font-size: 26px;
+        line-height: 1.1;
+        color: var(--encre);
+      }
+      .lien-jeu {
+        display: inline-block;
+        margin-top: 14px;
+        font-weight: 700;
+        background: var(--or);
+        color: var(--sur-or);
+        border: 2px solid var(--encre);
+        border-radius: 8px;
+        padding: 9px 14px;
+        box-shadow: 4px 4px 0 var(--encre);
+      }
+      .voile {
+        position: absolute;
+        inset: 0;
+        background: var(--voile);
+      }
+
+      /* ================= la fenêtre du jeu (commune) ================= */
+      .jeu {
+        position: absolute;
+        background: var(--panneau);
+        border: 3px solid var(--encre);
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+      }
+      /* Téléphone : tout l'écran sous l'en-tête du site, bordure seulement en haut (comme le chat) */
+      .tel .jeu {
+        inset: 52px 0 0;
+        border-width: 3px 0 0;
+      }
+      /* Ordinateur : une case au centre */
+      .ordi .jeu {
+        left: 50%;
+        top: 28px;
+        transform: translateX(-50%);
+        width: 420px;
+        height: 560px;
+        box-shadow: 0 6px 0 var(--encre);
+      }
+      .jeu .haut {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 12px;
+      }
+      .jeu .haut h3 {
+        margin: 0;
+        font-size: 18px;
+        font-weight: 800;
+        line-height: 1.15;
+      }
+      .jeu .fermer {
+        width: 36px;
+        height: 36px;
+        flex: none;
+        border-radius: 50%;
+        border: 2px solid var(--encre);
+        background: var(--panneau);
+        color: var(--encre);
+        font-weight: 800;
+        cursor: pointer;
+      }
+      .onglets {
+        display: flex;
+        gap: 4px;
+      }
+      .onglets button {
+        cursor: pointer;
+        font-weight: 600;
+        font-size: 15px;
+      }
+      .tableau {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 12px;
+      }
+      .tableau .cote {
+        display: flex;
+        align-items: baseline;
+        gap: 6px;
+      }
+      .tableau .milieu {
+        font-size: 13px;
+        color: var(--doux);
+        text-align: center;
+      }
+      .zone {
+        position: relative;
+        flex: 1;
+        min-height: 0;
+      }
+      .zone canvas {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        display: block;
+        cursor: none;
+        touch-action: none;
+      }
+      .message {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        padding: 16px;
+        text-align: center;
+        background: color-mix(in srgb, var(--panneau) 84%, transparent);
+      }
+      .message[hidden] {
+        display: none;
+      }
+      .message p {
+        margin: 0;
+        font-size: 15px;
+        line-height: 1.45;
+        max-width: 30ch;
+      }
+      .message p strong {
+        display: block;
+        font:
+          700 28px/1.15 'Caveat',
+          cursive;
+        color: var(--menthe-texte);
+        margin-bottom: 2px;
+      }
+      .message button {
+        font-weight: 700;
+        background: var(--menthe);
+        color: #14213d;
+        border: 2px solid var(--encre);
+        border-radius: 8px;
+        padding: 9px 16px;
+        box-shadow: 4px 4px 0 var(--encre);
+        cursor: pointer;
+      }
+
+      /* ================= 1. La table (le A, rangé) ================= */
+      .h-table .haut {
+        border-bottom: 0;
+      }
+      /* Onglets = les intercalaires du menu en téléphone (DESIGN.md, « En-tête ») */
+      .h-table .onglets {
+        padding: 4px 12px 0;
+        border-bottom: 2px solid var(--encre);
+      }
+      .h-table .onglets button {
+        background: var(--panneau);
+        border: 2px solid var(--encre);
+        border-bottom: 0;
+        border-radius: 8px 8px 0 0;
+        padding: 7px 14px;
+      }
+      .h-table .onglets [aria-selected='true'] {
+        background: var(--or);
+        color: var(--sur-or);
+        transform: translateY(-3px);
+      }
+      .h-table .tableau {
+        border-bottom: 2px solid var(--encre);
+        font-size: 14px;
+        color: var(--doux);
+      }
+      .h-table .tableau b {
+        color: var(--encre);
+        font-size: 20px;
+      }
+      .h-table .tableau .cote {
+        flex-direction: row-reverse;
+      }
+      .h-table .sert span::before {
+        content: '';
+        display: inline-block;
+        width: 9px;
+        height: 9px;
+        margin-right: 5px;
+        border-radius: 50%;
+        background: var(--balle);
+        border: 1.5px solid var(--encre);
+      }
+
+      /* ================= 2. Le marqueur de club ================= */
+      .h-club .haut,
+      .h-club .onglets,
+      .h-club .tableau {
+        background: var(--sol);
+        color: #fff;
+      }
+      .h-club .fermer {
+        background: var(--sol);
+        color: #fff;
+        border-color: #fff;
+      }
+      /* Onglets = les panneaux de séparation autour des tables */
+      .h-club .onglets {
+        padding: 0 12px;
+        gap: 6px;
+      }
+      .h-club .onglets button {
+        flex: 1;
+        background: var(--sol-panneau);
+        color: #fff;
+        border: 2px solid var(--sol-fonce);
+        border-top: 4px solid var(--sol-panneau);
+        padding: 6px 10px;
+      }
+      .h-club .onglets [aria-selected='true'] {
+        background: var(--or);
+        color: var(--sur-or);
+        border-top-color: var(--balle);
+      }
+      .h-club .tableau {
+        justify-content: center;
+        gap: 18px;
+        padding: 10px 12px 8px;
+      }
+      .h-club .tableau .cote {
+        flex-direction: column;
+        align-items: center;
+        gap: 2px;
+      }
+      /* Plaques du marqueur : chiffre blanc sur fond noir, coupé en deux par la charnière */
+      .h-club .tableau b {
+        position: relative;
+        min-width: 58px;
+        text-align: center;
+        font-size: 30px;
+        font-weight: 800;
+        line-height: 1.25;
+        font-variant-numeric: tabular-nums;
+        background: var(--sol-fonce);
+        color: #fff;
+        border-radius: 6px;
+        padding: 2px 10px;
+        transform-origin: 50% 50%;
+      }
+      .h-club .tableau b::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 50%;
+        height: 2px;
+        background: var(--sol);
+      }
+      .h-club .tableau b.bascule {
+        animation: bascule 0.32s ease-out;
+      }
+      @keyframes bascule {
+        0% {
+          transform: perspective(200px) rotateX(0);
+        }
+        45% {
+          transform: perspective(200px) rotateX(-85deg);
+        }
+        100% {
+          transform: perspective(200px) rotateX(0);
+        }
+      }
+      .h-club .tableau span,
+      .h-club .tableau .milieu {
+        font-size: 13px;
+        color: var(--sol-texte);
+      }
+      .h-club .sert span::after {
+        content: '';
+        display: inline-block;
+        width: 8px;
+        height: 8px;
+        margin-left: 5px;
+        border-radius: 50%;
+        background: var(--balle);
+      }
+
+      /* ================= 3. L'impact (case de manga) ================= */
+      .h-manga {
+        background-color: var(--panneau);
+        background-image: radial-gradient(var(--trame) 1px, transparent 1.4px);
+        background-size: 8px 8px;
+      }
+      .ordi .h-manga {
+        box-shadow: 8px 8px 0 var(--encre);
+      }
+      .h-manga .haut {
+        border-bottom: 2px solid var(--encre);
+        background: var(--panneau);
+      }
+      .h-manga .haut small {
+        display: block;
+        font:
+          700 18px/1.1 'Caveat',
+          cursive;
+        color: var(--menthe-texte);
+      }
+      /* Onglets = deux cases penchées ; l'active est encrée, comme une case en noir */
+      .h-manga .onglets {
+        padding: 10px 16px 4px;
+        gap: 10px;
+      }
+      .h-manga .onglets button {
+        background: var(--panneau);
+        border: 3px solid var(--encre);
+        transform: skewX(-10deg);
+        padding: 5px 16px;
+        font-weight: 800;
+      }
+      .h-manga .onglets button span {
+        display: inline-block;
+        transform: skewX(10deg);
+      }
+      .h-manga .onglets [aria-selected='true'] {
+        background: var(--encre);
+        color: var(--panneau);
+      }
+      .h-manga .tableau {
+        padding: 0 16px 4px;
+      }
+      .h-manga .tableau .cote {
+        flex-direction: row-reverse;
+        font-size: 14px;
+        font-weight: 600;
+      }
+      .h-manga .tableau b {
+        font:
+          700 34px/1 'Caveat',
+          cursive;
+      }
+      .h-manga .sert span::before {
+        content: '●';
+        color: var(--balle);
+        margin-right: 4px;
+      }
+      .h-manga .zone {
+        border-top: 3px solid var(--encre);
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .h-club .tableau b.bascule {
+          animation: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <div class="barre-essai">
+        <h1>Mini-jeu de ping : une fenêtre, deux onglets</h1>
+        <button class="outil" id="theme" type="button">Thème : clair</button>
+      </div>
+      <p class="intro">
+        La forme A gardée : table vue de dessus, dans une fenêtre par-dessus le site. Deux onglets : « Échange » (tenir
+        le plus longtemps) et « Match » (premier à 5 points, je peux rater). Les six jeux marchent pour de vrai : à la
+        souris ici, au doigt sur un téléphone, ou au clavier (flèches, Espace).
+      </p>
+      <p class="intro">
+        Difficulté corrigée partout : la balle accélère de 2,5 % par échange au lieu de 4,5 %, avec une vitesse
+        maximale, et je renvoie d'abord vers le milieu de la table avant d'élargir peu à peu.
+      </p>
+
+      <section class="forme" aria-labelledby="titre-1">
+        <h2 id="titre-1">1. La table</h2>
+        <p>
+          Le A, rangé. Les onglets reprennent les intercalaires du menu en téléphone (onglet actif en or, qui monte de
+          3 px), et le score tient sur une ligne. Au match, une petite balle orange montre qui sert.
+        </p>
+        <p class="limites">
+          Limites : le plus sobre et le plus proche du reste du site, donc le moins surprenant. Rien ne se passe à la
+          frappe : tout repose sur la balle.
+        </p>
+        <div class="ecrans" data-habillage="table"></div>
+      </section>
+
+      <section class="forme" aria-labelledby="titre-2">
+        <h2 id="titre-2">2. Le marqueur de club</h2>
+        <p>
+          La table posée sur le sol bleu nuit d'une salle, avec les panneaux de séparation comme onglets. Le score est
+          affiché sur un marqueur à plaques, comme au bord des tables en compétition : chaque plaque bascule quand le
+          chiffre change.
+        </p>
+        <p class="limites">
+          Limites : le sol bleu nuit ajoute une couleur fixe (la même dans les deux thèmes), et le marqueur prend
+          environ 30 px de plus en hauteur, donc la table est un peu plus courte en téléphone. Les plaques ne
+          basculent pas si l'appareil demande moins d'animations.
+        </p>
+        <div class="ecrans" data-habillage="club"></div>
+      </section>
+
+      <section class="forme" aria-labelledby="titre-3">
+        <h2 id="titre-3">3. L'impact</h2>
+        <p>
+          La fenêtre devient une case de manga, comme le chat (trame de points, onglets en cases penchées, l'onglet
+          actif encré). À chaque frappe, des traits d'impact et un « TAC ! » ; quand la balle va vite, des traits de
+          vitesse la suivent.
+        </p>
+        <p class="limites">
+          Limites : le plus vivant, mais le plus chargé. Les effets sont courts (0,3 s) pour ne pas cacher la balle, et
+          ils disparaissent si l'appareil demande moins d'animations.
+        </p>
+        <div class="ecrans" data-habillage="manga"></div>
+      </section>
+    </div>
+
+    <script>
+      // ---------- couleurs lues dans les variables CSS (relues au changement de thème) ----------
+      let C = {};
+      const NOMS = ['panneau', 'encre', 'doux', 'menthe', 'or', 'balle', 'rouge', 'noir', 'ligne-table', 'sol', 'sol-fonce'];
+      function lireCouleurs() {
+        const s = getComputedStyle(document.documentElement);
+        for (const n of NOMS) C[n] = s.getPropertyValue('--' + n).trim();
+      }
+      lireCouleurs();
+      document.getElementById('theme').addEventListener('click', (e) => {
+        const sombre = document.documentElement.dataset.theme !== 'dark';
+        document.documentElement.dataset.theme = sombre ? 'dark' : '';
+        e.currentTarget.textContent = 'Thème : ' + (sombre ? 'sombre' : 'clair');
+        lireCouleurs();
+      });
+
+      const moinsAnimer = matchMedia('(prefers-reduced-motion: reduce)');
+      const borne = (v, a, b) => Math.max(a, Math.min(b, v));
+      const hasard = (a, b) => a + Math.random() * (b - a);
+
+      // ---------- textes (français seulement dans la maquette ; l'anglais viendra au code) ----------
+      const TEXTES = {
+        titre: 'Prenez la raquette',
+        sousTitre: 'contre moi, à la table',
+        onglets: { echange: 'Échange', match: 'Match' },
+        echange: {
+          gauche: 'Échanges',
+          droite: 'Record',
+          debutTitre: 'Tenez l’échange',
+          debut: {
+            tel: 'Glissez le doigt pour renvoyer la balle. Je renvoie toujours ; ça accélère doucement.',
+            ordi: 'Bougez la souris pour renvoyer la balle. Je renvoie toujours ; ça accélère doucement.',
+          },
+          bouton: 'Servir',
+        },
+        match: {
+          gauche: 'Vous',
+          droite: 'Moi',
+          milieu: 'premier à 5',
+          debutTitre: 'Premier à 5 points',
+          debut: 'Je peux rater : visez avec le bord de la raquette pour me faire courir.',
+          bouton: 'Commencer le match',
+          servir: { tel: 'À vous de servir : touchez', ordi: 'À vous de servir : cliquez' },
+          pointVous: 'Point pour vous',
+          pointMoi: 'Point pour moi',
+        },
+      };
+
+      // ---------- construction des cadres et des fenêtres (même code pour les 6 jeux) ----------
+      let compteur = 0;
+      function fenetre(habillage, format) {
+        const id = 'j' + ++compteur;
+        const el = document.createElement('div');
+        el.className = 'jeu h-' + habillage;
+        el.setAttribute('role', 'dialog');
+        el.setAttribute('aria-labelledby', id + '-titre');
+        const sousTitre = habillage === 'manga' ? `<small>${TEXTES.sousTitre}</small>` : '';
+        const onglet = (m, actif) =>
+          `<button type="button" role="tab" id="${id}-${m}" aria-controls="${id}-panneau" aria-selected="${actif}" tabindex="${actif ? 0 : -1}" data-mode="${m}"><span>${TEXTES.onglets[m]}</span></button>`;
+        el.innerHTML = `
+          <div class="haut">
+            <h3 id="${id}-titre">${TEXTES.titre}${sousTitre}</h3>
+            <button class="fermer" type="button" aria-label="Fermer le jeu">×</button>
+          </div>
+          <div class="onglets" role="tablist" aria-label="Choisir le jeu">${onglet('echange', true)}${onglet('match', false)}</div>
+          <div id="${id}-panneau" role="tabpanel" aria-labelledby="${id}-echange" class="panneau-jeu" style="display:contents">
+            <div class="tableau" aria-live="polite">
+              <div class="cote" data-cote="gauche"><b data-g>0</b><span data-lg></span></div>
+              <div class="milieu" data-m></div>
+              <div class="cote" data-cote="droite"><b data-d>0</b><span data-ld></span></div>
+            </div>
+            <div class="zone">
+              <canvas tabindex="0" aria-label="Table de ping vue de dessus. Flèches gauche et droite pour bouger la raquette, Espace pour servir."></canvas>
+              <div class="message"><p></p><button type="button"></button></div>
+            </div>
+          </div>`;
+        return el;
+      }
+      function cadre(habillage, format) {
+        const bloc = document.createElement('div');
+        bloc.className = format === 'tel' ? 'bloc-tel' : 'bloc-ordi';
+        const site =
+          format === 'tel'
+            ? `<div class="site" aria-hidden="true"><div class="entete-site">Gwendoline D. <small>Menu</small></div><p class="titre-section">Hors du code</p></div>`
+            : `<div class="site" aria-hidden="true"><div class="entete-site">Gwendoline D. <small>Projets · IA · Parcours · Hors du code · Contact</small></div>
+               <p class="titre-section">Hors du code</p><p class="chapeau">Le tennis de table, en compétition. Et des animés, et des jeux vidéo.</p>
+               <div class="chiffres"><div class="chiffre"><b>1653</b>points</div><div class="chiffre"><b>280e</b>française</div></div>
+               <span class="lien-jeu">Prenez la raquette</span></div>`;
+        bloc.innerHTML =
+          format === 'tel'
+            ? `<p class="legende">Téléphone, jeu ouvert</p><div class="tel">${site}<div class="voile"></div></div>`
+            : `<p class="legende">Ordinateur, jeu ouvert</p><div class="ordi"><div class="navigateur"><i></i><i></i><i></i></div><div class="ecran">${site}<div class="voile"></div></div></div>`;
+        const el = fenetre(habillage, format);
+        bloc.querySelector(format === 'tel' ? '.tel' : '.ecran').appendChild(el);
+        return { bloc, el };
+      }
+
+      // ---------- le jeu : une table, deux modes ----------
+      class Ping {
+        constructor(el, habillage, format) {
+          Object.assign(this, { el, habillage, format });
+          this.canvas = el.querySelector('canvas');
+          this.ctx = this.canvas.getContext('2d');
+          this.message = el.querySelector('.message');
+          this.texte = this.message.querySelector('p');
+          this.bouton = this.message.querySelector('button');
+          this.mode = 'echange';
+          this.etat = 'attente';
+          this.dir = 0;
+          this.effets = [];
+          this.W = 300;
+          this.H = 300;
+          new ResizeObserver(() => this.redimensionner()).observe(this.canvas);
+          this.redimensionner();
+
+          // Souris et doigt : la raquette suit le pointeur
+          const suivre = (e) => {
+            this.px = e.clientX - this.canvas.getBoundingClientRect().left;
+          };
+          this.canvas.addEventListener('pointermove', suivre);
+          this.canvas.addEventListener('pointerdown', (e) => {
+            suivre(e);
+            this.action();
+          });
+          // Clavier : flèches pour bouger, Espace ou Entrée pour servir
+          this.canvas.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') this.dir = -1;
+            else if (e.key === 'ArrowRight') this.dir = 1;
+            else if (e.key === ' ' || e.key === 'Enter') this.etat === 'attente' || this.etat === 'fin' ? this.demarrer() : this.action();
+            else return;
+            e.preventDefault();
+          });
+          this.canvas.addEventListener('keyup', (e) => {
+            if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') this.dir = 0;
+          });
+          this.bouton.addEventListener('click', () => this.demarrer());
+          // La croix ne fait rien ici : dans le site, elle fermerait la fenêtre (et Échap aussi)
+          el.querySelector('.fermer').addEventListener('click', () => this.changerMode(this.mode));
+
+          // Onglets accessibles : clic, ou flèches gauche / droite quand un onglet a le focus
+          const onglets = [...el.querySelectorAll('[role="tab"]')];
+          onglets.forEach((o, i) => {
+            o.addEventListener('click', () => this.changerMode(o.dataset.mode));
+            o.addEventListener('keydown', (e) => {
+              if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+              const suivant = onglets[(i + (e.key === 'ArrowRight' ? 1 : onglets.length - 1)) % onglets.length];
+              suivant.focus();
+              this.changerMode(suivant.dataset.mode);
+              e.preventDefault();
+            });
+          });
+          this.onglets = onglets;
+          this.changerMode('echange');
+
+          let avant = performance.now();
+          const boucle = (t) => {
+            const dt = Math.min(0.033, (t - avant) / 1000);
+            avant = t;
+            if (this.etat === 'jeu' || this.etat === 'service' || this.etat === 'pause') this.avancer(dt);
+            for (const f of this.effets) f.t += dt;
+            this.effets = this.effets.filter((f) => f.t < 0.32);
+            this.dessiner();
+            requestAnimationFrame(boucle);
+          };
+          requestAnimationFrame(boucle);
+        }
+
+        // ----- mesures de la table (refaites à chaque changement de taille) -----
+        redimensionner() {
+          const r = this.canvas.getBoundingClientRect();
+          if (!r.width || !r.height) return;
+          const dpr = window.devicePixelRatio || 1;
+          this.W = r.width;
+          this.H = r.height;
+          this.canvas.width = Math.round(r.width * dpr);
+          this.canvas.height = Math.round(r.height * dpr);
+          this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          if (this.etat === 'attente' || this.etat === 'fin') this.placer();
+        }
+        placer() {
+          const { W, H } = this;
+          this.m = this.habillage === 'club' ? 22 : 12;
+          this.r = borne(W * 0.075, 16, 28);
+          this.br = borne(W * 0.02, 5, 8);
+          this.yVous = H - this.m - 24;
+          this.yElle = this.m + 24;
+          this.px ??= W / 2;
+          this.ox = W / 2;
+          this.b = { x: W / 2, y: this.yElle + this.r, vx: 0, vy: 0 };
+        }
+
+        // ----- tableau du score -----
+        afficher(sel, v) {
+          const n = this.el.querySelector(sel);
+          if (!n || n.textContent === String(v)) return;
+          n.textContent = v;
+          // Marqueur de club : la plaque bascule quand le chiffre change
+          if (this.habillage === 'club' && n.tagName === 'B' && !moinsAnimer.matches) {
+            n.classList.remove('bascule');
+            void n.offsetWidth;
+            n.classList.add('bascule');
+          }
+        }
+        majTableau() {
+          const t = TEXTES[this.mode];
+          this.afficher('[data-lg]', t.gauche);
+          this.afficher('[data-ld]', t.droite);
+          this.afficher('[data-m]', this.mode === 'match' ? t.milieu : '');
+          if (this.mode === 'echange') {
+            this.afficher('[data-g]', this.ech);
+            this.afficher('[data-d]', Number(localStorage.getItem('mini-jeu-echange') || 0));
+          } else {
+            this.afficher('[data-g]', this.pts.vous);
+            this.afficher('[data-d]', this.pts.moi);
+          }
+          const sert = this.mode === 'match' && this.etat !== 'attente' && this.etat !== 'fin' ? this.serveur : null;
+          this.el.querySelector('[data-cote="gauche"]').classList.toggle('sert', sert === 'vous');
+          this.el.querySelector('[data-cote="droite"]').classList.toggle('sert', sert === 'moi');
+        }
+        montrer(html, libelle) {
+          this.texte.innerHTML = html;
+          this.bouton.textContent = libelle;
+          this.message.hidden = false;
+        }
+
+        // ----- onglets : chaque changement remet la table à zéro dans le nouveau mode -----
+        changerMode(mode) {
+          this.mode = mode;
+          this.onglets.forEach((o) => {
+            const actif = o.dataset.mode === mode;
+            o.setAttribute('aria-selected', actif);
+            o.tabIndex = actif ? 0 : -1;
+          });
+          this.el.querySelector('[role="tabpanel"]').setAttribute('aria-labelledby', this.el.querySelector(`[data-mode="${mode}"]`).id);
+          this.etat = 'attente';
+          this.ech = 0;
+          this.pts = { vous: 0, moi: 0 };
+          this.placer();
+          this.majTableau();
+          const t = TEXTES[mode];
+          const debut = typeof t.debut === 'string' ? t.debut : t.debut[this.format];
+          this.montrer(`<strong>${t.debutTitre}</strong>${debut}`, t.bouton);
+        }
+
+        demarrer() {
+          this.ech = 0;
+          this.pts = { vous: 0, moi: 0 };
+          this.services = 0;
+          this.serveur = 'moi';
+          this.placer();
+          this.message.hidden = true;
+          this.canvas.focus({ preventScroll: true });
+          this.nouveauPoint();
+        }
+        nouveauPoint() {
+          this.v = this.H * 0.55;
+          this.ox = this.W / 2;
+          this.cibleElle = this.W / 2;
+          this.ech = this.mode === 'echange' ? 0 : this.ech;
+          this.annonce = '';
+          if (this.serveur === 'moi') {
+            this.etat = 'jeu';
+            this.envoyer(this.ox, this.yElle, this.cibleVous(), this.yVous);
+          } else {
+            this.etat = 'service';
+            this.attente = 0;
+          }
+          this.majTableau();
+        }
+        // Toucher, clic ou Espace : sert quand c'est à vous
+        action() {
+          if (this.etat !== 'service') return;
+          this.etat = 'jeu';
+          const vise = this.px < this.W / 2 ? hasard(this.W * 0.55, this.W - this.m - 30) : hasard(this.m + 30, this.W * 0.45);
+          this.envoyer(this.px, this.yVous - this.br, vise, this.yElle);
+          this.preparerRetour(0);
+        }
+
+        // ----- trajectoires -----
+        envoyer(x0, y0, x1, y1) {
+          const dx = x1 - x0;
+          const dy = y1 - y0;
+          const l = Math.hypot(dx, dy);
+          Object.assign(this.b, { x: x0, y: y0, vx: (dx / l) * this.v, vy: (dy / l) * this.v, rateVous: false, rateElle: false });
+        }
+        // Où j'envoie la balle chez vous
+        cibleVous() {
+          const { W, m } = this;
+          if (this.mode === 'echange') {
+            // Au début vers le milieu, puis de plus en plus large
+            const ecart = Math.min(W / 2 - m - 24, W * (0.08 + 0.018 * this.ech));
+            return W / 2 + hasard(-ecart, ecart);
+          }
+          // Au match, je vise plutôt loin de votre raquette
+          if (Math.random() < 0.35) return hasard(m + 24, W - m - 24);
+          return this.px < W / 2 ? hasard(W * 0.55, W - m - 24) : hasard(m + 24, W * 0.45);
+        }
+        // Où la balle arrivera de mon côté, rebonds sur les bords compris
+        predire() {
+          const { b, m, br, W } = this;
+          const t = (this.yElle - b.y) / b.vy;
+          const bas = m + br;
+          const L = W - m - br - bas;
+          let u = (b.x + b.vx * t - bas) % (2 * L);
+          if (u < 0) u += 2 * L;
+          return bas + (u <= L ? u : 2 * L - u);
+        }
+        // Au match, je me trompe un peu, et plus encore quand ça va vite ou que vous frappez du bord
+        preparerRetour(bord) {
+          if (this.mode !== 'match') return;
+          const vite = this.v / this.H - 0.55;
+          const erreur = this.r * (0.5 + 2 * vite) * (bord > 0.6 ? 1.8 : 1);
+          this.cibleElle = this.predire() + hasard(-erreur, erreur);
+        }
+
+        point(gagnant) {
+          this.pts[gagnant]++;
+          this.services++;
+          if (this.services % 2 === 0) this.serveur = this.serveur === 'moi' ? 'vous' : 'moi';
+          this.annonce = gagnant === 'vous' ? TEXTES.match.pointVous : TEXTES.match.pointMoi;
+          this.majTableau();
+          if (this.pts.vous === 5 || this.pts.moi === 5) return this.finirMatch();
+          this.etat = 'pause';
+          this.attente = 0;
+        }
+        finirMatch() {
+          this.etat = 'fin';
+          const { vous, moi } = this.pts;
+          this.majTableau();
+          if (vous > moi) {
+            const n = Number(localStorage.getItem('mini-jeu-victoires') || 0) + 1;
+            localStorage.setItem('mini-jeu-victoires', n);
+            this.montrer(`<strong>Vous m’avez battue !</strong>${vous} à ${moi}. Victoires contre moi : ${n}.`, 'Rejouer');
+          } else this.montrer(`<strong>Je gagne ${moi} à ${vous}</strong>Visez les coins, avec le bord de la raquette.`, 'Revanche');
+        }
+        finirEchange() {
+          this.etat = 'fin';
+          const n = this.ech;
+          const record = Number(localStorage.getItem('mini-jeu-echange') || 0);
+          if (n > record) localStorage.setItem('mini-jeu-echange', n);
+          this.majTableau();
+          const titre = n < 5 ? 'Échauffement terminé' : n < 15 ? 'Joli bras !' : 'Vous avez votre place au club';
+          this.montrer(`<strong>${titre}</strong>${n} échange${n > 1 ? 's' : ''}${n > record && n > 0 ? ', nouveau record.' : '.'}`, 'Rejouer');
+        }
+
+        // ----- une image du jeu -----
+        avancer(dt) {
+          const { W, H, m, b, r, br } = this;
+          if (this.dir) this.px = (this.px ?? W / 2) + this.dir * W * 1.3 * dt;
+          this.px = borne(this.px, m + r * 0.5, W - m - r * 0.5);
+
+          if (this.etat === 'pause') {
+            this.attente += dt;
+            if (this.attente > 1) this.nouveauPoint();
+            return;
+          }
+          if (this.etat === 'service') {
+            // La balle attend sur votre raquette ; service tout seul après 2,5 s
+            b.x = this.px;
+            b.y = this.yVous - r - br;
+            this.attente += dt;
+            if (this.attente > 2.5) this.action();
+            return;
+          }
+
+          // Ma raquette : à l'échange je suis la balle ; au match je cours vers où je crois qu'elle arrive, à vitesse limitée
+          if (this.mode === 'echange') {
+            const cible = b.vy < 0 ? b.x : W / 2;
+            this.ox += (cible - this.ox) * Math.min(1, dt * 7);
+          } else {
+            const cible = b.vy < 0 ? this.cibleElle : W / 2;
+            const d = cible - this.ox;
+            this.ox += Math.sign(d) * Math.min(Math.abs(d), W * 0.85 * dt);
+          }
+
+          b.x += b.vx * dt;
+          b.y += b.vy * dt;
+          if (b.x < m + br || b.x > W - m - br) {
+            b.vx = -b.vx;
+            b.x = borne(b.x, m + br, W - m - br);
+          }
+
+          // Votre frappe : l'endroit où la balle touche la raquette donne la direction
+          if (b.vy > 0 && !b.rateVous && b.y >= this.yVous - br) {
+            const ecart = b.x - this.px;
+            if (Math.abs(ecart) <= r + br) {
+              if (this.mode === 'echange') {
+                this.ech++;
+                this.majTableau();
+              }
+              this.v = Math.min(this.v * (this.mode === 'echange' ? 1.025 : 1.03), H * (this.mode === 'echange' ? 1.2 : 1.15));
+              const vise = borne(b.x + (ecart / r) * W * 0.42 + hasard(-15, 15), m + 20, W - m - 20);
+              this.envoyer(b.x, this.yVous - br, vise, this.yElle);
+              this.preparerRetour(Math.abs(ecart) / r);
+              this.frapper(b.x, this.yVous);
+            } else b.rateVous = true;
+          }
+          // Mon renvoi
+          if (b.vy < 0 && !b.rateElle && b.y <= this.yElle + br) {
+            if (this.mode === 'echange' || Math.abs(b.x - this.ox) <= r + br) {
+              if (this.mode === 'match') this.v = Math.min(this.v * 1.03, H * 1.15);
+              this.envoyer(b.x, this.yElle + br, this.cibleVous(), this.yVous);
+              this.frapper(b.x, this.yElle);
+            } else b.rateElle = true;
+          }
+          if (b.y > H + 20) this.mode === 'echange' ? this.finirEchange() : this.point('moi');
+          else if (b.y < -20) this.point('vous');
+        }
+        frapper(x, y) {
+          if (this.habillage === 'manga' && !moinsAnimer.matches) {
+            this.effets.push({ x, y, t: 0, mot: Math.random() < 0.5 ? 'TAC !' : 'TOC !', cote: Math.random() < 0.5 ? -1 : 1 });
+          }
+        }
+        // Hauteur imaginaire de la balle : elle monte, retombe sur la moitié d'en face, rebondit
+        hauteur() {
+          if (this.etat !== 'jeu') return 0;
+          const { b, yElle, yVous } = this;
+          const p = b.vy > 0 ? (b.y - yElle) / (yVous - yElle) : (yVous - b.y) / (yVous - yElle);
+          return p < 0.72 ? Math.sin((Math.PI * p) / 0.72) : 0.45 * Math.sin((Math.PI * (p - 0.72)) / 0.28);
+        }
+        raquette(x, y, couleur, versLeHaut) {
+          const { ctx, r } = this;
+          ctx.fillStyle = C.encre;
+          ctx.fillRect(x - r * 0.22, versLeHaut ? y - r * 1.6 : y + r * 0.7, r * 0.44, r * 0.9);
+          ctx.fillStyle = couleur;
+          ctx.strokeStyle = C.encre;
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.arc(x, y, r, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+        }
+        balle(x, y, rayon) {
+          const { ctx } = this;
+          ctx.fillStyle = C.balle;
+          ctx.beginPath();
+          ctx.arc(x, y, rayon, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#fff';
+          ctx.beginPath();
+          ctx.arc(x - rayon * 0.35, y - rayon * 0.35, rayon * 0.3, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        // Texte sur la table, lisible sur la menthe : encre épaisse avec un contour clair
+        ecrire(texte, x, y, taille, angle = 0) {
+          const { ctx } = this;
+          ctx.save();
+          ctx.translate(x, y);
+          ctx.rotate(angle);
+          ctx.font = `700 ${taille}px Caveat, cursive`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.lineJoin = 'round';
+          ctx.lineWidth = 5;
+          ctx.strokeStyle = '#fff';
+          ctx.strokeText(texte, 0, 0);
+          ctx.fillStyle = '#14213d';
+          ctx.fillText(texte, 0, 0);
+          ctx.restore();
+        }
+        dessiner() {
+          const { ctx, W, H, m, b, br } = this;
+          ctx.clearRect(0, 0, W, H);
+
+          // Salle de club : sol bleu nuit, lignes du terrain, panneaux de séparation sur les côtés
+          if (this.habillage === 'club') {
+            ctx.fillStyle = C.sol;
+            ctx.fillRect(0, 0, W, H);
+            ctx.strokeStyle = 'rgba(255,255,255,.12)';
+            ctx.lineWidth = 2;
+            ctx.strokeRect(6, 6, W - 12, H - 12);
+            ctx.fillStyle = C['sol-fonce'];
+            for (let y = 10; y < H - 10; y += 46) {
+              ctx.fillRect(0, y, 5, 40);
+              ctx.fillRect(W - 5, y, 5, 40);
+            }
+          }
+
+          // Table : menthe, lignes blanches, filet au milieu
+          ctx.fillStyle = C.menthe;
+          ctx.fillRect(m, m, W - 2 * m, H - 2 * m);
+          ctx.strokeStyle = C['ligne-table'];
+          ctx.lineWidth = 3;
+          ctx.strokeRect(m + 1.5, m + 1.5, W - 2 * m - 3, H - 2 * m - 3);
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.moveTo(W / 2, m);
+          ctx.lineTo(W / 2, H - m);
+          ctx.stroke();
+          ctx.fillStyle = C.encre;
+          ctx.fillRect(m - 6, H / 2 - 3, W - 2 * m + 12, 6);
+          if (this.habillage === 'club') {
+            ctx.fillStyle = '#fff';
+            ctx.fillRect(m - 6, H / 2 - 3, W - 2 * m + 12, 1.5);
+          }
+
+          this.raquette(this.ox, this.yElle, C.noir, true);
+          this.raquette(this.px ?? W / 2, this.yVous, C.rouge, false);
+
+          // Traits de vitesse derrière la balle quand elle va vite (manga)
+          const vitesse = Math.hypot(b.vx, b.vy);
+          if (this.habillage === 'manga' && this.etat === 'jeu' && vitesse > H * 0.78 && !moinsAnimer.matches) {
+            const ux = -b.vx / vitesse;
+            const uy = -b.vy / vitesse;
+            ctx.strokeStyle = C.encre;
+            ctx.lineWidth = 2;
+            ctx.lineCap = 'round';
+            for (const d of [-1, 0, 1]) {
+              const ox = -uy * d * br * 0.9;
+              const oy = ux * d * br * 0.9;
+              const long = (d === 0 ? 30 : 20) * (vitesse / H);
+              ctx.beginPath();
+              ctx.moveTo(b.x + ux * br * 1.6 + ox, b.y + uy * br * 1.6 + oy);
+              ctx.lineTo(b.x + ux * (br * 1.6 + long) + ox, b.y + uy * (br * 1.6 + long) + oy);
+              ctx.stroke();
+            }
+          }
+
+          // Ombre puis balle, plus grosse quand elle est « haute »
+          const h = this.hauteur();
+          ctx.fillStyle = 'rgba(0,0,0,.22)';
+          ctx.beginPath();
+          ctx.arc(b.x + h * 8, b.y + h * 10, br, 0, Math.PI * 2);
+          ctx.fill();
+          this.balle(b.x, b.y, br * (1 + h * 0.5));
+
+          // Impact (manga) : traits qui partent du point de frappe, et le bruit de la balle
+          for (const f of this.effets) {
+            const p = f.t / 0.32;
+            ctx.save();
+            ctx.globalAlpha = 1 - p;
+            ctx.strokeStyle = C.encre;
+            ctx.lineWidth = 2.5;
+            ctx.lineCap = 'round';
+            for (let i = 0; i < 10; i++) {
+              const a = (i / 10) * Math.PI * 2 + 0.3;
+              const r1 = this.r * (1.25 + p * 0.5);
+              const r2 = r1 + this.r * (0.55 + (i % 2) * 0.35);
+              ctx.beginPath();
+              ctx.moveTo(f.x + Math.cos(a) * r1, f.y + Math.sin(a) * r1);
+              ctx.lineTo(f.x + Math.cos(a) * r2, f.y + Math.sin(a) * r2);
+              ctx.stroke();
+            }
+            const vers = f.y > H / 2 ? -1 : 1;
+            this.ecrire(f.mot, borne(f.x + f.cote * this.r * 2.4, 40, W - 40), f.y + vers * this.r * 1.6, 26 + p * 6, f.cote * -0.15);
+            ctx.restore();
+          }
+
+          if (this.etat === 'pause' && this.annonce) this.ecrire(this.annonce, W / 2, H * 0.32, 30, -0.05);
+          if (this.etat === 'service') this.ecrire(TEXTES.match.servir[this.format], W / 2, H * 0.68, 24, -0.03);
+        }
+      }
+
+      // ---------- mise en place des 6 jeux ----------
+      document.fonts.ready.then(() => {
+        document.querySelectorAll('.ecrans').forEach((zone) => {
+          for (const format of ['tel', 'ordi']) {
+            const { bloc, el } = cadre(zone.dataset.habillage, format);
+            zone.appendChild(bloc);
+            new Ping(el, zone.dataset.habillage, format);
+          }
+        });
+      });
+    </script>
+  </body>
+</html>

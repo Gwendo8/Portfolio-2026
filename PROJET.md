@@ -85,8 +85,8 @@ Fiche : [fonctionnalites/chat.md](fonctionnalites/chat.md)
 
 ### Mini-jeu de ping
 
-Statut : en conception, 3 formes jouables à comparer par l'utilisatrice (2026-12-18)
-Fichiers : `design/variantes/mini-jeu.html`, `design/inspirations/jeu/sources.md`
+Statut : en conception ; forme A choisie (2026-12-18), fenêtre à deux onglets (Échange, Match), 3 habillages à comparer
+Fichiers : `design/variantes/mini-jeu-onglets.html`, `design/variantes/mini-jeu.html`, `design/inspirations/jeu/sources.md`
 Fiche : [fonctionnalites/mini-jeu.md](fonctionnalites/mini-jeu.md)
 
 ### Mise en ligne (Cloudflare Workers, gwendo.fr)
@@ -118,7 +118,6 @@ Fiche : [fonctionnalites/mise-en-ligne.md](fonctionnalites/mise-en-ligne.md)
 
 ## Journal
 
-- 2026-12-18 — Idées « Plus tard » du cahier des charges revues par l'utilisatrice : CV, chat, mini-jeu de ping et infrastructure en fausse 3D gardés ; niveau manga, bureau, île 3D et formulaire de contact abandonnés.
 - 2026-12-18 — Chat (1re idée « plus tard », ordre choisi par l'utilisatrice : chat, mini-jeu, infra, CV quand il sera à jour) : bulle visible partout plutôt qu'une section, à sa demande ; recherche d'inspiration et 3 formes de bulle dans `design/variantes/chat-bulle.html`, sans débordement à 320 px.
 - 2026-12-18 — Design du chat validé par l'utilisatrice (mélange balle de ping et case de manga) et décrit dans `DESIGN.md` : composant « Chat », animation « elle écrit », accessibilité de la fenêtre ; prochaine étape : écrire les questions et réponses.
 - 2026-12-18 — Questions et réponses du chat écrites avec l'utilisatrice et validées (6 questions pour faire connaissance, FR et EN, dans `fonctionnalites/chat.md`) ; brouillon de `chat-bulle.html` remplacé. Prochaine étape : coder le chat.
@@ -128,5 +127,6 @@ Fiche : [fonctionnalites/mise-en-ligne.md](fonctionnalites/mise-en-ligne.md)
 - 2026-12-18 — Chat validé à l'affichage par l'utilisatrice et poussé par elle (mise en ligne automatique sur gwendo.fr). Idée suivante : le mini-jeu de ping.
 - 2026-12-18 — `CAHIER-DES-CHARGES.md` : accroche « deux faces » notée comme choisie par l'utilisatrice, question ouverte sur l'accroche retirée ; décision ajoutée à la fiche Accueil.
 - 2026-12-18 — Mini-jeu de ping (2e idée « plus tard ») : recherche d'inspiration et 3 formes jouables dans `design/variantes/mini-jeu.html` (échange sans fin, match « Prenez-moi un point », jongles), en téléphone et en ordinateur ; à choisir par l'utilisatrice.
+- 2026-12-18 — Mini-jeu : forme A choisie par l'utilisatrice (B et C écartées), avec deux onglets dans la même fenêtre (son idée) : « Échange » adouci et « Match » premier à 5 points. 3 habillages jouables dans `design/variantes/mini-jeu-onglets.html` (la table, le marqueur de club, l'impact manga) ; à choisir.
 
-<!-- ia-kit:synchro arbre=40a9f39a7ced68b861d0ca839fbf5c2b8e2bdf78 projet=de9b00744d86a4419619d3badc7027bf66ea716a : point de synchro des hooks ia-kit, ne pas modifier -->
+<!-- ia-kit:synchro arbre=8fb157a8d1c8b0464fe731a72f545b5324a05640 projet=147844e63fb15a6d673395d4c353829c66187482 : point de synchro des hooks ia-kit, ne pas modifier -->
