@@ -430,19 +430,28 @@
         background: var(--encre);
         border-radius: 0 0 2px 2px;
       }
+      /* Sur la carte : toute la largeur, mais moins haut (demande de l'utilisatrice, 2026-12-18) */
       .carte .b-raquette {
         width: 100%;
-        margin: 4px 0 4px;
-        padding: 9px 14px;
-        font-size: 16px;
+        gap: 8px;
+        margin: 7px 0 1px;
+        padding: 6px 12px 6px 9px;
+        border-radius: 8px;
+        font-size: 14px;
         background: #ffffff;
         color: #14213d;
         border-color: var(--sur-or);
       }
       .carte .b-raquette .raq {
+        width: 15px;
+        height: 15px;
+        margin-bottom: 5px;
         border-color: var(--sur-or);
       }
       .carte .b-raquette .raq::after {
+        width: 4px;
+        height: 8px;
+        margin-left: -2px;
         background: var(--sur-or);
       }
       .carte .b-raquette:hover {

@@ -32,7 +32,7 @@ Toutes les couleurs passent par des variables CSS (`:root` et `[data-theme="dark
 | Trame de points (manga)                   | `--trame`             | `rgba(20,33,61,.16)`   | `rgba(232,240,255,.16)` |
 | Traits de vitesse (manga)                 | `--vitesse`           | `rgba(20,33,61,.07)`   | `rgba(232,240,255,.06)` |
 
-Couleurs fixes, identiques dans les deux thèmes (variables de `index.css`) : le voile sombre des cases de l'inventaire (`#14213d` en fond, dégradé `rgba(15,26,46,…)` de 0,9 en bas à 0,25 en haut), le cadre des téléphones des cartes projets (`#14213d`), le reflet des balles (`#fff`) et les balles blanches du contact (`#e9eef6`). La carte de joueuse garde ses couleurs or en sombre.
+Couleurs fixes, identiques dans les deux thèmes (variables de `index.css`) : le voile sombre des cases de l'inventaire (`#14213d` en fond, dégradé `rgba(15,26,46,…)` de 0,9 en bas à 0,25 en haut), le cadre des téléphones des cartes projets (`#14213d`), le reflet des balles (`#fff`), les balles blanches du contact (`#e9eef6`), et le décor du mini-jeu : raquette du visiteur `#e63946`, la mienne `#1b1b1b`, lignes de la table `#fff`, ombre de la balle `rgba(0,0,0,.22)`. La carte de joueuse garde ses couleurs or en sombre.
 
 Le site n'a ni formulaire ni état d'erreur : pas de couleurs succès, alerte ou erreur en V1.
 
@@ -132,7 +132,7 @@ Couleur `--menthe-texte`, soulignés. Liens du menu et du contact : sans soulign
 
 Fond `--panneau`, bordure 3 px. Effets : `.trame` (points de 1,5 px tous les 8 px) et `.vitesse` (traits en éventail depuis le coin bas gauche). Bulle : ovale, bordure 3 px, pointe en bas à gauche.
 
-**Carte de joueuse** (4e case, sous la bulle) : cadre `--or` avec texte `--sur-or`, penchée à −1,2°, mêmes couleurs en sombre. Photo au service (`ping.jpg`) dans un cadre 3 px ; badge rond du classement (64 px, fond `--balle`, bordure 3 px) en haut à gauche, pour ne pas cacher le visage. Légende : sport et club en Caveat 20 px, points en gras 18 px. En téléphone, photo au format 3/2.
+**Carte de joueuse** (4e case, sous la bulle) : cadre `--or` avec texte `--sur-or`, penchée à −1,2°, mêmes couleurs en sombre. Photo au service (`ping.jpg`) dans un cadre 3 px ; badge rond du classement (64 px, fond `--balle`, bordure 3 px) en haut à gauche, pour ne pas cacher le visage. Sous la photo, le bouton « Prenez la raquette » en petit (voir « Mini-jeu de ping »). Légende : sport et club en Caveat 20 px, points en gras 18 px. Photo moins haute pour laisser la place au bouton : en téléphone, format 2/1 ; en ordinateur, hauteur souple qui descend jusqu'à 110 px (au lieu de 150), pour que la rangée de l'accueil ne grandisse pas.
 
 ### Cartes projets (polaroïds qui se retournent)
 
@@ -178,6 +178,28 @@ Référence : mélange retenu en haut de `design/variantes/chat-bulle.html` (cho
 - **Mention fixe** sous les questions : « Réponses écrites par moi, à l'avance. » en Caveat 17 px `--doux`.
 - **Accessibilité** : la case ouverte est une fenêtre (`dialog`) ; à l'ouverture, le focus va dans la case, Échap la ferme et le focus revient sur la balle ; les nouveaux messages sont annoncés (zone `aria-live="polite"`).
 
+### Mini-jeu de ping « Prenez la raquette »
+
+Références (choix de l'utilisatrice, 2026-12-18) : la fenêtre est l'habillage « 1. La table » de `design/variantes/mini-jeu-onglets.html`, le bouton est la forme 2 de `design/variantes/mini-jeu-bouton.html`. Les règles du jeu (vitesses, renvois, match) sont dans `fonctionnalites/mini-jeu.md` et dans le script de la page d'essai, à reprendre tel quel.
+
+- **Bouton d'ouverture, à deux places** : bouton « trait » (fond `--panneau`, texte `--encre`, bordure 2 px, rayon 10 px), avec devant le texte une petite raquette dessinée en CSS : rond `#e63946` de 22 px, bordure 2 px, manche `--encre` de 6 × 11 px, le tout penché à −35°, 12 px avant le texte. Survol : fond `--or`.
+  - **Panneau « Hors du code »** : sous les chiffres du ping (après le club), avant l'inventaire, calé à gauche ; 17 px, 700, marges intérieures 12 × 20 px (14 px à gauche).
+  - **Carte de joueuse** : sur toute la largeur de la carte, mais moins haut, 7 px sous la photo : 14 px, 700, marges intérieures 6 × 12 px (9 px à gauche), rayon 8 px, raquette de 15 px (manche 4 × 8 px), 8 px avant le texte. Couleurs fixes, comme la carte : fond `#fff`, texte et traits `--sur-or` ; survol : fond `#00a88f`.
+- **Fenêtre** : fond `--panneau`, bordure 3 px `--encre`, en colonne (en-tête, onglets, score, table qui prend le reste).
+  - Téléphone (sous 860 px) : tout l'écran sous l'en-tête du site, bordure seulement en haut.
+  - Ordinateur : case de 420 × 560 px centrée dans l'écran (moins haute si l'écran est petit : 40 px de marge au moins), ombre dure `0 6px 0 var(--encre)`, et derrière un voile sur tout le site (clair `rgba(20,33,61,.35)`, sombre `rgba(0,0,0,.55)`) ; un clic sur le voile ne fait rien.
+- **En-tête** (marges 8 × 12 px) : titre « Prenez la raquette » Bricolage 800 18 px, puis le bouton **Son** et la croix.
+  - Son : pilule de 32 px de haut, bordure 2 px, 14 px 600. Coupé par défaut : fond `--panneau`, mot barré (trait de 2 px). Activé : fond `--or`, texte `--sur-or`. Choix gardé dans le navigateur (`localStorage`, clé `mini-jeu-son`).
+  - Croix « × » : rond de 36 px, bordure 2 px, 800. Nom accessible « Fermer le jeu ».
+- **Onglets « Échange » et « Match »** : les intercalaires du menu en téléphone. Rangée avec marge 4 px en haut et 12 px sur les côtés, trait de 2 px `--encre` en bas ; onglet 15 px 600, 7 × 14 px, fond `--panneau`, bordure 2 px sans bordure basse, coins hauts de 8 px, 4 px entre deux. Actif : fond `--or`, texte `--sur-or`, monte de 3 px. Changer d'onglet remet la table à zéro.
+- **Score**, sur une ligne sous les onglets (6 × 12 px, trait de 2 px en bas) : libellés 14 px `--doux`, chiffres 20 px gras `--encre`, chiffre côté intérieur (« 0 Échanges … Record 12 »). Au match : « Vous » à gauche, « Moi » à droite, « premier à 5 » au milieu en 13 px `--doux` ; une balle `--balle` de 9 px (bordure 1,5 px `--encre`) devant celui qui sert.
+- **Table** (canvas, toute la place restante) : marge de 12 px, plateau `--menthe`, bords blancs de 3 px, ligne du milieu blanche de 1,5 px, filet `--encre` de 6 px qui dépasse de 6 px de chaque côté. Raquettes vues de dessus (rayon : 7,5 % de la largeur, entre 16 et 28 px ; bordure 2 px `--encre` ; manche `--encre`) : la vôtre en bas, rouge, la mienne en haut, noire, à 24 px du bord de table. Balle `--balle` (rayon : 2 % de la largeur, entre 5 et 8 px) avec reflet blanc, et son ombre décalée ; elle grossit jusqu'à 1,5 fois en « l'air ». Pas de pointeur de souris sur la table.
+- **Mots sur la table** (« Point pour vous », « À vous de servir : touchez ») : Caveat 700, 24 à 30 px, `#14213d` avec contour blanc de 5 px (lisible sur la menthe), légèrement penchés.
+- **Message de début et de fin**, par-dessus la table : fond `--panneau` à 84 %, centré ; titre en Caveat 700 28 px `--menthe-texte`, texte 15 px (hauteur de ligne 1,45, 30 caractères de large au plus), bouton plein (« Servir », « Commencer le match », « Rejouer », « Revanche »).
+- **Son de la balle** : `balle.mp3` (0,45 s) joué par Web Audio à chaque départ de raquette ; votre raquette 6 % plus aiguë.
+- **Ouverture et fermeture** : à l'ouverture, le focus va sur le bouton du message de début ; la balle du chat est cachée tant que le jeu est ouvert ; la page derrière ne défile plus. Échap ou la croix ferment le jeu, la partie s'arrête (records gardés : `mini-jeu-echange`, `mini-jeu-victoires`) et le focus revient sur le bouton qui l'a ouvert. En téléphone, toucher un onglet du menu ferme le jeu.
+- **Accessibilité** : fenêtre modale (`dialog`, `aria-modal`) ; onglets en `tablist` (flèches gauche et droite) ; table au clavier (flèches pour la raquette, Espace ou Entrée pour servir), avec un nom qui explique ces touches ; score annoncé (`aria-live="polite"`) ; Son en `aria-pressed`.
+
 ### États vides
 
 Sans objet : tout le contenu est écrit dans le projet.
@@ -194,16 +216,17 @@ Sans objet : tout le contenu est écrit dans le projet.
 
 Deux effets principaux (cartes qui se retournent, balle de ping), plus la chute des balles du contact, en CSS et JavaScript simples : **aucune bibliothèque d'animation à installer**.
 
-| Ce qui bouge                 | Comment                                                                                                                                              | Durée et courbe                                      |
-| ---------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------- |
-| Carte qui se retourne        | `rotateY(180deg)` en 3D (`perspective: 1200px`)                                                                                                      | 0,6 s, `cubic-bezier(.3, 1.4, .5, 1)` (léger rebond) |
-| Balle de ping                | Descend le long de la piste avec le défilement (`--p` de 0 à 1) et va d'un côté à l'autre (`--x = sin(p × 5π)`), écart de ±70 px (±8 px sous 700 px) | Suit le défilement, sans durée                       |
-| Bouton plein au survol       | Monte de 2 px, ombre plus grande                                                                                                                     | 0,15 s                                               |
-| Balles du contact            | Tombent, rebondissent deux fois puis restent posées, à chaque retour sur la section (la pile se vide quand la case a quitté l'écran)                 | 0,9 s par balle, départs décalés                     |
-| Chat : balles « elle écrit » | Rebond vertical de 5 px, trois balles décalées de 0,15 s                                                                                             | 0,9 s en boucle, environ 0,8 s avant la réponse      |
-| Défilement vers une section  | `scroll-behavior: smooth`                                                                                                                            | Navigateur                                           |
+| Ce qui bouge                  | Comment                                                                                                                                              | Durée et courbe                                      |
+| ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------- |
+| Carte qui se retourne         | `rotateY(180deg)` en 3D (`perspective: 1200px`)                                                                                                      | 0,6 s, `cubic-bezier(.3, 1.4, .5, 1)` (léger rebond) |
+| Balle de ping                 | Descend le long de la piste avec le défilement (`--p` de 0 à 1) et va d'un côté à l'autre (`--x = sin(p × 5π)`), écart de ±70 px (±8 px sous 700 px) | Suit le défilement, sans durée                       |
+| Bouton plein au survol        | Monte de 2 px, ombre plus grande                                                                                                                     | 0,15 s                                               |
+| Balles du contact             | Tombent, rebondissent deux fois puis restent posées, à chaque retour sur la section (la pile se vide quand la case a quitté l'écran)                 | 0,9 s par balle, départs décalés                     |
+| Chat : balles « elle écrit »  | Rebond vertical de 5 px, trois balles décalées de 0,15 s                                                                                             | 0,9 s en boucle, environ 0,8 s avant la réponse      |
+| Mini-jeu : balle et raquettes | Dessinées à chaque image (`requestAnimationFrame`, pas de temps plafonné à 33 ms) ; la vôtre suit le doigt ou la souris                              | Temps réel                                           |
+| Défilement vers une section   | `scroll-behavior: smooth`                                                                                                                            | Navigateur                                           |
 
-**`prefers-reduced-motion: reduce`** : défilement direct, cartes et boutons sans transition (la carte change de face d'un coup). La balle du parcours descend toujours avec le défilement, mais sans aller-retour sur les côtés. Les balles du contact sont posées d'emblée, sans chute. Les balles « elle écrit » du chat restent immobiles.
+**`prefers-reduced-motion: reduce`** : défilement direct, cartes et boutons sans transition (la carte change de face d'un coup). La balle du parcours descend toujours avec le défilement, mais sans aller-retour sur les côtés. Les balles du contact sont posées d'emblée, sans chute. Les balles « elle écrit » du chat restent immobiles. Le mini-jeu reste jouable (il ne bouge que si l'on joue) ; seul l'onglet actif ne glisse pas.
 
 Le calcul de la balle se fait dans un écouteur de défilement passif. Le front peut le passer par `requestAnimationFrame` pour rester fluide.
 
@@ -211,17 +234,17 @@ Le calcul de la balle se fait dans un écouteur de défilement passif. Le front 
 
 Vérifier chaque écran à 320, 400, 560, 760, 1020, 1120 et 1440 px, en clair et en sombre.
 
-| Point de rupture      | Ce qui change                                                                                                                                                        |
-| --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ≤ 1120 px (et > 1020) | Cartes projets à 410 px de haut                                                                                                                                      |
-| ≤ 1020 px             | Projets sur 2 colonnes                                                                                                                                               |
-| ≤ 1000 px             | Diplômes sur 2 colonnes                                                                                                                                              |
-| ≤ 860 px              | Menu de la barre remplacé par les intercalaires (en-tête) ; autres projets, spécialité IA et contact sur 1 colonne (bulle en haut de la case des balles)             |
-| ≤ 760 px              | Accueil sur 1 colonne, portrait en premier (format 4/5, 300 px de haut au plus, tête jamais coupée) ; hors du code sur 1 colonne ; scotch de la photo de ping rentré |
-| ≤ 700 px              | Piste du parcours à gauche (12 px), toutes les étapes à droite de la piste                                                                                           |
-| ≤ 560 px              | Projets sur 1 colonne, 320 px de large au plus                                                                                                                       |
-| ≤ 520 px              | Diplômes sur 1 colonne ; dans « autres projets », la description passe sous le nom                                                                                   |
-| ≤ 420 px              | Tableau de l'équipe IA resserré                                                                                                                                      |
-| ≤ 360 px              | En-tête resserré (signature 24 px, boutons plus étroits)                                                                                                             |
+| Point de rupture      | Ce qui change                                                                                                                                                                                              |
+| --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| ≤ 1120 px (et > 1020) | Cartes projets à 410 px de haut                                                                                                                                                                            |
+| ≤ 1020 px             | Projets sur 2 colonnes                                                                                                                                                                                     |
+| ≤ 1000 px             | Diplômes sur 2 colonnes                                                                                                                                                                                    |
+| ≤ 860 px              | Mini-jeu en plein écran sous l'en-tête ; menu de la barre remplacé par les intercalaires (en-tête) ; autres projets, spécialité IA et contact sur 1 colonne (bulle en haut de la case des balles)          |
+| ≤ 760 px              | Accueil sur 1 colonne, portrait en premier (format 4/5, 300 px de haut au plus, tête jamais coupée) ; hors du code sur 1 colonne ; scotch de la photo de ping rentré ; photo de la carte de joueuse en 2/1 |
+| ≤ 700 px              | Piste du parcours à gauche (12 px), toutes les étapes à droite de la piste                                                                                                                                 |
+| ≤ 560 px              | Projets sur 1 colonne, 320 px de large au plus                                                                                                                                                             |
+| ≤ 520 px              | Diplômes sur 1 colonne ; dans « autres projets », la description passe sous le nom                                                                                                                         |
+| ≤ 420 px              | Tableau de l'équipe IA resserré                                                                                                                                                                            |
+| ≤ 360 px              | En-tête resserré (signature 24 px, boutons plus étroits)                                                                                                                                                   |
 
 Aucun défilement horizontal, à aucune largeur.
