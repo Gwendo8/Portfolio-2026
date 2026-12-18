@@ -1,0 +1,1192 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Chat « posez-moi une question » — 3 formes de bulle</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Caveat:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* Chat de questions préparées, visible partout, sans nouvelle section (choix de
+         l'utilisatrice, 2026-12-18). Trois façons de faire la bulle, avec les couleurs de
+         DESIGN.md. Chaque forme montre le téléphone (320 px) fermé et ouvert, puis l'ordinateur.
+         Les questions et réponses sont un brouillon, à réécrire par Gwendoline. */
+      :root {
+        --fond: #e6f2ff;
+        --panneau: #ffffff;
+        --encre: #14213d;
+        --doux: #4a5878;
+        --carreau: rgba(20, 33, 61, 0.08);
+        --emplacement: #d4e6fb;
+        --menthe: #00a88f;
+        --sur-menthe: #14213d;
+        --menthe-texte: #007a68;
+        --or: #ffc233;
+        --sur-or: #14213d;
+        --balle: #ff8a1f;
+        --scotch: rgba(255, 194, 51, 0.55);
+        --trame: rgba(20, 33, 61, 0.16);
+        --vitesse: rgba(20, 33, 61, 0.07);
+        --voile: rgba(20, 33, 61, 0.35);
+      }
+      [data-theme='dark'] {
+        --fond: #0f1a2e;
+        --panneau: #17243d;
+        --encre: #e8f0ff;
+        --doux: #a8b9d6;
+        --carreau: rgba(232, 240, 255, 0.06);
+        --emplacement: #22345a;
+        --menthe: #2fd3b4;
+        --sur-menthe: #0f1a2e;
+        --menthe-texte: #5fe3c9;
+        --scotch: rgba(255, 194, 51, 0.35);
+        --trame: rgba(232, 240, 255, 0.16);
+        --vitesse: rgba(232, 240, 255, 0.06);
+        --voile: rgba(0, 0, 0, 0.55);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font:
+          400 17px/1.6 'Bricolage Grotesque',
+          system-ui,
+          sans-serif;
+        color: var(--encre);
+        background-color: var(--fond);
+        background-image:
+          linear-gradient(var(--carreau) 1px, transparent 1px),
+          linear-gradient(90deg, var(--carreau) 1px, transparent 1px);
+        background-size: 22px 22px;
+      }
+      button {
+        font: inherit;
+        color: inherit;
+      }
+      .page {
+        max-width: 1240px;
+        margin: 0 auto;
+        padding: 24px 20px 80px;
+      }
+      .barre-essai {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        align-items: center;
+        justify-content: space-between;
+      }
+      h1 {
+        font-size: clamp(28px, 5vw, 40px);
+        line-height: 1.1;
+        margin: 0;
+      }
+      .intro {
+        max-width: 72ch;
+        color: var(--doux);
+      }
+      .outil {
+        font:
+          600 14px/1 'Bricolage Grotesque',
+          sans-serif;
+        color: var(--encre);
+        background: transparent;
+        border: 2px solid var(--encre);
+        border-radius: 999px;
+        padding: 7px 11px;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+      .outil .actif {
+        color: var(--menthe-texte);
+      }
+      button:focus-visible,
+      a:focus-visible {
+        outline: 3px solid var(--menthe-texte);
+        outline-offset: 3px;
+      }
+
+      /* ---------- une forme ---------- */
+      .forme {
+        margin-top: 56px;
+        padding-top: 28px;
+        border-top: 2px solid var(--encre);
+      }
+      .forme h2 {
+        font-size: clamp(24px, 4vw, 32px);
+        line-height: 1.15;
+        margin: 0 0 6px;
+      }
+      .forme h2 .note {
+        font-family: 'Caveat', cursive;
+        font-weight: 700;
+        color: var(--menthe-texte);
+        font-size: 0.9em;
+        margin-left: 8px;
+      }
+      .forme p {
+        max-width: 72ch;
+        margin: 6px 0;
+      }
+      .forme .limites {
+        color: var(--doux);
+        font-size: 15px;
+      }
+      .ecrans {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 28px;
+        margin-top: 22px;
+        align-items: flex-start;
+      }
+      .ecrans > .colonne {
+        width: min(320px, 100%);
+        min-width: 0;
+      }
+      .legende {
+        font-family: 'Caveat', cursive;
+        font-size: 22px;
+        font-weight: 700;
+        color: var(--menthe-texte);
+        margin: 0 0 6px;
+      }
+
+      /* ---------- cadres ---------- */
+      .tel,
+      .ordi {
+        position: relative;
+        overflow: hidden;
+        border: 3px solid var(--encre);
+        background-color: var(--fond);
+        background-image:
+          linear-gradient(var(--carreau) 1px, transparent 1px),
+          linear-gradient(90deg, var(--carreau) 1px, transparent 1px);
+        background-size: 22px 22px;
+      }
+      .tel {
+        width: 100%;
+        height: 580px;
+        border-radius: 26px;
+      }
+      .ordi {
+        width: min(900px, 100%);
+        height: 560px;
+        border-radius: 12px;
+      }
+      .entete {
+        position: relative;
+        z-index: 3;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        min-height: 60px;
+        padding: 0 12px;
+        border-bottom: 2px solid var(--encre);
+        background: color-mix(in srgb, var(--fond) 92%, transparent);
+      }
+      .ordi .entete {
+        gap: 16px;
+        padding: 0 20px;
+      }
+      .signature {
+        margin-right: auto;
+        font:
+          700 24px/1 'Caveat',
+          cursive;
+        white-space: nowrap;
+      }
+      .ordi .signature {
+        font-size: 28px;
+      }
+      .entete .outil {
+        padding: 6px 8px;
+        font-size: 13px;
+      }
+      .ordi nav {
+        display: flex;
+        gap: 18px;
+        font:
+          600 15px/1 'Bricolage Grotesque',
+          sans-serif;
+      }
+      .intercalaires {
+        display: flex;
+        gap: 4px;
+        overflow: hidden;
+        padding: 8px 12px 0;
+        border-bottom: 2px solid var(--encre);
+        background: color-mix(in srgb, var(--fond) 92%, transparent);
+        mask-image: linear-gradient(90deg, #000 85%, transparent);
+        position: relative;
+        z-index: 3;
+      }
+      .intercalaires span {
+        flex: none;
+        font:
+          600 14px/1 'Bricolage Grotesque',
+          sans-serif;
+        background: var(--panneau);
+        border: 2px solid var(--encre);
+        border-bottom: 0;
+        border-radius: 8px 8px 0 0;
+        padding: 9px 11px 8px;
+        margin-bottom: -2px;
+      }
+      .intercalaires .actif {
+        background: var(--or);
+        color: var(--sur-or);
+      }
+
+      /* faux contenu de page, pour juger ce que la bulle cache */
+      .contenu {
+        padding: 16px 12px;
+      }
+      .ordi .contenu {
+        padding: 22px 26px;
+      }
+      .titre-section {
+        font:
+          800 26px/1.1 'Bricolage Grotesque',
+          sans-serif;
+        margin: 4px 0 10px;
+      }
+      .texte-faux {
+        font-size: 15px;
+        line-height: 1.45;
+        color: var(--doux);
+        margin: 0 0 10px;
+      }
+      .carte-fausse {
+        background: var(--panneau);
+        border: 2px solid var(--encre);
+        padding: 10px 12px;
+        margin-bottom: 12px;
+        transform: rotate(-1deg);
+        font-size: 15px;
+      }
+      .carte-fausse:nth-child(even) {
+        transform: rotate(1.2deg);
+      }
+      .carte-fausse b {
+        display: block;
+      }
+      .lien-faux {
+        color: var(--menthe-texte);
+        text-decoration: underline;
+      }
+      .grille-ordi {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 14px;
+      }
+      .grille-ordi .carte-fausse {
+        height: 170px;
+      }
+
+      /* ---------- la conversation (commune aux trois formes) ---------- */
+      .conv {
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+      }
+      .conv-tete {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 12px 14px;
+        border-bottom: 2px solid var(--encre);
+      }
+      .conv-tete .titre {
+        font:
+          800 18px/1.1 'Bricolage Grotesque',
+          sans-serif;
+        margin: 0;
+      }
+      .conv-tete .sous {
+        font:
+          700 18px/1 'Caveat',
+          cursive;
+        color: var(--menthe-texte);
+        margin: 2px 0 0;
+      }
+      .conv-tete .fermer {
+        margin-left: auto;
+        font:
+          600 14px/1 'Bricolage Grotesque',
+          sans-serif;
+        background: var(--panneau);
+        border: 2px solid var(--encre);
+        border-radius: 999px;
+        padding: 7px 11px;
+        cursor: pointer;
+      }
+      .fil {
+        flex: 1;
+        overflow-y: auto;
+        padding: 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      /* message de Gwendoline : bulle de manga, bordure d'encre, pointe en bas à gauche */
+      .msg {
+        max-width: 88%;
+        font-size: 15px;
+        line-height: 1.45;
+        padding: 9px 12px;
+        border: 2px solid var(--encre);
+        position: relative;
+      }
+      .msg.elle {
+        align-self: flex-start;
+        background: var(--panneau);
+        border-radius: 16px 16px 16px 4px;
+      }
+      /* question du visiteur : post-it or, à droite */
+      .msg.vous {
+        align-self: flex-end;
+        background: var(--or);
+        color: var(--sur-or);
+        font-weight: 600;
+        border-radius: 16px 16px 4px 16px;
+      }
+      /* « elle écrit » : trois balles de ping qui rebondissent */
+      .ecrit {
+        display: flex;
+        gap: 5px;
+        padding: 4px 2px;
+      }
+      .ecrit i {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: var(--balle);
+        animation: rebond 0.9s infinite;
+      }
+      .ecrit i:nth-child(2) {
+        animation-delay: 0.15s;
+      }
+      .ecrit i:nth-child(3) {
+        animation-delay: 0.3s;
+      }
+      @keyframes rebond {
+        50% {
+          transform: translateY(-5px);
+        }
+      }
+      .puces {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        padding: 10px 14px 6px;
+        border-top: 2px solid var(--encre);
+      }
+      .puces button {
+        font:
+          600 14px/1.2 'Bricolage Grotesque',
+          sans-serif;
+        background: var(--panneau);
+        border: 2px solid var(--encre);
+        border-radius: 999px;
+        padding: 7px 11px;
+        cursor: pointer;
+        text-align: left;
+      }
+      .puces button:hover {
+        background: var(--or);
+        color: var(--sur-or);
+      }
+      .pas-ia {
+        font:
+          700 17px/1.2 'Caveat',
+          cursive;
+        color: var(--doux);
+        padding: 0 14px 10px;
+        margin: 0;
+      }
+
+      /* ---------- A : la balle de service ---------- */
+      .balle-chat {
+        position: absolute;
+        z-index: 4;
+        right: 14px;
+        bottom: 14px;
+        width: 58px;
+        height: 58px;
+        border-radius: 50%;
+        border: 3px solid var(--encre);
+        background:
+          radial-gradient(circle at 32% 30%, #fff 0 9%, transparent 10%), var(--balle);
+        box-shadow: 0 4px 0 var(--encre);
+        cursor: pointer;
+        display: grid;
+        place-items: center;
+      }
+      /* petit « ? » manuscrit dans la balle */
+      .balle-chat::after {
+        content: '?';
+        font:
+          700 30px/1 'Caveat',
+          cursive;
+        color: var(--encre);
+      }
+      [data-theme='dark'] .balle-chat::after {
+        color: #14213d;
+      }
+      .ecriteau {
+        position: absolute;
+        z-index: 4;
+        right: 80px;
+        bottom: 30px;
+        font:
+          700 21px/1 'Caveat',
+          cursive;
+        color: var(--menthe-texte);
+        transform: rotate(-4deg);
+        white-space: nowrap;
+      }
+      .ecriteau::after {
+        content: '→';
+        margin-left: 4px;
+      }
+      /* fenêtre ouverte : feuille de carnet scotchée */
+      .feuille {
+        position: absolute;
+        z-index: 5;
+        background: var(--panneau);
+        border: 2px solid var(--encre);
+        box-shadow: 6px 6px 0 var(--encre);
+        display: flex;
+        flex-direction: column;
+      }
+      .feuille::before {
+        content: '';
+        position: absolute;
+        top: -12px;
+        left: 50%;
+        width: 84px;
+        height: 22px;
+        background: var(--scotch);
+        transform: translateX(-50%) rotate(-3deg);
+      }
+      .ordi .feuille.a {
+        right: 22px;
+        bottom: 92px;
+        width: 370px;
+        height: 400px;
+        transform: rotate(-0.8deg);
+      }
+      .ordi .feuille.a ~ .balle-chat {
+        bottom: 22px;
+        right: 22px;
+      }
+      /* téléphone : la feuille monte du bas et prend presque tout l'écran */
+      .voile {
+        position: absolute;
+        inset: 0;
+        z-index: 4;
+        background: var(--voile);
+      }
+      .tel .feuille.monte {
+        left: 8px;
+        right: 8px;
+        bottom: 0;
+        top: 70px;
+        box-shadow: none;
+        border-bottom: 0;
+        border-radius: 14px 14px 0 0;
+      }
+
+      /* ---------- B : la bulle qui se fait discrète ---------- */
+      .bulle-manga {
+        position: absolute;
+        z-index: 4;
+        right: 14px;
+        bottom: 22px;
+        background: var(--panneau);
+        border: 3px solid var(--encre);
+        border-radius: 50% / 46%;
+        padding: 14px 20px;
+        font:
+          800 16px/1.15 'Bricolage Grotesque',
+          sans-serif;
+        cursor: pointer;
+        box-shadow: 4px 4px 0 var(--encre);
+        text-align: center;
+      }
+      /* pointe de la bulle, en bas à droite (vers le coin de l'écran) */
+      .bulle-manga::after {
+        content: '';
+        position: absolute;
+        right: 18px;
+        bottom: -14px;
+        width: 18px;
+        height: 18px;
+        background: var(--panneau);
+        border-right: 3px solid var(--encre);
+        border-bottom: 3px solid var(--encre);
+        transform: skewX(-30deg) rotate(20deg);
+      }
+      .bulle-manga small {
+        display: block;
+        font:
+          700 18px/1 'Caveat',
+          cursive;
+        color: var(--menthe-texte);
+        margin-top: 2px;
+      }
+      /* pendant la lecture : la bulle se réduit à un « ? » */
+      .bulle-manga.petite {
+        padding: 6px 15px;
+        font:
+          700 30px/1 'Caveat',
+          cursive;
+        bottom: 18px;
+      }
+      .bulle-manga.petite::after {
+        right: 10px;
+        bottom: -12px;
+        width: 14px;
+        height: 14px;
+      }
+      /* fenêtre ouverte : case de manga plein écran en téléphone, à côté de la bulle en ordinateur */
+      .case-conv {
+        position: absolute;
+        z-index: 5;
+        background: var(--panneau);
+        border: 3px solid var(--encre);
+        display: flex;
+        flex-direction: column;
+        background-image: radial-gradient(var(--trame) 1px, transparent 1.5px);
+        background-size: 8px 8px;
+      }
+      .case-conv .conv-tete,
+      .case-conv .puces,
+      .case-conv .pas-ia {
+        background: var(--panneau);
+      }
+      .tel .case-conv {
+        inset: 60px 0 0;
+        border-width: 3px 0 0;
+      }
+      .ordi .case-conv {
+        right: 22px;
+        bottom: 22px;
+        width: 380px;
+        height: 420px;
+        box-shadow: 8px 8px 0 var(--encre);
+      }
+
+      /* ---------- C : dans l'en-tête ---------- */
+      .btn-question {
+        position: relative;
+        font:
+          600 13px/1 'Bricolage Grotesque',
+          sans-serif;
+        background: var(--or);
+        color: var(--sur-or);
+        border: 2px solid var(--encre);
+        border-radius: 999px;
+        padding: 6px 9px;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+      /* petite pointe de bulle sous le bouton */
+      .btn-question::after {
+        content: '';
+        position: absolute;
+        left: 10px;
+        bottom: -7px;
+        width: 8px;
+        height: 8px;
+        background: var(--or);
+        border-right: 2px solid var(--encre);
+        border-bottom: 2px solid var(--encre);
+        transform: rotate(45deg);
+      }
+      /* en téléphone, « Question ? » ferait déborder la barre de 45 px à 320 px (mesuré) :
+         le bouton se réduit à un « ? » manuscrit */
+      .btn-question.petit {
+        font:
+          700 22px/1 'Caveat',
+          cursive;
+        padding: 2px 10px 4px;
+      }
+      .ordi .btn-question {
+        font-size: 14px;
+        padding: 7px 12px;
+      }
+      /* fenêtre ouverte : post-it qui tombe sous l'en-tête */
+      .postit {
+        position: absolute;
+        z-index: 5;
+        background: var(--panneau);
+        border: 2px solid var(--encre);
+        box-shadow: 6px 6px 0 var(--encre);
+        display: flex;
+        flex-direction: column;
+      }
+      .postit .conv-tete {
+        background: var(--or);
+        color: var(--sur-or);
+      }
+      .postit .conv-tete .sous {
+        color: var(--sur-or);
+      }
+      .tel .postit {
+        top: 66px;
+        left: 8px;
+        right: 8px;
+        bottom: 8px;
+      }
+      .ordi .postit {
+        top: 70px;
+        right: 120px;
+        width: 380px;
+        height: 420px;
+        transform: rotate(0.8deg);
+      }
+
+      /* ---------- mélange retenu : balle de A, case de manga de B ---------- */
+      .ordi .case-conv.au-dessus {
+        bottom: 90px;
+        height: 390px;
+      }
+      .ordi .case-conv.au-dessus ~ .balle-chat {
+        right: 22px;
+        bottom: 22px;
+      }
+
+      /* sous 700 px, l'aperçu d'ordinateur n'a pas la place : on prévient */
+      .trop-etroit {
+        display: none;
+        color: var(--doux);
+        font-size: 15px;
+      }
+      @media (max-width: 700px) {
+        .ordi {
+          display: none;
+        }
+        .trop-etroit {
+          display: block;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .ecrit i {
+          animation: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <div class="barre-essai">
+        <h1>Le chat : 3 formes de bulle</h1>
+        <button class="outil" id="theme" aria-pressed="false">
+          Thème : <span class="actif">clair</span>
+        </button>
+      </div>
+      <p class="intro">
+        Une bulle visible partout, sans nouvelle section. Chaque forme montre le téléphone à 320 px
+        (fermé, puis ouvert) et l'ordinateur ouvert. Les questions et les réponses sont un
+        <strong>brouillon</strong> : vous les réécrirez. Les petites questions en bas de chaque
+        conversation sont cliquables, pour voir l'effet.
+      </p>
+
+      <!-- ================= mélange retenu ================= -->
+      <section class="forme" aria-labelledby="titre-m">
+        <h2 id="titre-m">Mélange retenu : la balle de A, la case de B <span class="note">votre choix</span></h2>
+        <p>
+          Fermé : la balle de ping orange avec son « ? », toujours de la même taille, et le mot
+          « Une question ? » à l'arrivée. Ouvert : la conversation dans une case de manga, en plein
+          écran sous l'en-tête en téléphone, juste au-dessus de la balle en ordinateur (la balle
+          referme alors le chat).
+        </p>
+        <div class="ecrans">
+          <div class="colonne">
+            <p class="legende">téléphone, à l'arrivée</p>
+            <div class="tel">
+              <div class="entete">
+                <span class="signature">Gwendoline D.</span>
+                <span class="outil">FR / EN</span><span class="outil">Thème</span>
+              </div>
+              <div class="intercalaires">
+                <span>Projets</span><span>IA</span><span>Parcours</span><span>Hors du code</span>
+              </div>
+              <div class="contenu">
+                <p class="titre-section">Gwendoline Dardari</p>
+                <p class="texte-faux">Alternante DevOps chez M‑Energies. En mastère au CESI.</p>
+                <div class="carte-fausse">
+                  <b>Deux faces :</b>le code avec mes agents IA, et le tennis de table.
+                </div>
+                <div class="carte-fausse" style="height: 150px"><b>Carte de joueuse</b></div>
+              </div>
+              <span class="ecriteau">Une question ?</span>
+              <button class="balle-chat" aria-label="Posez-moi une question"></button>
+            </div>
+          </div>
+          <div class="colonne">
+            <p class="legende">téléphone, en lisant</p>
+            <div class="tel">
+              <div class="entete">
+                <span class="signature">Gwendoline D.</span>
+                <span class="outil">FR / EN</span><span class="outil">Thème</span>
+              </div>
+              <div class="intercalaires">
+                <span class="actif">Projets</span><span>IA</span><span>Parcours</span>
+                <span>Hors du code</span>
+              </div>
+              <div class="contenu">
+                <p class="titre-section">Projets</p>
+                <p class="texte-faux">Quatre applis que j'ai construites, de la base à l'écran.</p>
+                <div class="carte-fausse"><b>Platine</b>Gestion d'un club de tennis de table</div>
+                <div class="carte-fausse"><b>Mijote</b>Planning des repas de la semaine</div>
+                <div class="carte-fausse"><b>ia-kit</b>Mes agents IA, en équipe</div>
+                <div class="carte-fausse"><b>SneakAI</b>La marque d'une chaussure, d'une photo</div>
+              </div>
+              <button class="balle-chat" aria-label="Posez-moi une question"></button>
+            </div>
+          </div>
+          <div class="colonne">
+            <p class="legende">téléphone, ouvert</p>
+            <div class="tel">
+              <div class="entete">
+                <span class="signature">Gwendoline D.</span>
+                <span class="outil">FR / EN</span><span class="outil">Thème</span>
+              </div>
+              <div class="case-conv">
+                <div class="conv" style="flex: 1">
+                  <div class="conv-tete">
+                    <div>
+                      <p class="titre">Posez-moi une question</p>
+                      <p class="sous">je réponds tout de suite</p>
+                    </div>
+                    <button class="fermer">Fermer</button>
+                  </div>
+                  <div class="fil"></div>
+                  <div class="puces"></div>
+                  <p class="pas-ia">Réponses écrites à l'avance par moi, pas par une IA.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="ecrans">
+          <div class="ordi">
+            <div class="entete">
+              <span class="signature">Gwendoline D.</span>
+              <nav><span>Projets</span><span>IA</span><span>Parcours</span><span>Hors du code</span><span>Contact</span></nav>
+              <span class="outil">FR / EN</span><span class="outil">Thème</span>
+            </div>
+            <div class="contenu">
+              <p class="titre-section">Projets</p>
+              <div class="grille-ordi">
+                <div class="carte-fausse"><b>Platine</b></div>
+                <div class="carte-fausse"><b>Mijote</b></div>
+                <div class="carte-fausse"><b>ia-kit</b></div>
+                <div class="carte-fausse"><b>SneakAI</b></div>
+              </div>
+            </div>
+            <div class="case-conv au-dessus">
+              <div class="conv" style="flex: 1">
+                  <div class="conv-tete">
+                    <div>
+                      <p class="titre">Posez-moi une question</p>
+                      <p class="sous">je réponds tout de suite</p>
+                    </div>
+                    <button class="fermer">Fermer</button>
+                  </div>
+                  <div class="fil"></div>
+                  <div class="puces"></div>
+                  <p class="pas-ia">Réponses écrites à l'avance par moi, pas par une IA.</p>
+                </div>
+            </div>
+            <button class="balle-chat" aria-label="Fermer le chat"></button>
+          </div>
+          <p class="trop-etroit">Ouvrez cette page sur un écran plus large pour voir l'ordinateur.</p>
+        </div>
+      </section>
+
+      <!-- ================= A ================= -->
+      <section class="forme" aria-labelledby="titre-a">
+        <h2 id="titre-a">A. La balle de service </h2>
+        <p>
+          Une balle de ping orange, en bas à droite, avec un « ? » écrit à la main. Un petit mot
+          manuscrit « Une question ? » l'accompagne à l'arrivée, puis disparaît après quelques
+          secondes. Ouverte, la conversation est une feuille de carnet scotchée ; en téléphone, elle
+          monte du bas et prend presque tout l'écran.
+        </p>
+        <p class="limites">
+          Limite : la balle (58 px) cache toujours un petit coin de page en téléphone. Elle reste
+          petite et dans le coin, là où il y a le moins de texte.
+        </p>
+        <div class="ecrans">
+          <div class="colonne">
+            <p class="legende">téléphone, en lisant</p>
+            <div class="tel" data-forme="a">
+              <div class="entete">
+                <span class="signature">Gwendoline D.</span>
+                <span class="outil">FR / EN</span><span class="outil">Thème</span>
+              </div>
+              <div class="intercalaires">
+                <span class="actif">Projets</span><span>IA</span><span>Parcours</span>
+                <span>Hors du code</span>
+              </div>
+              <div class="contenu">
+                <p class="titre-section">Projets</p>
+                <p class="texte-faux">Quatre applis que j'ai construites, de la base à l'écran.</p>
+                <div class="carte-fausse"><b>Platine</b>Gestion d'un club de tennis de table</div>
+                <div class="carte-fausse"><b>Mijote</b>Planning des repas de la semaine</div>
+                <div class="carte-fausse"><b>ia-kit</b>Mes agents IA, en équipe</div>
+                <div class="carte-fausse"><b>SneakAI</b>La marque d'une chaussure, d'une photo</div>
+              </div>
+              <span class="ecriteau">Une question ?</span>
+              <button class="balle-chat" aria-label="Posez-moi une question"></button>
+            </div>
+          </div>
+          <div class="colonne">
+            <p class="legende">téléphone, ouvert</p>
+            <div class="tel">
+              <div class="entete">
+                <span class="signature">Gwendoline D.</span>
+                <span class="outil">FR / EN</span><span class="outil">Thème</span>
+              </div>
+              <div class="voile"></div>
+              <div class="feuille monte">
+                <div class="conv" style="flex: 1">
+                  <div class="conv-tete">
+                    <div>
+                      <p class="titre">Posez-moi une question</p>
+                      <p class="sous">je réponds tout de suite</p>
+                    </div>
+                    <button class="fermer">Fermer</button>
+                  </div>
+                  <div class="fil"></div>
+                  <div class="puces"></div>
+                  <p class="pas-ia">Réponses écrites à l'avance par moi, pas par une IA.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="ecrans">
+          <div class="ordi">
+            <div class="entete">
+              <span class="signature">Gwendoline D.</span>
+              <nav><span>Projets</span><span>IA</span><span>Parcours</span><span>Hors du code</span><span>Contact</span></nav>
+              <span class="outil">FR / EN</span><span class="outil">Thème</span>
+            </div>
+            <div class="contenu">
+              <p class="titre-section">Projets</p>
+              <div class="grille-ordi">
+                <div class="carte-fausse"><b>Platine</b></div>
+                <div class="carte-fausse"><b>Mijote</b></div>
+                <div class="carte-fausse"><b>ia-kit</b></div>
+                <div class="carte-fausse"><b>SneakAI</b></div>
+              </div>
+            </div>
+            <div class="feuille a">
+              <div class="conv" style="flex: 1">
+                <div class="conv-tete">
+                  <div>
+                    <p class="titre">Posez-moi une question</p>
+                    <p class="sous">je réponds tout de suite</p>
+                  </div>
+                  <button class="fermer">Fermer</button>
+                </div>
+                <div class="fil"></div>
+                <div class="puces"></div>
+                <p class="pas-ia">Réponses écrites à l'avance par moi, pas par une IA.</p>
+              </div>
+            </div>
+            <button class="balle-chat" aria-label="Fermer le chat"></button>
+          </div>
+          <p class="trop-etroit">Ouvrez cette page sur un écran plus large pour voir l'ordinateur.</p>
+        </div>
+      </section>
+
+      <!-- ================= B ================= -->
+      <section class="forme" aria-labelledby="titre-b">
+        <h2 id="titre-b">B. La bulle de manga qui se fait discrète</h2>
+        <p>
+          Une bulle de manga (comme celle de l'accueil) qui dit « Une question ? ». Elle est grande à
+          l'arrivée et en bas de page, puis se réduit à un simple « ? » pendant la lecture. Ouverte,
+          la conversation est une case de manga, en plein écran sous l'en-tête en téléphone.
+        </p>
+        <p class="limites">
+          Limite : la bulle change de taille en cours de lecture, ce qui peut attirer l'œil au mauvais
+          moment. Grande, elle cache une bonne part du bas de l'écran en téléphone.
+        </p>
+        <div class="ecrans">
+          <div class="colonne">
+            <p class="legende">téléphone, à l'arrivée</p>
+            <div class="tel">
+              <div class="entete">
+                <span class="signature">Gwendoline D.</span>
+                <span class="outil">FR / EN</span><span class="outil">Thème</span>
+              </div>
+              <div class="intercalaires">
+                <span>Projets</span><span>IA</span><span>Parcours</span><span>Hors du code</span>
+              </div>
+              <div class="contenu">
+                <p class="titre-section">Gwendoline Dardari</p>
+                <p class="texte-faux">Alternante DevOps chez M‑Energies. En mastère au CESI.</p>
+                <div class="carte-fausse">
+                  <b>Deux faces :</b>le code avec mes agents IA, et le tennis de table.
+                </div>
+                <div class="carte-fausse" style="height: 150px"><b>Carte de joueuse</b></div>
+              </div>
+              <button class="bulle-manga">Une question ?<small>je réponds</small></button>
+            </div>
+          </div>
+          <div class="colonne">
+            <p class="legende">téléphone, en lisant</p>
+            <div class="tel">
+              <div class="entete">
+                <span class="signature">Gwendoline D.</span>
+                <span class="outil">FR / EN</span><span class="outil">Thème</span>
+              </div>
+              <div class="intercalaires">
+                <span class="actif">Projets</span><span>IA</span><span>Parcours</span>
+                <span>Hors du code</span>
+              </div>
+              <div class="contenu">
+                <p class="titre-section">Projets</p>
+                <p class="texte-faux">Quatre applis que j'ai construites, de la base à l'écran.</p>
+                <div class="carte-fausse"><b>Platine</b>Gestion d'un club de tennis de table</div>
+                <div class="carte-fausse"><b>Mijote</b>Planning des repas de la semaine</div>
+                <div class="carte-fausse"><b>ia-kit</b>Mes agents IA, en équipe</div>
+                <div class="carte-fausse"><b>SneakAI</b>La marque d'une chaussure, d'une photo</div>
+              </div>
+              <button class="bulle-manga petite" aria-label="Posez-moi une question">?</button>
+            </div>
+          </div>
+          <div class="colonne">
+            <p class="legende">téléphone, ouvert</p>
+            <div class="tel">
+              <div class="entete">
+                <span class="signature">Gwendoline D.</span>
+                <span class="outil">FR / EN</span><span class="outil">Thème</span>
+              </div>
+              <div class="case-conv">
+                <div class="conv" style="flex: 1">
+                  <div class="conv-tete">
+                    <div>
+                      <p class="titre">Posez-moi une question</p>
+                      <p class="sous">je réponds tout de suite</p>
+                    </div>
+                    <button class="fermer">Fermer</button>
+                  </div>
+                  <div class="fil"></div>
+                  <div class="puces"></div>
+                  <p class="pas-ia">Réponses écrites à l'avance par moi, pas par une IA.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="ecrans">
+          <div class="ordi">
+            <div class="entete">
+              <span class="signature">Gwendoline D.</span>
+              <nav><span>Projets</span><span>IA</span><span>Parcours</span><span>Hors du code</span><span>Contact</span></nav>
+              <span class="outil">FR / EN</span><span class="outil">Thème</span>
+            </div>
+            <div class="contenu">
+              <p class="titre-section">Projets</p>
+              <div class="grille-ordi">
+                <div class="carte-fausse"><b>Platine</b></div>
+                <div class="carte-fausse"><b>Mijote</b></div>
+                <div class="carte-fausse"><b>ia-kit</b></div>
+                <div class="carte-fausse"><b>SneakAI</b></div>
+              </div>
+            </div>
+            <div class="case-conv">
+              <div class="conv" style="flex: 1">
+                <div class="conv-tete">
+                  <div>
+                    <p class="titre">Posez-moi une question</p>
+                    <p class="sous">je réponds tout de suite</p>
+                  </div>
+                  <button class="fermer">Fermer</button>
+                </div>
+                <div class="fil"></div>
+                <div class="puces"></div>
+                <p class="pas-ia">Réponses écrites à l'avance par moi, pas par une IA.</p>
+              </div>
+            </div>
+          </div>
+          <p class="trop-etroit">Ouvrez cette page sur un écran plus large pour voir l'ordinateur.</p>
+        </div>
+      </section>
+
+      <!-- ================= C ================= -->
+      <section class="forme" aria-labelledby="titre-c">
+        <h2 id="titre-c">C. Un bouton dans l'en-tête</h2>
+        <p>
+          Un petit bouton or en forme de bulle dans la barre du haut (« Une question ? » en ordinateur, un simple « ? » en téléphone), à côté de FR /
+          EN et Thème. Rien ne flotte sur la page. Ouvert, un post-it descend sous l'en-tête.
+        </p>
+        <p class="limites">
+          Limite : à 320 px, la barre est déjà pleine : « Question ? » en toutes lettres la faisait
+          déborder, d'où le simple « ? », moins parlant. L'effet « bulle de chat » est aussi moins
+          évident qu'en bas à droite.
+        </p>
+        <div class="ecrans">
+          <div class="colonne">
+            <p class="legende">téléphone, en lisant</p>
+            <div class="tel" id="tel-c">
+              <div class="entete">
+                <span class="signature">Gwendoline D.</span>
+                <button class="btn-question petit" aria-label="Posez-moi une question">?</button>
+                <span class="outil">FR / EN</span><span class="outil">Thème</span>
+              </div>
+              <div class="intercalaires">
+                <span class="actif">Projets</span><span>IA</span><span>Parcours</span>
+                <span>Hors du code</span>
+              </div>
+              <div class="contenu">
+                <p class="titre-section">Projets</p>
+                <p class="texte-faux">Quatre applis que j'ai construites, de la base à l'écran.</p>
+                <div class="carte-fausse"><b>Platine</b>Gestion d'un club de tennis de table</div>
+                <div class="carte-fausse"><b>Mijote</b>Planning des repas de la semaine</div>
+                <div class="carte-fausse"><b>ia-kit</b>Mes agents IA, en équipe</div>
+                <div class="carte-fausse"><b>SneakAI</b>La marque d'une chaussure, d'une photo</div>
+              </div>
+            </div>
+          </div>
+          <div class="colonne">
+            <p class="legende">téléphone, ouvert</p>
+            <div class="tel">
+              <div class="entete">
+                <span class="signature">Gwendoline D.</span>
+                <button class="btn-question petit" aria-label="Posez-moi une question">?</button>
+                <span class="outil">FR / EN</span><span class="outil">Thème</span>
+              </div>
+              <div class="voile"></div>
+              <div class="postit">
+                <div class="conv" style="flex: 1">
+                  <div class="conv-tete">
+                    <div>
+                      <p class="titre">Posez-moi une question</p>
+                      <p class="sous">je réponds tout de suite</p>
+                    </div>
+                    <button class="fermer">Fermer</button>
+                  </div>
+                  <div class="fil"></div>
+                  <div class="puces"></div>
+                  <p class="pas-ia">Réponses écrites à l'avance par moi, pas par une IA.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="ecrans">
+          <div class="ordi">
+            <div class="entete">
+              <span class="signature">Gwendoline D.</span>
+              <nav><span>Projets</span><span>IA</span><span>Parcours</span><span>Hors du code</span><span>Contact</span></nav>
+              <button class="btn-question">Une question ?</button>
+              <span class="outil">FR / EN</span><span class="outil">Thème</span>
+            </div>
+            <div class="contenu">
+              <p class="titre-section">Projets</p>
+              <div class="grille-ordi">
+                <div class="carte-fausse"><b>Platine</b></div>
+                <div class="carte-fausse"><b>Mijote</b></div>
+                <div class="carte-fausse"><b>ia-kit</b></div>
+                <div class="carte-fausse"><b>SneakAI</b></div>
+              </div>
+            </div>
+            <div class="postit">
+              <div class="conv" style="flex: 1">
+                <div class="conv-tete">
+                  <div>
+                    <p class="titre">Posez-moi une question</p>
+                    <p class="sous">je réponds tout de suite</p>
+                  </div>
+                  <button class="fermer">Fermer</button>
+                </div>
+                <div class="fil"></div>
+                <div class="puces"></div>
+                <p class="pas-ia">Réponses écrites à l'avance par moi, pas par une IA.</p>
+              </div>
+            </div>
+          </div>
+          <p class="trop-etroit">Ouvrez cette page sur un écran plus large pour voir l'ordinateur.</p>
+        </div>
+      </section>
+    </div>
+
+    <script>
+      // Bascule clair / sombre de la page d'essai
+      const bouton = document.getElementById('theme');
+      bouton.addEventListener('click', () => {
+        const sombre = document.documentElement.dataset.theme !== 'dark';
+        document.documentElement.dataset.theme = sombre ? 'dark' : 'light';
+        bouton.setAttribute('aria-pressed', String(sombre));
+        bouton.querySelector('.actif').textContent = sombre ? 'sombre' : 'clair';
+      });
+
+      // Brouillon des questions et réponses : à réécrire par Gwendoline
+      const QR = [
+        [
+          'Pourquoi le tennis de table ?',
+          "Brouillon : j'y joue en compétition au SAV TT Verdun (1653 points). C'est un sport de réflexes et de tactique, un peu comme le débogage.",
+        ],
+        [
+          'Plutôt comment en équipe ?',
+          "Brouillon : j'aime comprendre le besoin avant de coder, et je pose beaucoup de questions. Le sport m'a appris à encaisser une défaite et à repartir.",
+        ],
+        [
+          'Votre animé préféré ?',
+          'Brouillon : Naruto, Death Note, Hunter × Hunter… difficile de choisir.',
+        ],
+        [
+          'Pourquoi les agents IA ?',
+          "Brouillon : je les utilise tous les jours pour coder, et je construis ma propre équipe d'agents (ia-kit).",
+        ],
+        [
+          'Disponible quand ?',
+          'Brouillon : en CDI dès septembre 2027, dans le Grand Est ou au Luxembourg.',
+        ],
+      ];
+
+      // Remplit chaque conversation : message d'accueil, une question déjà posée, et les puces
+      document.querySelectorAll('.conv').forEach((conv) => {
+        const fil = conv.querySelector('.fil');
+        const puces = conv.querySelector('.puces');
+        const message = (qui, texte) => {
+          const m = document.createElement('div');
+          m.className = 'msg ' + qui;
+          m.textContent = texte;
+          fil.append(m);
+          fil.scrollTop = fil.scrollHeight;
+          return m;
+        };
+        message('elle', 'Bonjour ! Choisissez une question en bas, je vous réponds.');
+        message('vous', QR[0][0]);
+        message('elle', QR[0][1]);
+        QR.slice(1).forEach(([q, r]) => {
+          const b = document.createElement('button');
+          b.textContent = q;
+          b.addEventListener('click', () => {
+            message('vous', q);
+            const ecrit = message('elle', '');
+            ecrit.innerHTML = '<span class="ecrit" aria-label="Gwendoline écrit"><i></i><i></i><i></i></span>';
+            setTimeout(() => {
+              ecrit.textContent = r;
+              fil.scrollTop = fil.scrollHeight;
+            }, 800);
+            b.remove();
+          });
+          puces.append(b);
+        });
+      });
+    </script>
+  </body>
+</html>

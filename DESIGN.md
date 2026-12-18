@@ -164,6 +164,20 @@ Bordure 3 px, rayon 14 px, ombre dure de 6 px en bas. Chiffres dans des blocs `-
 
 Une grande case manga (bordure 3 px, ombre dure 8 px). À gauche, sur les traits de vitesse : tampon penché, titre « À vous de servir. », sous-titre en Caveat 30 px `--menthe-texte`, disponibilité (date surlignée) et zone, grande adresse e-mail (coupure possible après le « @ », `overflow-wrap: break-word`), boutons « Écrivez-moi » (plein) et « Copier l'adresse » (trait, confirme « Copiée ✓ »), puis petits liens avec icône (téléphone, LinkedIn, GitHub). À droite, sur la trame `--emplacement` : une bulle centrée en hauteur (en haut sous 860 px) et une pile de balles de ping posée en bas, plus haute au centre (balles orange, quelques blanches).
 
+### Chat « posez-moi une question »
+
+Référence : mélange retenu en haut de `design/variantes/chat-bulle.html` (choix de l'utilisatrice, 2026-12-18). Questions préparées, réponses écrites par Gwendoline, aucune IA.
+
+- **Balle (fermé)** : fixée en bas à droite à 14 px des bords (22 px en ordinateur), sur toutes les sections. Rond de 58 px, fond `--balle` avec reflet blanc en haut à gauche, bordure 3 px `--encre`, ombre dure `0 4px 0 var(--encre)`, « ? » en Caveat 700 30 px couleur `#14213d` dans les deux thèmes. Nom accessible : « Posez-moi une question » (« Fermer le chat » quand il est ouvert).
+- **Mot d'accueil** : « Une question ? » en Caveat 700 21 px `--menthe-texte`, penché à −4°, à gauche de la balle, avec une flèche ; visible à l'arrivée, puis il disparaît après quelques secondes.
+- **Case ouverte** : case de manga (fond `--panneau` avec trame de points `--trame` tous les 8 px, bordure 3 px `--encre`). En téléphone (sous 860 px), elle occupe tout l'écran sous l'en-tête, bordure seulement en haut. En ordinateur : 380 × 390 px, au-dessus de la balle (90 px du bas, 22 px de la droite), ombre dure `8px 8px 0 var(--encre)` ; la balle reste visible et referme le chat.
+- **En-tête de la case** : titre Bricolage 800 18 px « Posez-moi une question », sous-titre Caveat 18 px `--menthe-texte`, bouton « Fermer » en pilule (bordure 2 px). Trait de 2 px en dessous.
+- **Messages** : 15 px, hauteur de ligne 1,45, bordure 2 px `--encre`, largeur 88 % au plus. Réponse de Gwendoline à gauche, fond `--panneau`, coins 16/16/16/4 px. Question du visiteur à droite, fond `--or`, texte `--sur-or` en 600, coins 16/16/4/16 px.
+- **« Elle écrit »** : trois balles `--balle` de 9 px qui rebondissent de 5 px (0,9 s, décalées de 0,15 s), environ 0,8 s avant la réponse.
+- **Questions à cliquer** : pilules sous un trait de 2 px (Bricolage 600 14 px, fond `--panneau`, bordure 2 px ; survol `--or`). Une question posée disparaît de la liste.
+- **Mention fixe** sous les questions : « Réponses écrites à l'avance par moi, pas par une IA. » en Caveat 17 px `--doux`.
+- **Accessibilité** : la case ouverte est une fenêtre (`dialog`) ; à l'ouverture, le focus va dans la case, Échap la ferme et le focus revient sur la balle ; les nouveaux messages sont annoncés (zone `aria-live="polite"`).
+
 ### États vides
 
 Sans objet : tout le contenu est écrit dans le projet.
@@ -180,15 +194,16 @@ Sans objet : tout le contenu est écrit dans le projet.
 
 Deux effets principaux (cartes qui se retournent, balle de ping), plus la chute des balles du contact, en CSS et JavaScript simples : **aucune bibliothèque d'animation à installer**.
 
-| Ce qui bouge                | Comment                                                                                                                                              | Durée et courbe                                      |
-| --------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------- |
-| Carte qui se retourne       | `rotateY(180deg)` en 3D (`perspective: 1200px`)                                                                                                      | 0,6 s, `cubic-bezier(.3, 1.4, .5, 1)` (léger rebond) |
-| Balle de ping               | Descend le long de la piste avec le défilement (`--p` de 0 à 1) et va d'un côté à l'autre (`--x = sin(p × 5π)`), écart de ±70 px (±8 px sous 700 px) | Suit le défilement, sans durée                       |
-| Bouton plein au survol      | Monte de 2 px, ombre plus grande                                                                                                                     | 0,15 s                                               |
-| Balles du contact           | Tombent, rebondissent deux fois puis restent posées, à chaque retour sur la section (la pile se vide quand la case a quitté l'écran)                 | 0,9 s par balle, départs décalés                     |
-| Défilement vers une section | `scroll-behavior: smooth`                                                                                                                            | Navigateur                                           |
+| Ce qui bouge                 | Comment                                                                                                                                              | Durée et courbe                                      |
+| ---------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------- |
+| Carte qui se retourne        | `rotateY(180deg)` en 3D (`perspective: 1200px`)                                                                                                      | 0,6 s, `cubic-bezier(.3, 1.4, .5, 1)` (léger rebond) |
+| Balle de ping                | Descend le long de la piste avec le défilement (`--p` de 0 à 1) et va d'un côté à l'autre (`--x = sin(p × 5π)`), écart de ±70 px (±8 px sous 700 px) | Suit le défilement, sans durée                       |
+| Bouton plein au survol       | Monte de 2 px, ombre plus grande                                                                                                                     | 0,15 s                                               |
+| Balles du contact            | Tombent, rebondissent deux fois puis restent posées, à chaque retour sur la section (la pile se vide quand la case a quitté l'écran)                 | 0,9 s par balle, départs décalés                     |
+| Chat : balles « elle écrit » | Rebond vertical de 5 px, trois balles décalées de 0,15 s                                                                                             | 0,9 s en boucle, environ 0,8 s avant la réponse      |
+| Défilement vers une section  | `scroll-behavior: smooth`                                                                                                                            | Navigateur                                           |
 
-**`prefers-reduced-motion: reduce`** : défilement direct, cartes et boutons sans transition (la carte change de face d'un coup). La balle du parcours descend toujours avec le défilement, mais sans aller-retour sur les côtés. Les balles du contact sont posées d'emblée, sans chute.
+**`prefers-reduced-motion: reduce`** : défilement direct, cartes et boutons sans transition (la carte change de face d'un coup). La balle du parcours descend toujours avec le défilement, mais sans aller-retour sur les côtés. Les balles du contact sont posées d'emblée, sans chute. Les balles « elle écrit » du chat restent immobiles.
 
 Le calcul de la balle se fait dans un écouteur de défilement passif. Le front peut le passer par `requestAnimationFrame` pour rester fluide.
 
