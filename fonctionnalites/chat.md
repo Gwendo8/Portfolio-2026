@@ -47,6 +47,9 @@ Les autres textes du chat (accueil, sous-titre, mention, noms accessibles, fin) 
 
 ## Pièges
 
+- Le mini-jeu cache la balle du chat : `ChatWidget` ne rend rien tant que `useJeu().ouvert`, et ferme un chat resté ouvert (conversation gardée).
+- En téléphone, la page est bloquée par `overflow: hidden` sur `html` **seulement** (corrigé 2026-12-18) : avec `body` aussi, l'en-tête collé quittait l'écran quand la page était défilée et la case sortait de l'écran. Test : `e2e/chat.spec.js` (page défilée).
+
 - Forme C : à 320 px, un bouton « Question ? » en toutes lettres fait déborder l'en-tête de 45 px (mesuré) ; en téléphone, il se réduit à « ? ».
 - En téléphone, la balle (58 px) est posée sur le coin bas droit de la case : la mention garde 76 px de haut et 84 px de marge à droite pour que ni elle ni la dernière pilule ne passent dessous. La conversation garde 120 px au moins ; si les pilules sont trop hautes (écran bas), c'est leur liste qui défile.
 - Case d'ordinateur agrandie de 380 × 390 à 440 × 600 à la demande de l'utilisatrice (2026-12-18) : à 390 px de haut, on ne voyait ni la question ni la réponse en entier.

@@ -85,8 +85,8 @@ Fiche : [fonctionnalites/chat.md](fonctionnalites/chat.md)
 
 ### Mini-jeu de ping
 
-Statut : design validé et décrit dans DESIGN.md, textes FR et EN validés (2026-12-18) ; reste le code (agent `front`)
-Fichiers : `DESIGN.md` (« Mini-jeu de ping »), `design/variantes/mini-jeu-onglets.html`, `design/variantes/mini-jeu-bouton.html`, `design/inspirations/jeu/sources.md`
+Statut : codé (2026-12-18, agent `front`), tests et e2e au vert ; reste à regarder par l'utilisatrice (téléphone et ordinateur, clair et sombre)
+Fichiers : `client/src/components/game/`, `hooks/game/`, `utils/ping/` (moteur canvas hors de React), `styles/jeu.css`, textes `miniJeu`, `e2e/mini-jeu.spec.js` ; maquettes : `DESIGN.md`, `design/variantes/mini-jeu-*.html`
 Fiche : [fonctionnalites/mini-jeu.md](fonctionnalites/mini-jeu.md)
 
 ### Mise en ligne (Cloudflare Workers, gwendo.fr)
@@ -118,7 +118,6 @@ Fiche : [fonctionnalites/mise-en-ligne.md](fonctionnalites/mise-en-ligne.md)
 
 ## Journal
 
-- 2026-12-18 — Plan du chat de l'agent `front` validé par l'utilisatrice (mot d'accueil 5 s, « × » sur la balle ouverte, case non modale en ordinateur, onglet du menu qui ferme le chat en téléphone) et reporté dans `DESIGN.md`.
 - 2026-12-18 — Chat codé par l'agent `front` : balle fixe dans `Layout`, case de manga, 6 questions, « elle écrit » 0,8 s, mot d'accueil 5 s ; réservation de place en bas de la case en téléphone pour la balle posée dessus. Lint, 111 tests, build et 31 e2e passent ; reste à regarder par l'utilisatrice.
 - 2026-12-18 — Chat retouché à la demande de l'utilisatrice : case d'ordinateur agrandie (440 × 600, validée), bouton « Fermer » retiré (doublon de la balle « × »), mention devenue « Réponses écrites par moi, à l'avance. » (FR et EN).
 - 2026-12-18 — Chat validé à l'affichage par l'utilisatrice et poussé par elle (mise en ligne automatique sur gwendo.fr). Idée suivante : le mini-jeu de ping.
@@ -128,5 +127,6 @@ Fiche : [fonctionnalites/mise-en-ligne.md](fonctionnalites/mise-en-ligne.md)
 - 2026-12-18 — Mini-jeu : places du bouton « Prenez la raquette » et balle du chat cachée pendant le jeu notées (choix de l'utilisatrice) ; 3 formes du bouton dans `design/variantes/mini-jeu-bouton.html`, à choisir avant d'écrire `DESIGN.md`.
 - 2026-12-18 — Mini-jeu : bouton « à la raquette » choisi par l'utilisatrice (toute la largeur de la carte, moins haut) ; fenêtre, bouton et comportement décrits dans `DESIGN.md`. Prochaine étape : textes FR et EN, puis code.
 - 2026-12-18 — Mini-jeu : textes FR et EN validés par l'utilisatrice et notés dans la fiche (« Grab a paddle », compteur « Hits », annonces au lecteur d'écran seulement aux points du match et en fin de partie). Prochaine étape : code par l'agent `front`.
+- 2026-12-18 — Mini-jeu codé par l'agent `front` : moteur canvas hors de React (`utils/ping/`), fenêtre modale partagée par les deux boutons, balle du chat cachée, textes FR/EN, 166 tests et 39 e2e au vert. Correction au passage : blocage de la page en téléphone (chat et jeu) qui faisait sortir l'en-tête de l'écran quand la page était défilée. Reste à regarder par l'utilisatrice.
 
-<!-- ia-kit:synchro arbre=be3742aa6328634904b2eed2deeb1800e8fd4444 projet=f8d13118ec43caddfee54d64a42d25e6bc70923a : point de synchro des hooks ia-kit, ne pas modifier -->
+<!-- ia-kit:synchro arbre=b453e1021722724cb64e10f0d1a35b9e7327928d projet=dd8c775604ddb40b85b3827410d718d28fa6b490 : point de synchro des hooks ia-kit, ne pas modifier -->

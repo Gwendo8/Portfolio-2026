@@ -1,9 +1,11 @@
 # Accueil
 
-Statut : faite (bloc 1) ; carte de joueuse (mélange A) ajoutée et validée par l'utilisatrice (2026-12-17).
+Statut : faite (bloc 1) ; carte de joueuse (mélange A) ajoutée et validée par l'utilisatrice (2026-12-17) ; bouton « Prenez la raquette » ajouté sous la photo (2026-12-18, à regarder par l'utilisatrice).
 
 - `client/src/components/home/HeroSection.jsx` (+ test), `PlayerCard.jsx` (carte de joueuse : 4e case, cadre or, photo `client/public/img/ping.jpg`, badge du classement en haut à gauche ; chiffres et club repris de `data/horsDuCode.js` ; textes `t.hero.carte*` et `t.hors.rang`), `client/public/img/portrait.jpg`, `client/src/pages/home/HomePage.jsx` (assemble les sections), `e2e/accueil.spec.js`.
 - Blocs 2 et 3 : `HomePage.jsx` affiche pour l'instant les 5 autres sections vides (`Section` : ancre, h2, chapeau, textes dans `t.sections`). Pour une section, remplacer son entrée de `SECTIONS_A_VENIR` par son composant. Le menu pointe déjà sur les ancres `#projets`, `#ia`, `#parcours`, `#hors`, `#contact`.
+
+- Carte de joueuse et mini-jeu : `PlayerCard.jsx` contient `BoutonRaquette variante="carte"` (sous la photo, avant la légende) ; la photo est moins haute (2/1 sous 761 px, `min-h-[110px]` en ordinateur). Détail du jeu : [mini-jeu.md](mini-jeu.md).
 
 ## Décisions
 
