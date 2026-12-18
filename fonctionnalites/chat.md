@@ -1,6 +1,6 @@
 # Chat « posez-moi une question »
 
-Statut : codé (2026-12-18) ; lint, tests, build et e2e passent ; affichage à vérifier par l'utilisatrice (téléphone dès 320 px et ordinateur, clair et sombre, FR et EN).
+Statut : fait, validé par l'utilisatrice en téléphone et en ordinateur (2026-12-18), en ligne sur gwendo.fr.
 
 Idée « plus tard » du cahier des charges : des questions préparées (personnalité, ping, loisirs) avec les réponses écrites par Gwendoline, sans IA qui répond en direct.
 
