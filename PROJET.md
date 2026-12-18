@@ -118,7 +118,6 @@ Fiche : [fonctionnalites/mise-en-ligne.md](fonctionnalites/mise-en-ligne.md)
 
 ## Journal
 
-- 2026-12-18 — Chat (1re idée « plus tard », ordre choisi par l'utilisatrice : chat, mini-jeu, infra, CV quand il sera à jour) : bulle visible partout plutôt qu'une section, à sa demande ; recherche d'inspiration et 3 formes de bulle dans `design/variantes/chat-bulle.html`, sans débordement à 320 px.
 - 2026-12-18 — Design du chat validé par l'utilisatrice (mélange balle de ping et case de manga) et décrit dans `DESIGN.md` : composant « Chat », animation « elle écrit », accessibilité de la fenêtre ; prochaine étape : écrire les questions et réponses.
 - 2026-12-18 — Questions et réponses du chat écrites avec l'utilisatrice et validées (6 questions pour faire connaissance, FR et EN, dans `fonctionnalites/chat.md`) ; brouillon de `chat-bulle.html` remplacé. Prochaine étape : coder le chat.
 - 2026-12-18 — Plan du chat de l'agent `front` validé par l'utilisatrice (mot d'accueil 5 s, « × » sur la balle ouverte, case non modale en ordinateur, onglet du menu qui ferme le chat en téléphone) et reporté dans `DESIGN.md`.
@@ -128,5 +127,6 @@ Fiche : [fonctionnalites/mise-en-ligne.md](fonctionnalites/mise-en-ligne.md)
 - 2026-12-18 — `CAHIER-DES-CHARGES.md` : accroche « deux faces » notée comme choisie par l'utilisatrice, question ouverte sur l'accroche retirée ; décision ajoutée à la fiche Accueil.
 - 2026-12-18 — Mini-jeu de ping (2e idée « plus tard ») : recherche d'inspiration et 3 formes jouables dans `design/variantes/mini-jeu.html` (échange sans fin, match « Prenez-moi un point », jongles), en téléphone et en ordinateur ; à choisir par l'utilisatrice.
 - 2026-12-18 — Mini-jeu : forme A choisie par l'utilisatrice (B et C écartées), avec deux onglets dans la même fenêtre (son idée) : « Échange » adouci et « Match » premier à 5 points. 3 habillages jouables dans `design/variantes/mini-jeu-onglets.html` (la table, le marqueur de club, l'impact manga) ; à choisir.
+- 2026-12-18 — Mini-jeu : places du bouton « Prenez la raquette » et balle du chat cachée pendant le jeu notées (choix de l'utilisatrice) ; 3 formes du bouton dans `design/variantes/mini-jeu-bouton.html`, à choisir avant d'écrire `DESIGN.md`.
 
-<!-- ia-kit:synchro arbre=e49e021b790fe908d65965c7df3459d1f8c3fa25 projet=8de7b0cea38f06e2948941f60dfd46b83a917c52 : point de synchro des hooks ia-kit, ne pas modifier -->
+<!-- ia-kit:synchro arbre=a1f05d928db999ce699af2b268dc4b135b516b0c projet=fa0dc2d2c8efa0b4b99914d07479261c06b61440 : point de synchro des hooks ia-kit, ne pas modifier -->

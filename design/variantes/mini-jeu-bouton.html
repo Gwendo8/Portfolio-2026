@@ -1,0 +1,654 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mini-jeu : le bouton « Prenez la raquette »</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Caveat:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* Mini-jeu de ping (2026-12-18) : où et comment ouvrir le jeu. Places choisies par
+         l'utilisatrice : sous la photo de la carte de joueuse (photo moins haute) et sous les
+         chiffres du ping dans « Hors du code ». Trois formes du bouton, en téléphone et en
+         ordinateur. Couleurs et tailles de DESIGN.md. */
+      :root {
+        --fond: #e6f2ff;
+        --panneau: #ffffff;
+        --encre: #14213d;
+        --doux: #4a5878;
+        --carreau: rgba(20, 33, 61, 0.08);
+        --emplacement: #d4e6fb;
+        --menthe: #00a88f;
+        --sur-menthe: #14213d;
+        --menthe-texte: #007a68;
+        --or: #ffc233;
+        --sur-or: #14213d;
+        --balle: #ff8a1f;
+        --rouge: #e63946;
+        --scotch: rgba(255, 194, 51, 0.55);
+        --trame: rgba(20, 33, 61, 0.16);
+        --ombre: 0 1px 2px rgba(20, 33, 61, 0.18), 0 8px 18px -10px rgba(20, 33, 61, 0.35);
+      }
+      [data-theme='dark'] {
+        --fond: #0f1a2e;
+        --panneau: #17243d;
+        --encre: #e8f0ff;
+        --doux: #a8b9d6;
+        --carreau: rgba(232, 240, 255, 0.06);
+        --emplacement: #22345a;
+        --menthe: #2fd3b4;
+        --sur-menthe: #0f1a2e;
+        --menthe-texte: #5fe3c9;
+        --scotch: rgba(255, 194, 51, 0.35);
+        --trame: rgba(232, 240, 255, 0.16);
+        --ombre: 0 1px 2px rgba(0, 0, 0, 0.5), 0 10px 22px -10px rgba(0, 0, 0, 0.8);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font:
+          400 17px/1.6 'Bricolage Grotesque',
+          system-ui,
+          sans-serif;
+        color: var(--encre);
+        background-color: var(--fond);
+        background-image:
+          linear-gradient(var(--carreau) 1px, transparent 1px),
+          linear-gradient(90deg, var(--carreau) 1px, transparent 1px);
+        background-size: 22px 22px;
+      }
+      button {
+        font: inherit;
+        color: inherit;
+        cursor: pointer;
+      }
+      button:focus-visible {
+        outline: 3px solid var(--menthe-texte);
+        outline-offset: 3px;
+      }
+      .page {
+        max-width: 1240px;
+        margin: 0 auto;
+        padding: 24px 20px 80px;
+      }
+      .barre-essai {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        align-items: center;
+        justify-content: space-between;
+      }
+      h1 {
+        font-size: clamp(28px, 5vw, 40px);
+        line-height: 1.1;
+        margin: 0;
+      }
+      .intro {
+        max-width: 72ch;
+        color: var(--doux);
+      }
+      .outil {
+        font:
+          600 14px/1 'Bricolage Grotesque',
+          sans-serif;
+        background: transparent;
+        border: 2px solid var(--encre);
+        border-radius: 999px;
+        padding: 7px 11px;
+      }
+      .forme {
+        margin-top: 56px;
+        padding-top: 28px;
+        border-top: 2px solid var(--encre);
+      }
+      .forme h2 {
+        font-size: clamp(24px, 4vw, 32px);
+        line-height: 1.15;
+        margin: 0 0 6px;
+      }
+      .forme p {
+        max-width: 72ch;
+        margin: 6px 0;
+      }
+      .forme .limites {
+        color: var(--doux);
+        font-size: 15px;
+      }
+      .ecrans {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 26px;
+        align-items: flex-start;
+        margin-top: 18px;
+      }
+      .legende {
+        font:
+          700 22px/1.2 'Caveat',
+          cursive;
+        color: var(--menthe-texte);
+        margin: 0 0 6px;
+      }
+
+      /* ---------- cadres ---------- */
+      /* Le bloc du téléphone porte la largeur : sinon il se rétrécit à son contenu */
+      .bloc-tel {
+        flex: none;
+        width: min(320px, 100%);
+      }
+      .tel {
+        width: 100%;
+        border: 10px solid var(--encre);
+        border-radius: 30px;
+        background-color: var(--fond);
+        padding: 14px 10px 22px;
+        display: flex;
+        flex-direction: column;
+        gap: 28px;
+      }
+      .bloc-ordi {
+        flex: 1 1 640px;
+        min-width: 0;
+      }
+      .ordi {
+        border: 3px solid var(--encre);
+        border-radius: 10px;
+        background-color: var(--fond);
+        padding: 22px 20px 30px;
+        display: flex;
+        flex-direction: column;
+        gap: 40px;
+        overflow: hidden;
+      }
+      .reperes {
+        font:
+          700 20px/1.2 'Caveat',
+          cursive;
+        color: var(--doux);
+        margin: 0 0 -18px;
+      }
+
+      /* ---------- accueil : bulle + carte de joueuse ---------- */
+      .rangee {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 14px;
+        height: 300px;
+      }
+      .case {
+        position: relative;
+        overflow: hidden;
+        border: 3px solid var(--encre);
+        background: var(--panneau);
+      }
+      .trame {
+        background-image: radial-gradient(var(--trame) 1.5px, transparent 1.7px);
+        background-size: 8px 8px;
+      }
+      .case-bulle {
+        display: grid;
+        place-items: center;
+        padding: 18px 22px 34px;
+      }
+      .bulle {
+        background: var(--panneau);
+        border: 3px solid var(--encre);
+        border-radius: 50% / 46%;
+        padding: 18px 28px;
+        font-weight: 700;
+        font-size: 18px;
+        line-height: 1.35;
+        text-align: center;
+        max-width: 30ch;
+      }
+      /* Carte de joueuse : cadre or, mêmes couleurs dans les deux thèmes */
+      .carte {
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        transform: rotate(-1.2deg);
+        border: 3px solid var(--sur-or);
+        background: var(--or);
+        color: var(--sur-or);
+        padding: 10px 10px 0;
+      }
+      .photo {
+        position: relative;
+        flex: 1;
+        min-height: 110px;
+        overflow: hidden;
+        border: 3px solid var(--sur-or);
+      }
+      .tel .photo {
+        flex: none;
+        min-height: 0;
+        aspect-ratio: 2 / 1;
+      }
+      .photo img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: 60% 12%;
+      }
+      .badge {
+        position: absolute;
+        top: 6px;
+        left: 6px;
+        margin: 0;
+        width: 64px;
+        height: 64px;
+        display: grid;
+        place-content: center;
+        border-radius: 50%;
+        border: 3px solid var(--sur-or);
+        background: var(--balle);
+        text-align: center;
+        font-weight: 800;
+        font-size: 18px;
+        line-height: 1;
+      }
+      .badge small {
+        display: block;
+        margin-top: 2px;
+        font:
+          700 13px/1 'Caveat',
+          cursive;
+      }
+      .carte figcaption {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 0 8px;
+        padding: 6px 2px 8px;
+        line-height: 1.15;
+      }
+      .carte figcaption span:first-child {
+        font:
+          700 20px/1.15 'Caveat',
+          cursive;
+      }
+      .carte figcaption span:last-child {
+        font-size: 18px;
+        font-weight: 800;
+        white-space: nowrap;
+      }
+
+      /* ---------- hors du code : panneau des chiffres ---------- */
+      .panneau {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        border: 3px solid var(--encre);
+        border-radius: 14px;
+        background: var(--panneau);
+        padding: clamp(20px, 4vw, 34px);
+        box-shadow: 0 6px 0 var(--encre);
+      }
+      .ordi .panneau {
+        width: min(560px, 100%);
+        margin-left: auto;
+      }
+      .tel .panneau {
+        padding: 20px;
+      }
+      .panneau .note {
+        margin: 0;
+        font:
+          700 25px/1.2 'Caveat',
+          cursive;
+        color: var(--menthe-texte);
+      }
+      .panneau h3 {
+        margin: 0;
+        font-size: 26px;
+        line-height: 1.2;
+      }
+      .tel .panneau h3 {
+        font-size: 22px;
+      }
+      .panneau dl {
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+      .chiffre {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        border-radius: 12px;
+        background: var(--emplacement);
+        padding: 12px 18px;
+      }
+      .chiffre dt {
+        color: var(--doux);
+      }
+      .chiffre dd {
+        margin: 0;
+        font-size: clamp(30px, 4vw, 42px);
+        font-weight: 800;
+        line-height: 1.1;
+        letter-spacing: -0.02em;
+      }
+      .chiffre dd.petit {
+        font-size: 22px;
+      }
+      .inventaire {
+        margin: 0;
+        font-size: 15px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--doux);
+      }
+
+      /* ================= forme 1 : bouton plein ================= */
+      /* Le bouton d'action du site (menthe, ombre dure) */
+      .b-plein {
+        font-weight: 700;
+        font-size: 17px;
+        line-height: 1;
+        padding: 15px 22px;
+        border-radius: 10px;
+        border: 2px solid var(--encre);
+        background: var(--menthe);
+        color: var(--sur-menthe);
+        box-shadow: 4px 4px 0 var(--encre);
+        transition:
+          transform 0.15s,
+          box-shadow 0.15s;
+      }
+      .b-plein:hover {
+        transform: translate(-2px, -2px);
+        box-shadow: 6px 6px 0 var(--encre);
+      }
+      /* Sur la carte or : bordure et ombre en encre foncée dans les deux thèmes, bouton sur toute la largeur */
+      .carte .b-plein {
+        width: 100%;
+        margin: 4px 0 4px;
+        padding: 11px 14px;
+        font-size: 16px;
+        color: #14213d;
+        background: #00a88f;
+        border-color: var(--sur-or);
+        box-shadow: 3px 3px 0 var(--sur-or);
+      }
+      .panneau .b-plein {
+        align-self: flex-start;
+      }
+
+      /* ================= forme 2 : bouton à la raquette ================= */
+      /* Bouton « trait » du site, avec une petite raquette rouge dessinée en CSS devant le texte */
+      .b-raquette {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        font-weight: 700;
+        font-size: 17px;
+        line-height: 1;
+        padding: 12px 20px 12px 14px;
+        border-radius: 10px;
+        border: 2px solid var(--encre);
+        background: var(--panneau);
+        color: var(--encre);
+      }
+      .b-raquette:hover {
+        background: var(--or);
+        color: var(--sur-or);
+      }
+      .b-raquette .raq {
+        position: relative;
+        flex: none;
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        background: var(--rouge);
+        border: 2px solid var(--encre);
+        transform: rotate(-35deg);
+        margin-bottom: 8px;
+      }
+      .b-raquette .raq::after {
+        content: '';
+        position: absolute;
+        left: 50%;
+        top: 100%;
+        width: 6px;
+        height: 11px;
+        margin-left: -3px;
+        background: var(--encre);
+        border-radius: 0 0 2px 2px;
+      }
+      .carte .b-raquette {
+        width: 100%;
+        margin: 4px 0 4px;
+        padding: 9px 14px;
+        font-size: 16px;
+        background: #ffffff;
+        color: #14213d;
+        border-color: var(--sur-or);
+      }
+      .carte .b-raquette .raq {
+        border-color: var(--sur-or);
+      }
+      .carte .b-raquette .raq::after {
+        background: var(--sur-or);
+      }
+      .carte .b-raquette:hover {
+        background: #00a88f;
+      }
+      .panneau .b-raquette {
+        align-self: flex-start;
+      }
+
+      /* ================= forme 3 : étiquette scotchée ================= */
+      /* Une étiquette de papier collée au scotch, penchée, avec la balle orange devant le texte */
+      .b-etiquette {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 16px 10px 12px;
+        border: 2px solid var(--encre);
+        border-radius: 0;
+        background: var(--panneau);
+        color: var(--encre);
+        box-shadow: var(--ombre);
+        transform: rotate(1.5deg);
+        font-weight: 700;
+        font-size: 17px;
+        line-height: 1;
+        transition: transform 0.15s;
+      }
+      .b-etiquette::before {
+        content: '';
+        position: absolute;
+        top: -11px;
+        left: 50%;
+        width: 74px;
+        height: 20px;
+        margin-left: -37px;
+        background: var(--scotch);
+        transform: rotate(-3deg);
+      }
+      .b-etiquette:hover {
+        transform: rotate(0deg) translateY(-2px);
+        background: var(--or);
+        color: var(--sur-or);
+      }
+      .b-etiquette .balle {
+        flex: none;
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        border: 2px solid var(--encre);
+        background: radial-gradient(circle at 32% 32%, #fff 0 22%, transparent 24%) var(--balle);
+      }
+      .b-etiquette small {
+        font:
+          700 19px/1 'Caveat',
+          cursive;
+        color: var(--menthe-texte);
+      }
+      .carte .b-etiquette {
+        align-self: center;
+        margin: 10px 0 4px;
+        background: #ffffff;
+        color: #14213d;
+        border-color: var(--sur-or);
+      }
+      .carte .b-etiquette small {
+        color: #007a68;
+      }
+      .carte .b-etiquette .balle {
+        border-color: var(--sur-or);
+      }
+      .panneau .b-etiquette {
+        align-self: flex-start;
+        margin-top: 8px;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .b-plein,
+        .b-etiquette {
+          transition: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <div class="barre-essai">
+        <h1>Mini-jeu : le bouton « Prenez la raquette »</h1>
+        <button class="outil" id="theme" type="button">Thème : clair</button>
+      </div>
+      <p class="intro">
+        Deux places, choisies par vous : sous la photo de la carte de joueuse (la photo devient
+        moins haute) et sous les chiffres du ping dans « Hors du code ». Trois formes possibles pour
+        le bouton. Dans chaque forme, le même bouton aux deux places, en téléphone et en ordinateur.
+      </p>
+      <p class="intro">
+        Photo de la carte : en téléphone, elle passe du format 3/2 à 2/1 (environ 30 px de moins à
+        320 px de large). En ordinateur, elle garde sa place souple, mais descend à 110 px de haut
+        au plus bas au lieu de 150, pour que la rangée de l'accueil ne grandisse pas.
+      </p>
+
+      <section class="forme" aria-labelledby="titre-1">
+        <h2 id="titre-1">1. Le bouton plein</h2>
+        <p>
+          Le bouton d'action du site, tel quel : menthe, ombre dure, il monte au survol. Sur la
+          carte or, il prend toute la largeur, avec un trait et une ombre foncés.
+        </p>
+        <p class="limites">
+          Limites : le plus clair et le plus cohérent, mais menthe sur or fait beaucoup de couleur
+          dans une petite carte, et il ressemble aux boutons « Voir mes projets ».
+        </p>
+        <div class="ecrans" data-forme="plein"></div>
+      </section>
+
+      <section class="forme" aria-labelledby="titre-2">
+        <h2 id="titre-2">2. Le bouton à la raquette</h2>
+        <p>
+          Le bouton « trait » du site (fond blanc), avec une petite raquette rouge dessinée devant
+          le texte : la raquette que vous tiendrez dans le jeu. Il passe en or au survol (en menthe
+          sur la carte, déjà or).
+        </p>
+        <p class="limites">
+          Limites : plus discret que le plein ; la raquette fait un petit dessin de plus, qu'il faut
+          garder simple à 22 px.
+        </p>
+        <div class="ecrans" data-forme="raquette"></div>
+      </section>
+
+      <section class="forme" aria-labelledby="titre-3">
+        <h2 id="titre-3">3. L'étiquette scotchée</h2>
+        <p>
+          Une étiquette de papier collée au scotch, penchée comme les diplômes et les post-it, avec
+          la balle orange et une note manuscrite « contre moi ». Elle se redresse et passe en or au
+          survol.
+        </p>
+        <p class="limites">
+          Limites : la plus « carnet », mais elle ressemble moins à un bouton : on comprend un peu
+          moins vite qu'on peut cliquer. Sur la carte, elle n'occupe pas toute la largeur.
+        </p>
+        <div class="ecrans" data-forme="etiquette"></div>
+      </section>
+    </div>
+
+    <script>
+      const BOUTONS = {
+        plein: () => `<button type="button" class="b-plein">Prenez la raquette</button>`,
+        raquette: () =>
+          `<button type="button" class="b-raquette"><span class="raq" aria-hidden="true"></span>Prenez la raquette</button>`,
+        etiquette: () =>
+          `<button type="button" class="b-etiquette"><span class="balle" aria-hidden="true"></span>Prenez la raquette <small>contre moi</small></button>`,
+      };
+
+      const carte = (forme) => `
+        <figure class="carte">
+          <div class="photo">
+            <img src="img/ping.jpg" alt="Gwendoline au service pendant un match de tennis de table" />
+            <p class="badge"><span>280<sup>e</sup></span><small>française</small></p>
+          </div>
+          ${BOUTONS[forme]()}
+          <figcaption><span>Tennis de table · SAV TT Verdun</span><span>1653 pts</span></figcaption>
+        </figure>`;
+
+      const panneau = (forme) => `
+        <div class="panneau">
+          <p class="note">quêtes annexes</p>
+          <h3>Tennis de table, en compétition</h3>
+          <dl>
+            <div class="chiffre"><dt>Points</dt><dd>1653</dd></div>
+            <div class="chiffre"><dt>Classement</dt><dd>280<sup style="font-size:.5em">e</sup> <small style="font-size:20px">française</small></dd></div>
+            <div class="chiffre"><dt>Club</dt><dd class="petit">SAV TT Verdun</dd></div>
+          </dl>
+          ${BOUTONS[forme]()}
+          <p class="inventaire">Inventaire</p>
+        </div>`;
+
+      document.querySelectorAll('.ecrans').forEach((zone) => {
+        const f = zone.dataset.forme;
+        zone.innerHTML = `
+          <div class="bloc-tel">
+            <p class="legende">Téléphone</p>
+            <div class="tel">
+              <p class="reperes">Accueil</p>
+              ${carte(f)}
+              <p class="reperes">Hors du code</p>
+              ${panneau(f)}
+            </div>
+          </div>
+          <div class="bloc-ordi">
+            <p class="legende">Ordinateur</p>
+            <div class="ordi">
+              <p class="reperes">Accueil (bulle et carte de joueuse)</p>
+              <div class="rangee">
+                <div class="case case-bulle trame"><p class="bulle">Deux faces&nbsp;: le code avec mes agents IA, et le tennis de table.</p></div>
+                ${carte(f)}
+              </div>
+              <p class="reperes">Hors du code (panneau des chiffres)</p>
+              ${panneau(f)}
+            </div>
+          </div>`;
+      });
+
+      document.getElementById('theme').addEventListener('click', (e) => {
+        const sombre = document.documentElement.dataset.theme !== 'dark';
+        document.documentElement.dataset.theme = sombre ? 'dark' : '';
+        e.currentTarget.textContent = 'Thème : ' + (sombre ? 'sombre' : 'clair');
+      });
+    </script>
+  </body>
+</html>

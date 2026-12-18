@@ -1,6 +1,6 @@
 # Mini-jeu de ping
 
-Statut : en conception — forme A à deux onglets, habillage « La table », bouton Son, bruit de la balle et vitesse validés par l'utilisatrice (2026-12-18) ; places du bouton et balle du chat décidées (2026-12-18) ; prochaine étape : décrire le jeu dans `DESIGN.md`, puis textes FR et EN, puis code (agent `front`).
+Statut : en conception — forme A à deux onglets, habillage « La table », bouton Son, bruit de la balle et vitesse validés par l'utilisatrice (2026-12-18) ; places du bouton et balle du chat décidées (2026-12-18) ; 3 formes du bouton « Prenez la raquette » à choisir (`design/variantes/mini-jeu-bouton.html`) ; ensuite : décrire le jeu dans `DESIGN.md`, puis textes FR et EN, puis code (agent `front`).
 
 Idée « plus tard » du cahier des charges, deuxième dans l'ordre choisi par l'utilisatrice (chat, mini-jeu, infra, CV).
 
@@ -19,6 +19,7 @@ Idée « plus tard » du cahier des charges, deuxième dans l'ordre choisi par l
 ## Fichiers
 
 - `design/variantes/mini-jeu-onglets.html` : la fenêtre à onglets en 3 habillages jouables (canvas), chacun en téléphone (320 px) et en ordinateur, avec bouton de thème. Records dans le navigateur (`localStorage`, clés `mini-jeu-echange` et `mini-jeu-victoires`).
+- `design/variantes/mini-jeu-bouton.html` : le bouton « Prenez la raquette » à ses deux places (carte de joueuse avec photo moins haute, panneau « Hors du code »), en 3 formes (bouton plein, bouton à la raquette, étiquette scotchée), téléphone et ordinateur, clair et sombre.
 - `design/variantes/sons/balle.mp3` : le bruit de la balle retenu, aussi intégré dans la page d'essai (sinon une page ouverte en `file://` ne peut pas le charger).
 - `design/variantes/mini-jeu.html` : les 3 formes de départ (A, B, C), gardées pour mémoire.
 - `design/inspirations/jeu/sources.md` : recherche d'inspiration.
