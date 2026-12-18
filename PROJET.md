@@ -83,6 +83,12 @@ Statut : fait et validé par l'utilisatrice en téléphone et en ordinateur (202
 Fichiers : `client/src/components/chat/` (`ChatWidget.jsx` dans `Layout.jsx`), `hooks/chat/`, `styles/chat.css`, textes `chat` de `fr.js` / `en.js`, `e2e/chat.spec.js` ; maquette `DESIGN.md` et `design/variantes/chat-bulle.html`
 Fiche : [fonctionnalites/chat.md](fonctionnalites/chat.md)
 
+### Mini-jeu de ping
+
+Statut : en conception, 3 formes jouables à comparer par l'utilisatrice (2026-12-18)
+Fichiers : `design/variantes/mini-jeu.html`, `design/inspirations/jeu/sources.md`
+Fiche : [fonctionnalites/mini-jeu.md](fonctionnalites/mini-jeu.md)
+
 ### Mise en ligne (Cloudflare Workers, gwendo.fr)
 
 Statut : faite (2026-12-17), en ligne sur https://gwendo.fr
@@ -112,7 +118,6 @@ Fiche : [fonctionnalites/mise-en-ligne.md](fonctionnalites/mise-en-ligne.md)
 
 ## Journal
 
-- 2026-12-18 — Description du site (Google, aperçu des liens) alignée sur l'accroche « deux faces », validée par l'utilisatrice : `client/index.html` (`description` et `og:description`), `meta.description` de `fr.js` / `en.js`. Lint, 92 tests et build passent.
 - 2026-12-18 — Idées « Plus tard » du cahier des charges revues par l'utilisatrice : CV, chat, mini-jeu de ping et infrastructure en fausse 3D gardés ; niveau manga, bureau, île 3D et formulaire de contact abandonnés.
 - 2026-12-18 — Chat (1re idée « plus tard », ordre choisi par l'utilisatrice : chat, mini-jeu, infra, CV quand il sera à jour) : bulle visible partout plutôt qu'une section, à sa demande ; recherche d'inspiration et 3 formes de bulle dans `design/variantes/chat-bulle.html`, sans débordement à 320 px.
 - 2026-12-18 — Design du chat validé par l'utilisatrice (mélange balle de ping et case de manga) et décrit dans `DESIGN.md` : composant « Chat », animation « elle écrit », accessibilité de la fenêtre ; prochaine étape : écrire les questions et réponses.
@@ -122,5 +127,6 @@ Fiche : [fonctionnalites/mise-en-ligne.md](fonctionnalites/mise-en-ligne.md)
 - 2026-12-18 — Chat retouché à la demande de l'utilisatrice : case d'ordinateur agrandie (440 × 600, validée), bouton « Fermer » retiré (doublon de la balle « × »), mention devenue « Réponses écrites par moi, à l'avance. » (FR et EN).
 - 2026-12-18 — Chat validé à l'affichage par l'utilisatrice et poussé par elle (mise en ligne automatique sur gwendo.fr). Idée suivante : le mini-jeu de ping.
 - 2026-12-18 — `CAHIER-DES-CHARGES.md` : accroche « deux faces » notée comme choisie par l'utilisatrice, question ouverte sur l'accroche retirée ; décision ajoutée à la fiche Accueil.
+- 2026-12-18 — Mini-jeu de ping (2e idée « plus tard ») : recherche d'inspiration et 3 formes jouables dans `design/variantes/mini-jeu.html` (échange sans fin, match « Prenez-moi un point », jongles), en téléphone et en ordinateur ; à choisir par l'utilisatrice.
 
-<!-- ia-kit:synchro arbre=3ec7dc5f363db541f9cfaef9e71aaafe144cc6df projet=b32ff635ec5ecbfd3ee69db1e4a253c2be19544b : point de synchro des hooks ia-kit, ne pas modifier -->
+<!-- ia-kit:synchro arbre=40a9f39a7ced68b861d0ca839fbf5c2b8e2bdf78 projet=de9b00744d86a4419619d3badc7027bf66ea716a : point de synchro des hooks ia-kit, ne pas modifier -->

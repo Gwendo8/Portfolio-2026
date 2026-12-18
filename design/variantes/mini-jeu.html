@@ -1,0 +1,1200 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mini-jeu de ping — 3 formes jouables</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Caveat:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* Mini-jeu de ping (idée « plus tard », 2026-12-18). Trois formes jouables, avec les
+         couleurs de DESIGN.md. Chaque forme montre le téléphone (320 px) et l'ordinateur, dans
+         la section « Hors du code ». Textes en français seulement : l'anglais viendra au code.
+         Les revêtements des raquettes (rouge et noir) sont un décor, hors palette, comme la balle. */
+      :root {
+        --fond: #e6f2ff;
+        --panneau: #ffffff;
+        --encre: #14213d;
+        --doux: #4a5878;
+        --carreau: rgba(20, 33, 61, 0.08);
+        --emplacement: #d4e6fb;
+        --menthe: #00a88f;
+        --menthe-texte: #007a68;
+        --or: #ffc233;
+        --sur-or: #14213d;
+        --balle: #ff8a1f;
+        --rouge: #e63946;
+        --noir: #1b1b1b;
+        --ligne-table: #ffffff;
+        --voile: rgba(20, 33, 61, 0.35);
+        --trame: rgba(20, 33, 61, 0.16);
+      }
+      [data-theme='dark'] {
+        --fond: #0f1a2e;
+        --panneau: #17243d;
+        --encre: #e8f0ff;
+        --doux: #a8b9d6;
+        --carreau: rgba(232, 240, 255, 0.06);
+        --emplacement: #22345a;
+        --menthe: #2fd3b4;
+        --menthe-texte: #5fe3c9;
+        --voile: rgba(0, 0, 0, 0.55);
+        --trame: rgba(232, 240, 255, 0.16);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font:
+          400 17px/1.6 'Bricolage Grotesque',
+          system-ui,
+          sans-serif;
+        color: var(--encre);
+        background-color: var(--fond);
+        background-image:
+          linear-gradient(var(--carreau) 1px, transparent 1px),
+          linear-gradient(90deg, var(--carreau) 1px, transparent 1px);
+        background-size: 22px 22px;
+      }
+      button {
+        font: inherit;
+        color: inherit;
+      }
+      button:focus-visible,
+      a:focus-visible,
+      canvas:focus-visible {
+        outline: 3px solid var(--menthe-texte);
+        outline-offset: 3px;
+      }
+      .page {
+        max-width: 1240px;
+        margin: 0 auto;
+        padding: 24px 20px 80px;
+      }
+      .barre-essai {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        align-items: center;
+        justify-content: space-between;
+      }
+      h1 {
+        font-size: clamp(28px, 5vw, 40px);
+        line-height: 1.1;
+        margin: 0;
+      }
+      .intro {
+        max-width: 72ch;
+        color: var(--doux);
+      }
+      .outil {
+        font:
+          600 14px/1 'Bricolage Grotesque',
+          sans-serif;
+        background: transparent;
+        border: 2px solid var(--encre);
+        border-radius: 999px;
+        padding: 7px 11px;
+        cursor: pointer;
+      }
+
+      /* ---------- une forme ---------- */
+      .forme {
+        margin-top: 56px;
+        padding-top: 28px;
+        border-top: 2px solid var(--encre);
+      }
+      .forme h2 {
+        font-size: clamp(24px, 4vw, 32px);
+        line-height: 1.15;
+        margin: 0 0 6px;
+      }
+      .forme p {
+        max-width: 72ch;
+        margin: 6px 0;
+      }
+      .forme .limites {
+        color: var(--doux);
+        font-size: 15px;
+      }
+      .ecrans {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 26px;
+        align-items: flex-start;
+        margin-top: 18px;
+      }
+      .legende {
+        font:
+          700 22px/1.2 'Caveat',
+          cursive;
+        color: var(--menthe-texte);
+        margin: 0 0 6px;
+      }
+
+      /* ---------- cadres téléphone et ordinateur ---------- */
+      /* Le bloc du téléphone porte la largeur : sinon il se rétrécit à son contenu */
+      .ecrans > div:first-child {
+        flex: none;
+        width: min(320px, 100%);
+      }
+      .tel {
+        width: 100%;
+        height: 600px;
+        border: 10px solid var(--encre);
+        border-radius: 30px;
+        overflow: hidden;
+        position: relative;
+        background-color: var(--fond);
+        background-image:
+          linear-gradient(var(--carreau) 1px, transparent 1px),
+          linear-gradient(90deg, var(--carreau) 1px, transparent 1px);
+        background-size: 22px 22px;
+        display: flex;
+        flex-direction: column;
+      }
+      .tel .defile {
+        overflow-y: auto;
+        flex: 1;
+        padding: 0 12px 20px;
+      }
+      .ordi-bloc {
+        flex: 1 1 560px;
+        min-width: 0;
+      }
+      .ordi {
+        border: 3px solid var(--encre);
+        border-radius: 10px;
+        overflow: hidden;
+        background-color: var(--fond);
+        background-image:
+          linear-gradient(var(--carreau) 1px, transparent 1px),
+          linear-gradient(90deg, var(--carreau) 1px, transparent 1px);
+        background-size: 22px 22px;
+      }
+      .ordi .navigateur {
+        height: 28px;
+        border-bottom: 2px solid var(--encre);
+        background: var(--panneau);
+        display: flex;
+        gap: 6px;
+        align-items: center;
+        padding: 0 10px;
+      }
+      .ordi .navigateur i {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        border: 2px solid var(--encre);
+      }
+      .ordi .ecran {
+        position: relative;
+        height: 600px;
+        overflow: hidden;
+        padding: 0 26px;
+      }
+      .entete-site {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px 0;
+        border-bottom: 2px solid var(--encre);
+        font:
+          700 26px/1 'Caveat',
+          cursive;
+      }
+      .entete-site small {
+        font:
+          600 13px/1 'Bricolage Grotesque',
+          sans-serif;
+        color: var(--doux);
+      }
+      .titre-section {
+        font-size: 30px;
+        font-weight: 800;
+        line-height: 1.05;
+        letter-spacing: -0.02em;
+        margin: 18px 0 4px;
+      }
+      .chapeau {
+        font-size: 15px;
+        color: var(--doux);
+        margin: 0 0 14px;
+      }
+
+      /* ---------- morceaux de la section « Hors du code » ---------- */
+      .chiffres {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .chiffre {
+        background: var(--emplacement);
+        border-radius: 8px;
+        padding: 8px 12px;
+        font-size: 13px;
+        color: var(--doux);
+      }
+      .chiffre b {
+        display: block;
+        font-size: 26px;
+        line-height: 1.1;
+        color: var(--encre);
+      }
+      .photo {
+        background: var(--emplacement);
+        display: grid;
+        place-items: center;
+        font:
+          700 22px/1.2 'Caveat',
+          cursive;
+        color: var(--doux);
+        transform: rotate(-1.5deg);
+        box-shadow: 0 8px 18px -10px rgba(20, 33, 61, 0.35);
+      }
+      .lien-jeu {
+        display: inline-block;
+        margin-top: 14px;
+        font-weight: 700;
+        font-size: 16px;
+        background: var(--or);
+        color: var(--sur-or);
+        border: 2px solid var(--encre);
+        border-radius: 8px;
+        padding: 9px 14px;
+        box-shadow: 4px 4px 0 var(--encre);
+        text-decoration: none;
+      }
+      .lien-jeu span {
+        font-family: 'Caveat', cursive;
+        font-size: 20px;
+      }
+
+      /* ---------- case de jeu (commune aux trois formes) ---------- */
+      .jeu {
+        background: var(--panneau);
+        border: 3px solid var(--encre);
+        box-shadow: 0 6px 0 var(--encre);
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+      }
+      .jeu .haut {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 12px;
+        border-bottom: 3px solid var(--encre);
+      }
+      .jeu .haut h3 {
+        margin: 0;
+        font-size: 17px;
+        font-weight: 800;
+        line-height: 1.15;
+      }
+      .jeu .fermer {
+        width: 34px;
+        height: 34px;
+        flex: none;
+        border-radius: 50%;
+        border: 2px solid var(--encre);
+        background: var(--panneau);
+        font-weight: 800;
+        cursor: pointer;
+      }
+      .jeu .score {
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 6px 12px;
+        font-size: 14px;
+        color: var(--doux);
+        border-bottom: 2px solid var(--encre);
+      }
+      .jeu .score b {
+        color: var(--encre);
+        font-size: 18px;
+      }
+      .jeu .zone {
+        position: relative;
+        flex: 1;
+        min-height: 0;
+      }
+      .jeu canvas {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        display: block;
+        cursor: none;
+        touch-action: none;
+      }
+      .jeu[data-jeu='b'] canvas {
+        cursor: pointer;
+        touch-action: manipulation;
+      }
+      .jeu .message {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        padding: 14px;
+        text-align: center;
+        background: color-mix(in srgb, var(--panneau) 82%, transparent);
+      }
+      .jeu .message[hidden] {
+        display: none;
+      }
+      .jeu .message p {
+        margin: 0;
+        font-size: 15px;
+        line-height: 1.4;
+        max-width: 30ch;
+      }
+      .jeu .message p strong {
+        display: block;
+        font:
+          700 26px/1.15 'Caveat',
+          cursive;
+        color: var(--menthe-texte);
+      }
+      .jeu .message button {
+        font-weight: 700;
+        background: var(--menthe);
+        color: var(--encre);
+        border: 2px solid var(--encre);
+        border-radius: 8px;
+        padding: 9px 16px;
+        box-shadow: 4px 4px 0 var(--encre);
+        cursor: pointer;
+      }
+
+      /* ---------- forme A : par-dessus le site ---------- */
+      .voile {
+        position: absolute;
+        inset: 0;
+        background: var(--voile);
+      }
+      .flou {
+        filter: blur(2px);
+      }
+      .tel .jeu.par-dessus {
+        position: absolute;
+        inset: 52px 0 0;
+        border-width: 3px 0 0;
+        box-shadow: none;
+      }
+      .ordi .jeu.par-dessus {
+        position: absolute;
+        left: 50%;
+        top: 30px;
+        transform: translateX(-50%);
+        width: 400px;
+        height: 540px;
+      }
+
+      /* ---------- forme B : case dans la section ---------- */
+      .tel .jeu.case-b {
+        margin-top: 16px;
+        height: 300px;
+      }
+      .grille-b {
+        display: grid;
+        grid-template-columns: 0.8fr 1.2fr;
+        gap: 22px;
+        align-items: start;
+      }
+      .ordi .jeu.case-b {
+        margin-top: 14px;
+        height: 330px;
+      }
+
+      /* ---------- forme C : case de l'inventaire ---------- */
+      .inventaire {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+        margin-top: 14px;
+      }
+      .ordi .inventaire {
+        grid-template-columns: repeat(4, 1fr);
+        grid-auto-rows: 150px;
+      }
+      .loisir {
+        background: var(--encre);
+        color: var(--fond);
+        min-height: 92px;
+        padding: 10px 12px;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        font-weight: 700;
+        font-size: 15px;
+        line-height: 1.2;
+      }
+      [data-theme='dark'] .loisir {
+        background: #22345a;
+        color: #e8f0ff;
+      }
+      .loisir small {
+        font-weight: 400;
+        font-size: 12px;
+        opacity: 0.8;
+      }
+      .tel .jeu.case-c {
+        grid-column: span 2;
+        height: 300px;
+      }
+      .ordi .jeu.case-c {
+        grid-column: span 2;
+        grid-row: span 2;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <div class="barre-essai">
+        <h1>Mini-jeu de ping : 3 formes</h1>
+        <button class="outil" id="theme" type="button">Thème : clair</button>
+      </div>
+      <p class="intro">
+        Les trois jeux marchent pour de vrai : essayez-les à la souris ici, et au doigt sur votre téléphone.
+        Chaque forme montre où le jeu se place dans « Hors du code », en téléphone (320 px) et en ordinateur.
+        Le record de chaque jeu reste dans le navigateur.
+      </p>
+
+      <!-- ================= A ================= -->
+      <section class="forme" aria-labelledby="titre-a">
+        <h2 id="titre-a">A. L'échange sans fin</h2>
+        <p>
+          Vue de dessus, comme si on regardait la table d'en haut. Votre raquette suit le doigt ou la souris
+          (flèches au clavier) ; je renvoie toujours, de plus en plus vite. On compte vos échanges.
+        </p>
+        <p>
+          <b>Où :</b> un bouton « Prenez la raquette » sous mes chiffres de ping. Le jeu s'ouvre par-dessus le
+          site : plein écran en téléphone, une case au centre en ordinateur (comme le chat).
+        </p>
+        <p class="limites">
+          Limites : le plus « ping » des trois, mais il faut une fenêtre par-dessus le site (fermeture, Échap,
+          page bloquée derrière), comme pour le chat. Je ne rate jamais : on joue contre un mur, pas contre une
+          vraie adversaire.
+        </p>
+        <div class="ecrans">
+          <div>
+            <p class="legende">Téléphone, jeu ouvert</p>
+            <div class="tel">
+              <div class="defile flou" aria-hidden="true">
+                <div class="entete-site">Gwendoline <small>Menu</small></div>
+                <p class="titre-section">Hors du code</p>
+              </div>
+              <div class="voile"></div>
+              <div class="jeu par-dessus" data-jeu="a">
+                <div class="haut">
+                  <h3>L'échange sans fin</h3>
+                  <button class="fermer" type="button" aria-label="Fermer le jeu">×</button>
+                </div>
+                <div class="score">
+                  <span>Échanges <b data-score>0</b></span><span>Record <b data-record>0</b></span>
+                </div>
+                <div class="zone">
+                  <canvas tabindex="0" aria-label="Table de ping vue de dessus. Flèches gauche et droite pour bouger la raquette."></canvas>
+                  <div class="message">
+                    <p><strong>Prenez la raquette</strong>Glissez le doigt pour renvoyer la balle. Tenez le plus d'échanges possible.</p>
+                    <button type="button">Servir</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="ordi-bloc">
+            <p class="legende">Ordinateur, jeu ouvert</p>
+            <div class="ordi">
+              <div class="navigateur"><i></i><i></i><i></i></div>
+              <div class="ecran">
+                <div class="flou" aria-hidden="true">
+                  <div class="entete-site">Gwendoline <small>Projets · IA · Parcours · Hors du code · Contact</small></div>
+                  <p class="titre-section">Hors du code</p>
+                  <p class="chapeau">Le tennis de table, en compétition. Et des animés, et des jeux vidéo.</p>
+                  <div class="chiffres">
+                    <div class="chiffre"><b>1653</b>points</div>
+                    <div class="chiffre"><b>280e</b>française</div>
+                  </div>
+                  <span class="lien-jeu">Prenez la raquette</span>
+                </div>
+                <div class="voile"></div>
+                <div class="jeu par-dessus" data-jeu="a">
+                  <div class="haut">
+                    <h3>L'échange sans fin</h3>
+                    <button class="fermer" type="button" aria-label="Fermer le jeu">×</button>
+                  </div>
+                  <div class="score">
+                    <span>Échanges <b data-score>0</b></span><span>Record <b data-record>0</b></span>
+                  </div>
+                  <div class="zone">
+                    <canvas tabindex="0" aria-label="Table de ping vue de dessus. Flèches gauche et droite pour bouger la raquette."></canvas>
+                    <div class="message">
+                      <p><strong>Prenez la raquette</strong>Bougez la souris pour renvoyer la balle. Tenez le plus d'échanges possible.</p>
+                      <button type="button">Servir</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= B ================= -->
+      <section class="forme" aria-labelledby="titre-b">
+        <h2 id="titre-b">B. Prenez-moi un point</h2>
+        <p>
+          Vue de côté, un vrai petit match contre moi, en 5 points. La balle arrive : touchez l'écran, cliquez
+          ou appuyez sur Espace quand elle passe dans la zone or. Pile au milieu, c'est un smash que je peux rater.
+        </p>
+        <p>
+          <b>Où :</b> une case de jeu directement dans « Hors du code », sous mes chiffres. Pas de fenêtre : on
+          joue sur place.
+        </p>
+        <p class="limites">
+          Limites : on ne bouge pas la raquette, on frappe au bon moment (un jeu de rythme). C'est le plus simple
+          au doigt, mais le plus long à coder (score, adversaire, fin de match). Je gagne souvent : c'est voulu.
+        </p>
+        <div class="ecrans">
+          <div>
+            <p class="legende">Téléphone, dans la section</p>
+            <div class="tel">
+              <div class="defile">
+                <div class="entete-site">Gwendoline <small>Menu</small></div>
+                <p class="titre-section">Hors du code</p>
+                <p class="chapeau">Le tennis de table, en compétition.</p>
+                <div class="chiffres">
+                  <div class="chiffre"><b>1653</b>points</div>
+                  <div class="chiffre"><b>280e</b>française</div>
+                </div>
+                <div class="jeu case-b" data-jeu="b">
+                  <div class="haut"><h3>Prenez-moi un point</h3></div>
+                  <div class="score">
+                    <span>Gwendoline <b data-elle>0</b></span><span>Vous <b data-vous>0</b></span>
+                  </div>
+                  <div class="zone">
+                    <canvas tabindex="0" aria-label="Match de ping vu de côté. Espace pour frapper quand la balle est dans la zone or."></canvas>
+                    <div class="message">
+                      <p><strong>Un match en 5 points</strong>Touchez l'écran quand la balle passe dans la zone or.</p>
+                      <button type="button">C'est parti</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="ordi-bloc">
+            <p class="legende">Ordinateur, dans la section</p>
+            <div class="ordi">
+              <div class="navigateur"><i></i><i></i><i></i></div>
+              <div class="ecran">
+                <div class="entete-site">Gwendoline <small>Projets · IA · Parcours · Hors du code · Contact</small></div>
+                <p class="titre-section">Hors du code</p>
+                <p class="chapeau">Le tennis de table, en compétition. Et des animés, et des jeux vidéo.</p>
+                <div class="grille-b">
+                  <div class="photo" style="height: 360px">photo de match</div>
+                  <div>
+                    <div class="chiffres">
+                      <div class="chiffre"><b>1653</b>points</div>
+                      <div class="chiffre"><b>280e</b>française</div>
+                    </div>
+                    <div class="jeu case-b" data-jeu="b">
+                      <div class="haut"><h3>Prenez-moi un point</h3></div>
+                      <div class="score">
+                        <span>Gwendoline <b data-elle>0</b></span><span>Vous <b data-vous>0</b></span>
+                      </div>
+                      <div class="zone">
+                        <canvas tabindex="0" aria-label="Match de ping vu de côté. Espace pour frapper quand la balle est dans la zone or."></canvas>
+                        <div class="message">
+                          <p><strong>Un match en 5 points</strong>Cliquez (ou Espace) quand la balle passe dans la zone or.</p>
+                          <button type="button">C'est parti</button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= C ================= -->
+      <section class="forme" aria-labelledby="titre-c">
+        <h2 id="titre-c">C. Les jongles</h2>
+        <p>
+          L'exercice que font tous les jeunes au club : faire rebondir la balle sur la raquette sans la laisser
+          tomber. La raquette suit le doigt ou la souris (flèches au clavier). On compte les jongles.
+        </p>
+        <p>
+          <b>Où :</b> une case de plus dans l'inventaire des loisirs, au milieu des animés et des jeux vidéo.
+        </p>
+        <p class="limites">
+          Limites : le plus petit à coder, mais le moins visible (une case parmi d'autres). En téléphone, tant
+          qu'on joue, le doigt posé sur la case ne fait plus défiler la page.
+        </p>
+        <div class="ecrans">
+          <div>
+            <p class="legende">Téléphone, dans l'inventaire</p>
+            <div class="tel">
+              <div class="defile">
+                <div class="entete-site">Gwendoline <small>Menu</small></div>
+                <p class="titre-section">Hors du code</p>
+                <div class="inventaire">
+                  <div class="jeu case-c" data-jeu="c">
+                    <div class="haut"><h3>Les jongles</h3></div>
+                    <div class="score">
+                      <span>Jongles <b data-score>0</b></span><span>Record <b data-record>0</b></span>
+                    </div>
+                    <div class="zone">
+                      <canvas tabindex="0" aria-label="Jongles de ping. Flèches gauche et droite pour bouger la raquette."></canvas>
+                      <div class="message">
+                        <p><strong>Les jongles</strong>Gardez la balle en l'air avec la raquette.</p>
+                        <button type="button">Lancer la balle</button>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="loisir">Naruto<small>animé</small></div>
+                  <div class="loisir">osu!<small>jeu</small></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="ordi-bloc">
+            <p class="legende">Ordinateur, dans l'inventaire</p>
+            <div class="ordi">
+              <div class="navigateur"><i></i><i></i><i></i></div>
+              <div class="ecran">
+                <div class="entete-site">Gwendoline <small>Projets · IA · Parcours · Hors du code · Contact</small></div>
+                <p class="titre-section">Hors du code</p>
+                <p class="chapeau">Le tennis de table, en compétition. Et des animés, et des jeux vidéo.</p>
+                <div class="inventaire">
+                  <div class="loisir">Naruto<small>animé</small></div>
+                  <div class="jeu case-c" data-jeu="c">
+                    <div class="haut"><h3>Les jongles</h3></div>
+                    <div class="score">
+                      <span>Jongles <b data-score>0</b></span><span>Record <b data-record>0</b></span>
+                    </div>
+                    <div class="zone">
+                      <canvas tabindex="0" aria-label="Jongles de ping. Flèches gauche et droite pour bouger la raquette."></canvas>
+                      <div class="message">
+                        <p><strong>Les jongles</strong>Gardez la balle en l'air avec la raquette.</p>
+                        <button type="button">Lancer la balle</button>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="loisir">Death Note<small>animé</small></div>
+                  <div class="loisir">osu!<small>jeu</small></div>
+                  <div class="loisir">Minecraft<small>jeu</small></div>
+                  <div class="loisir">Hunter × Hunter<small>animé</small></div>
+                  <div class="loisir">Fortnite<small>jeu</small></div>
+                  <div class="loisir">GTA 6<small>jeu</small></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <script>
+      // ---------- couleurs lues dans les variables CSS (relues au changement de thème) ----------
+      let C = {};
+      function lireCouleurs() {
+        const s = getComputedStyle(document.documentElement);
+        for (const n of ['panneau', 'encre', 'doux', 'menthe', 'or', 'balle', 'rouge', 'noir', 'ligne-table', 'carreau', 'emplacement']) {
+          C[n] = s.getPropertyValue('--' + n).trim();
+        }
+      }
+      lireCouleurs();
+      document.getElementById('theme').addEventListener('click', (e) => {
+        const sombre = document.documentElement.dataset.theme !== 'dark';
+        document.documentElement.dataset.theme = sombre ? 'dark' : '';
+        e.currentTarget.textContent = 'Thème : ' + (sombre ? 'sombre' : 'clair');
+        lireCouleurs();
+      });
+
+      const borne = (v, a, b) => Math.max(a, Math.min(b, v));
+      const hasard = (a, b) => a + Math.random() * (b - a);
+
+      // Balle orange avec reflet blanc ; ombre optionnelle
+      function dessinerBalle(ctx, x, y, r) {
+        ctx.fillStyle = C.balle;
+        ctx.beginPath();
+        ctx.arc(x, y, r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#fff';
+        ctx.beginPath();
+        ctx.arc(x - r * 0.35, y - r * 0.35, r * 0.3, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // ---------- socle commun : taille du canvas, boucle, souris, doigt, clavier, message ----------
+      class Jeu {
+        constructor(el) {
+          this.el = el;
+          this.canvas = el.querySelector('canvas');
+          this.ctx = this.canvas.getContext('2d');
+          this.message = el.querySelector('.message');
+          this.texte = this.message.querySelector('p');
+          this.bouton = this.message.querySelector('button');
+          this.etat = 'attente';
+          this.dir = 0;
+          this.cle = 'mini-jeu-' + el.dataset.jeu;
+          this.record = Number(localStorage.getItem(this.cle) || 0);
+          this.afficher('[data-record]', this.record);
+          this.W = 300;
+          this.H = 300;
+          new ResizeObserver(() => this.redimensionner()).observe(this.canvas);
+          this.redimensionner();
+          const suivre = (e) => {
+            const r = this.canvas.getBoundingClientRect();
+            this.px = e.clientX - r.left;
+          };
+          this.canvas.addEventListener('pointermove', suivre);
+          this.canvas.addEventListener('pointerdown', (e) => {
+            suivre(e);
+            if (this.etat === 'jeu') this.action?.();
+          });
+          this.canvas.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') this.dir = -1;
+            else if (e.key === 'ArrowRight') this.dir = 1;
+            else if (e.key === ' ' || e.key === 'Enter') {
+              if (this.etat === 'jeu') this.action?.();
+              else this.demarrer();
+            } else return;
+            e.preventDefault();
+          });
+          this.canvas.addEventListener('keyup', (e) => {
+            if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') this.dir = 0;
+          });
+          this.bouton.addEventListener('click', () => this.demarrer());
+          // La croix ne fait rien ici : dans le site, elle fermerait la fenêtre du jeu
+          el.querySelector('.fermer')?.addEventListener('click', () => this.attendre());
+          this.reinitialiser();
+          let avant = performance.now();
+          const boucle = (t) => {
+            const dt = Math.min(0.033, (t - avant) / 1000);
+            avant = t;
+            if (this.etat === 'jeu') this.avancer(dt);
+            this.dessiner();
+            requestAnimationFrame(boucle);
+          };
+          requestAnimationFrame(boucle);
+        }
+        redimensionner() {
+          const r = this.canvas.getBoundingClientRect();
+          if (!r.width || !r.height) return;
+          const dpr = window.devicePixelRatio || 1;
+          this.W = r.width;
+          this.H = r.height;
+          this.canvas.width = Math.round(r.width * dpr);
+          this.canvas.height = Math.round(r.height * dpr);
+          this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          if (this.etat !== 'jeu') this.reinitialiser();
+        }
+        afficher(sel, v) {
+          const n = this.el.querySelector(sel);
+          if (n) n.textContent = v;
+        }
+        montrer(html, libelle) {
+          this.texte.innerHTML = html;
+          this.bouton.textContent = libelle;
+          this.message.hidden = false;
+        }
+        demarrer() {
+          this.reinitialiser();
+          this.message.hidden = true;
+          this.etat = 'jeu';
+          this.canvas.focus({ preventScroll: true });
+          this.lancer();
+        }
+        attendre() {
+          this.etat = 'attente';
+          this.reinitialiser();
+          this.message.hidden = false;
+        }
+        garderRecord(score) {
+          if (score > this.record) {
+            this.record = score;
+            localStorage.setItem(this.cle, score);
+            this.afficher('[data-record]', score);
+            return true;
+          }
+          return false;
+        }
+        bougerAuClavier(dt) {
+          if (this.dir) this.px = (this.px ?? this.W / 2) + this.dir * this.W * 1.3 * dt;
+        }
+      }
+
+      // ---------- A. L'échange sans fin (vue de dessus) ----------
+      class Echange extends Jeu {
+        reinitialiser() {
+          const { W, H } = this;
+          this.m = 12;
+          this.r = borne(W * 0.075, 16, 28);
+          this.br = borne(W * 0.02, 5, 8);
+          this.yVous = H - 36;
+          this.yElle = 36;
+          this.px = W / 2;
+          this.ox = W / 2;
+          this.b = { x: W / 2, y: this.yElle + this.r, vx: 0, vy: 0 };
+          this.ech = 0;
+          this.afficher('[data-score]', 0);
+        }
+        lancerVers(x0, y0, x1, y1) {
+          const dx = x1 - x0;
+          const dy = y1 - y0;
+          const l = Math.hypot(dx, dy);
+          Object.assign(this.b, { x: x0, y: y0, vx: (dx / l) * this.v, vy: (dy / l) * this.v, rate: false });
+        }
+        lancer() {
+          this.v = this.H * 0.62;
+          this.lancerVers(this.ox, this.yElle, hasard(this.W * 0.3, this.W * 0.7), this.yVous);
+        }
+        avancer(dt) {
+          const { W, H, m, b, r, br } = this;
+          this.bougerAuClavier(dt);
+          this.px = borne(this.px, m + r * 0.5, W - m - r * 0.5);
+          // Je suis la balle quand elle vient vers moi, sinon je reviens au centre
+          const cible = b.vy < 0 ? b.x : W / 2;
+          this.ox += (cible - this.ox) * Math.min(1, dt * 7);
+          b.x += b.vx * dt;
+          b.y += b.vy * dt;
+          if (b.x < m + br || b.x > W - m - br) {
+            b.vx = -b.vx;
+            b.x = borne(b.x, m + br, W - m - br);
+          }
+          if (b.vy > 0 && !b.rate && b.y >= this.yVous - br) {
+            const ecart = b.x - this.px;
+            if (Math.abs(ecart) <= r + br) {
+              this.ech++;
+              this.afficher('[data-score]', this.ech);
+              this.v *= 1.045;
+              // L'endroit où la balle touche la raquette donne la direction
+              const vise = borne(b.x + (ecart / r) * W * 0.4 + hasard(-30, 30), m + 20, W - m - 20);
+              this.lancerVers(b.x, this.yVous - br, vise, this.yElle);
+            } else b.rate = true;
+          }
+          if (b.vy < 0 && b.y <= this.yElle + br) {
+            this.lancerVers(b.x, this.yElle + br, hasard(m + 24, W - m - 24), this.yVous);
+          }
+          if (b.y > H + 20) this.finir();
+        }
+        finir() {
+          this.etat = 'fin';
+          const nouveau = this.garderRecord(this.ech);
+          const n = this.ech;
+          const titre = n < 5 ? 'Échauffement terminé' : n < 15 ? 'Joli bras !' : 'Vous avez votre place au club';
+          this.montrer(
+            `<strong>${titre}</strong>${n} échange${n > 1 ? 's' : ''}${nouveau && n > 0 ? ', nouveau record.' : '.'}`,
+            'Rejouer'
+          );
+        }
+        // Hauteur imaginaire de la balle : elle monte, retombe sur la moitié adverse, rebondit
+        hauteur() {
+          const { b } = this;
+          const p = b.vy > 0 ? (b.y - this.yElle) / (this.yVous - this.yElle) : (this.yVous - b.y) / (this.yVous - this.yElle);
+          if (this.etat !== 'jeu') return 0;
+          return p < 0.72 ? Math.sin((Math.PI * p) / 0.72) : 0.45 * Math.sin((Math.PI * (p - 0.72)) / 0.28);
+        }
+        raquette(x, y, couleur, versLeBas) {
+          const { ctx, r } = this;
+          ctx.fillStyle = C.encre;
+          ctx.fillRect(x - r * 0.22, versLeBas ? y + r * 0.7 : y - r * 1.6, r * 0.44, r * 0.9);
+          ctx.fillStyle = couleur;
+          ctx.strokeStyle = C.encre;
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.arc(x, y, r, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+        }
+        dessiner() {
+          const { ctx, W, H, m, b, br } = this;
+          ctx.clearRect(0, 0, W, H);
+          // Table : menthe, lignes blanches, filet au milieu
+          ctx.fillStyle = C.menthe;
+          ctx.fillRect(m, m, W - 2 * m, H - 2 * m);
+          ctx.strokeStyle = C['ligne-table'];
+          ctx.lineWidth = 3;
+          ctx.strokeRect(m + 1.5, m + 1.5, W - 2 * m - 3, H - 2 * m - 3);
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.moveTo(W / 2, m);
+          ctx.lineTo(W / 2, H - m);
+          ctx.stroke();
+          ctx.fillStyle = C.encre;
+          ctx.fillRect(m - 6, H / 2 - 3, W - 2 * m + 12, 6);
+          ctx.fillStyle = C['ligne-table'];
+          ctx.fillRect(m - 6, H / 2 - 3, W - 2 * m + 12, 1.5);
+          this.raquette(this.ox, this.yElle, C.noir, false);
+          this.raquette(this.px, this.yVous, C.rouge, true);
+          const h = this.hauteur();
+          ctx.fillStyle = 'rgba(0,0,0,.22)';
+          ctx.beginPath();
+          ctx.arc(b.x + h * 8, b.y + h * 10, br, 0, Math.PI * 2);
+          ctx.fill();
+          dessinerBalle(ctx, b.x, b.y, br * (1 + h * 0.5));
+        }
+      }
+
+      // ---------- B. Prenez-moi un point (vue de côté, frappe au bon moment) ----------
+      const DEBUT = 0.86;
+      const FIN = 1.07;
+      class Match extends Jeu {
+        reinitialiser() {
+          this.elle = 0;
+          this.vous = 0;
+          this.afficher('[data-elle]', 0);
+          this.afficher('[data-vous]', 0);
+          this.phase = 'pause';
+          this.t = 0;
+          this.texteCanvas = '';
+          this.swing = 0;
+          this.geo();
+        }
+        geo() {
+          const { W, H } = this;
+          this.yTable = H * 0.72;
+          this.xElle = W * 0.06;
+          this.xVous = W * 0.94;
+          this.yFrappe = this.yTable - H * 0.2;
+        }
+        lancer() {
+          this.dur = 1.25;
+          this.servir();
+        }
+        servir() {
+          this.ech = 0;
+          this.dur = 1.25;
+          this.versVous();
+        }
+        versVous() {
+          this.phase = 'vers-vous';
+          this.t = 0;
+          this.rebond = hasard(this.W * 0.62, this.W * 0.78);
+        }
+        // Position de la balle : deux arcs (au-dessus du filet, puis après le rebond)
+        position(t) {
+          const { W, H, yTable, yFrappe } = this;
+          const deVous = this.phase === 'vers-elle';
+          const x0 = deVous ? this.xVous : this.xElle;
+          const x1 = deVous ? this.xElle : this.xVous;
+          const xr = deVous ? W - this.rebond : this.rebond;
+          const a = (xr - x0) / (x1 - x0);
+          const x = x0 + (x1 - x0) * t;
+          if (t < a) {
+            const u = t / a;
+            return { x, y: yFrappe + (yTable - yFrappe) * u - H * 0.32 * 4 * u * (1 - u) };
+          }
+          const u = (t - a) / (1 - a);
+          return { x, y: yTable + (yFrappe - yTable) * u - H * 0.16 * 4 * u * (1 - u) };
+        }
+        action() {
+          if (this.phase !== 'vers-vous') return;
+          if (this.t < DEBUT) return this.point('elle', 'Trop tôt…');
+          if (this.t > FIN) return;
+          this.swing = 1;
+          const pile = this.t > 0.94 && this.t < 1.02;
+          this.ech++;
+          // Pile au milieu : un smash que je peux rater ; sinon je rate rarement
+          this.elleRate = Math.random() < (pile ? 0.35 + this.ech * 0.03 : 0.07);
+          this.texteCanvas = pile ? 'Smash !' : '';
+          this.minuteurTexte = 0.6;
+          this.dur = Math.max(0.55, this.dur * 0.94);
+          this.phase = 'vers-elle';
+          this.t = 0;
+        }
+        point(qui, texte) {
+          this[qui]++;
+          this.afficher('[data-elle]', this.elle);
+          this.afficher('[data-vous]', this.vous);
+          this.texteCanvas = texte;
+          this.minuteurTexte = 1.1;
+          this.phase = 'pause';
+          this.attente = 1.1;
+        }
+        avancer(dt) {
+          this.swing = Math.max(0, this.swing - dt * 4);
+          if (this.minuteurTexte > 0) this.minuteurTexte -= dt;
+          if (this.phase === 'pause') {
+            this.attente -= dt;
+            if (this.attente <= 0) {
+              if (this.elle >= 5 || this.vous >= 5) return this.finir();
+              this.texteCanvas = '';
+              this.servir();
+            }
+            return;
+          }
+          this.t += dt / this.dur;
+          if (this.phase === 'vers-vous' && this.t > FIN) this.point('elle', 'Trop tard…');
+          else if (this.phase === 'vers-elle' && this.t >= 1) {
+            if (this.elleRate) this.point('vous', 'Point pour vous !');
+            else {
+              this.dur = Math.max(0.55, this.dur * 0.96);
+              this.versVous();
+            }
+          }
+        }
+        finir() {
+          this.etat = 'fin';
+          const v = this.vous;
+          const titre =
+            v === 0 ? 'Zéro point' : v >= 5 ? 'Vous m’avez battue !' : v >= 3 ? 'Ça s’est joué à rien' : `${v} point${v > 1 ? 's' : ''} pris`;
+          const suite =
+            v === 0 ? 'C’est normal : je joue depuis mes 7 ans.' : v >= 5 ? 'Le club vous attend.' : v >= 3 ? 'Revanche ?' : 'Respect.';
+          this.montrer(`<strong>${titre}</strong>${this.elle} – ${v}. ${suite}`, 'Rejouer');
+        }
+        raquette(x, y, couleur, angle) {
+          const { ctx, H } = this;
+          const r = borne(H * 0.09, 12, 22);
+          ctx.save();
+          ctx.translate(x, y);
+          ctx.rotate(angle);
+          ctx.fillStyle = C.encre;
+          ctx.fillRect(-r * 0.18, r * 0.8, r * 0.36, r * 0.9);
+          ctx.fillStyle = couleur;
+          ctx.strokeStyle = C.encre;
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.ellipse(0, 0, r * 0.45, r, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+          ctx.restore();
+        }
+        dessiner() {
+          const { ctx, W, H, yTable } = this;
+          this.geo();
+          ctx.clearRect(0, 0, W, H);
+          // Trame de points façon manga, en fond
+          ctx.fillStyle = C.carreau;
+          for (let y = 6; y < H; y += 12) for (let x = (y / 12) % 2 ? 6 : 12; x < W; x += 12) ctx.fillRect(x, y, 2, 2);
+          // Zone or : là où il faut frapper
+          if (this.etat === 'jeu' && this.phase === 'vers-vous') {
+            const a = this.position(DEBUT).x;
+            const b = Math.min(W, this.position(FIN).x);
+            ctx.fillStyle = C.or;
+            ctx.globalAlpha = 0.45;
+            ctx.fillRect(a, H * 0.18, b - a + 8, yTable - H * 0.18);
+            ctx.globalAlpha = 1;
+          }
+          // Table vue de côté : plateau menthe, pieds, filet
+          ctx.fillStyle = C.menthe;
+          ctx.fillRect(W * 0.1, yTable, W * 0.8, 8);
+          ctx.strokeStyle = C.encre;
+          ctx.lineWidth = 2;
+          ctx.strokeRect(W * 0.1, yTable, W * 0.8, 8);
+          ctx.fillStyle = C.encre;
+          ctx.fillRect(W * 0.16, yTable + 8, 4, H - yTable - 12);
+          ctx.fillRect(W * 0.84 - 4, yTable + 8, 4, H - yTable - 12);
+          ctx.fillRect(W / 2 - 1.5, yTable - H * 0.08, 3, H * 0.08);
+          // Raquettes : la mienne (noire) à gauche, la vôtre (rouge) à droite
+          this.raquette(this.xElle, this.yFrappe, C.noir, 0.25);
+          this.raquette(this.xVous, this.yFrappe, C.rouge, -0.25 - this.swing * 0.8);
+          if (this.etat === 'jeu' && this.phase !== 'pause') {
+            const p = this.position(this.t);
+            dessinerBalle(ctx, p.x, p.y, borne(H * 0.03, 5, 8));
+          }
+          if (this.texteCanvas && this.minuteurTexte > 0) {
+            ctx.fillStyle = C.encre;
+            ctx.font = `700 ${borne(W * 0.08, 22, 34)}px Caveat, cursive`;
+            ctx.textAlign = 'center';
+            ctx.fillText(this.texteCanvas, W / 2, H * 0.22);
+          }
+        }
+      }
+
+      // ---------- C. Les jongles (vue de côté, la balle retombe) ----------
+      class Jongles extends Jeu {
+        reinitialiser() {
+          const { W, H } = this;
+          this.demi = borne(W * 0.13, 26, 52);
+          this.yR = H - 24;
+          this.br = borne(W * 0.022, 5, 8);
+          this.px = W / 2;
+          this.b = { x: W / 2, y: H * 0.35, vx: 0, vy: 0 };
+          this.n = 0;
+          this.afficher('[data-score]', 0);
+        }
+        lancer() {
+          this.g = this.H * 2.3;
+        }
+        avancer(dt) {
+          const { W, H, b, br } = this;
+          this.bougerAuClavier(dt);
+          this.px = borne(this.px, this.demi * 0.6, W - this.demi * 0.6);
+          b.vy += this.g * dt;
+          b.x += b.vx * dt;
+          b.y += b.vy * dt;
+          if (b.x < br || b.x > W - br) {
+            b.vx = -b.vx;
+            b.x = borne(b.x, br, W - br);
+          }
+          if (b.y < br) {
+            b.vy = Math.abs(b.vy);
+            b.y = br;
+          }
+          if (b.vy > 0 && b.y + br >= this.yR - 4 && b.y + br <= this.yR + 12) {
+            const ecart = b.x - this.px;
+            if (Math.abs(ecart) <= this.demi + br * 0.5) {
+              this.n++;
+              this.afficher('[data-score]', this.n);
+              b.y = this.yR - 4 - br;
+              b.vy = -Math.sqrt(2 * this.g * H * hasard(0.5, 0.62));
+              // Plus on enchaîne, plus la balle part de travers
+              b.vx = (ecart / this.demi) * W * 0.45 + hasard(-1, 1) * Math.min(W * 0.5, this.n * 9);
+            }
+          }
+          if (b.y > H + 20) this.finir();
+        }
+        finir() {
+          this.etat = 'fin';
+          const nouveau = this.garderRecord(this.n);
+          const n = this.n;
+          const titre = n < 5 ? 'Rien que l’échauffement' : n < 20 ? 'Pas mal du tout !' : 'Vous jonglez comme au club';
+          this.montrer(`<strong>${titre}</strong>${n} jongle${n > 1 ? 's' : ''}${nouveau && n > 0 ? ', nouveau record.' : '.'}`, 'Rejouer');
+        }
+        dessiner() {
+          const { ctx, W, H, b, br } = this;
+          ctx.clearRect(0, 0, W, H);
+          // Ombre de la balle sur la raquette : aide à viser
+          ctx.fillStyle = 'rgba(0,0,0,.15)';
+          ctx.beginPath();
+          ctx.ellipse(b.x, this.yR + 6, br * 1.4, br * 0.5, 0, 0, Math.PI * 2);
+          ctx.fill();
+          // Raquette vue de côté : plateau à revêtement rouge, manche
+          ctx.fillStyle = C.encre;
+          ctx.fillRect(this.px + this.demi - 4, this.yR - 1, this.demi * 0.7, 7);
+          ctx.fillStyle = C.rouge;
+          ctx.strokeStyle = C.encre;
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.ellipse(this.px, this.yR, this.demi, 6, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+          dessinerBalle(ctx, b.x, b.y, br);
+        }
+      }
+
+      const TYPES = { a: Echange, b: Match, c: Jongles };
+      document.fonts.ready.then(() => {
+        document.querySelectorAll('.jeu').forEach((el) => new TYPES[el.dataset.jeu](el));
+      });
+    </script>
+  </body>
+</html>
