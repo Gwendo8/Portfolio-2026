@@ -129,4 +129,4 @@ Fiche : [fonctionnalites/mise-en-ligne.md](fonctionnalites/mise-en-ligne.md)
 - 2026-12-18 — Mini-jeu de ping (2e idée « plus tard ») : recherche d'inspiration et 3 formes jouables dans `design/variantes/mini-jeu.html` (échange sans fin, match « Prenez-moi un point », jongles), en téléphone et en ordinateur ; à choisir par l'utilisatrice.
 - 2026-12-18 — Mini-jeu : forme A choisie par l'utilisatrice (B et C écartées), avec deux onglets dans la même fenêtre (son idée) : « Échange » adouci et « Match » premier à 5 points. 3 habillages jouables dans `design/variantes/mini-jeu-onglets.html` (la table, le marqueur de club, l'impact manga) ; à choisir.
 
-<!-- ia-kit:synchro arbre=00fc6c15475dfca5eaf7ab76a87e509966919fa4 projet=98d2ae3b9efb221644ccb34a1f880cb8dd700419 : point de synchro des hooks ia-kit, ne pas modifier -->
+<!-- ia-kit:synchro arbre=4f4f004052175074c03005d6b3637c488a4d0744 projet=1fd433ebd9cb31aa1b44ed495439d76da9139f85 : point de synchro des hooks ia-kit, ne pas modifier -->

@@ -1,6 +1,6 @@
 # Mini-jeu de ping
 
-Statut : en conception — forme A à deux onglets, habillage « La table » choisi par l'utilisatrice (2026-12-18) ; bruit de la balle choisi (vraie frappe enregistrée) ; vitesse à faire valider en jouant.
+Statut : en conception — forme A à deux onglets, habillage « La table » choisi par l'utilisatrice (2026-12-18) ; bruit de la balle et vitesse validés (2026-12-18) ; prochaine étape : décrire le jeu dans `DESIGN.md`.
 
 Idée « plus tard » du cahier des charges, deuxième dans l'ordre choisi par l'utilisatrice (chat, mini-jeu, infra, CV).
 
@@ -9,7 +9,7 @@ Idée « plus tard » du cahier des charges, deuxième dans l'ordre choisi par l
 - **Forme A** (choix de l'utilisatrice, 2026-12-18) : table vue de dessus, raquette qui suit le doigt ou la souris (flèches au clavier), dans une fenêtre ouverte par-dessus le site depuis un bouton « Prenez la raquette » ; plein écran sous l'en-tête en téléphone, case au centre en ordinateur. Les formes B (vue de côté) et C (jongles) sont écartées : leur dessin ne lui plaît pas.
 - **Deux onglets dans la même fenêtre** (idée de l'utilisatrice) : « Échange » (sans fin, on compte les échanges, record gardé) et « Match » (premier à 5 points contre moi). Changer d'onglet remet la table à zéro.
 - **Habillage « La table »** (choix de l'utilisatrice, 2026-12-18) : onglets en intercalaires, score sur une ligne. « Le marqueur de club » et « L'impact » sont écartés.
-- **Vitesse** (retours de l'utilisatrice, 2026-12-18 : A devenait dur trop vite, puis le début était trop long et trop lent) : départ à 0,8 hauteur de table par seconde, +1,5 % à chaque frappe, plafond à 1,25 (réglages `VITESSE` du script) ; à l'échange, je renvoie d'abord vers le milieu, puis de plus en plus large. Mêmes réglages au match, dont la difficulté convient à l'utilisatrice.
+- **Vitesse** (retours de l'utilisatrice, 2026-12-18 : A devenait dur trop vite, puis le début était trop long et trop lent) : départ à 0,8 hauteur de table par seconde, +1,5 % à chaque frappe, plafond à 1,25 (réglages `VITESSE` du script) ; à l'échange, je renvoie d'abord vers le milieu, puis de plus en plus large. Mêmes réglages au match, dont la difficulté convient à l'utilisatrice. Validée en jouant par l'utilisatrice, échange et match (2026-12-18).
 - **Bruit de la balle** (choix de l'utilisatrice, 2026-12-18) : une vraie frappe enregistrée, tirée de la vidéo YouTube « Table Tennis Sound Effect » (chaîne « Sound Effects », `x9BNz7M3A5g`) ; licence non indiquée, l'utilisatrice assure qu'on peut l'utiliser. Un « toc » chaque fois que la balle part d'une raquette (frappes et services), joué par Web Audio ; votre raquette est lue 6 % plus vite (un peu plus aiguë). Retenue par l'utilisatrice (2026-12-18) : la frappe n° 1 de la vidéo, coupée longue (0,45 s, 6 Ko, `design/variantes/sons/balle.mp3`), sans écho ; la version de 0,2 s était trop sèche et trop courte.
 - **Bouton « Son »** (accord de l'utilisatrice, 2026-12-18) : dans l'en-tête de la fenêtre, entre le titre et la croix ; son **coupé par défaut** (mot « Son » barré), activé = fond or ; choix gardé dans le navigateur (`localStorage`, clé `mini-jeu-son`).
 - **Match** : ma raquette court à vitesse limitée vers l'endroit où je crois que la balle arrive, avec une erreur qui grandit avec la vitesse et quand on frappe du bord de la raquette : je peux donc rater. Service alterné tous les 2 points ; c'est à vous de servir (toucher, clic ou Espace, ou service tout seul après 2,5 s).
@@ -31,4 +31,3 @@ Idée « plus tard » du cahier des charges, deuxième dans l'ordre choisi par l
 
 - Dans les textes JavaScript entre apostrophes droites, écrire l'apostrophe typographique `’` (« m’avez »), sinon le script plante.
 - Cadre du téléphone dans un conteneur flex : c'est le bloc qui porte la largeur (`min(320px, 100%)`), sinon il se rétrécit à son contenu.
-- Équilibre du match pas encore réglé avec une vraie partie : à vérifier en jouant avant de l'écrire dans `DESIGN.md`.
