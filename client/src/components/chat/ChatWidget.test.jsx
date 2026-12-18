@@ -66,10 +66,11 @@ describe('ChatWidget', () => {
     expect(screen.getByRole('heading', { name: 'Posez-moi une question' })).toHaveFocus();
   });
 
-  it('le bouton « Fermer » ferme aussi', async () => {
+  it('la balle « × » ferme, sans bouton « Fermer » en double', async () => {
     renderWithSite(<ChatWidget />);
     await userEvent.click(balle());
-    await userEvent.click(screen.getByRole('button', { name: 'Fermer' }));
+    expect(screen.queryByRole('button', { name: 'Fermer' })).not.toBeInTheDocument();
+    await userEvent.click(balle());
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });
 
@@ -105,7 +106,7 @@ describe('ChatWidget', () => {
     await act(async () => {
       await vi.advanceTimersByTimeAsync(800);
     });
-    await userEvent.click(screen.getByRole('button', { name: 'Fermer' }));
+    await userEvent.click(balle());
     await userEvent.click(balle());
     expect(screen.getByText(texte(fr.chat.questions[3].r))).toBeInTheDocument();
 

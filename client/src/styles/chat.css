@@ -59,9 +59,9 @@
   bottom: 90px;
   display: flex;
   flex-direction: column;
-  width: 380px;
+  width: 440px;
   max-width: calc(100vw - 28px);
-  height: 390px;
+  height: 600px;
   max-height: calc(100dvh - 150px);
   overflow: hidden;
   background-color: var(--panneau);

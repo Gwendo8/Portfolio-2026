@@ -2,9 +2,10 @@ import { useEffect, useRef } from 'react';
 import ElleEcrit from './ElleEcrit.jsx';
 import Message from './Message.jsx';
 
-// La case ouverte : en-tête, conversation, questions à cliquer et mention « pas une IA ».
+// La case ouverte : en-tête, conversation, questions à cliquer et mention « écrites par moi ». Pas de bouton
+// « Fermer » : la balle (« × ») et Échap ferment (choix de l'utilisatrice, doublon sinon).
 // Affichage seulement : tout l'état vient de useChat, par props.
-export default function ChatPanneau({ t, chat, onFermer, onEcrire }) {
+export default function ChatPanneau({ t, chat, onEcrire }) {
   const titre = useRef(null);
   const fil = useRef(null);
   const liste = useRef(null);
@@ -46,13 +47,6 @@ export default function ChatPanneau({ t, chat, onFermer, onEcrire }) {
             {t.sous}
           </p>
         </div>
-        <button
-          type="button"
-          onClick={() => onFermer({ rendreFocus: true })}
-          className="ml-auto cursor-pointer rounded-full border-2 border-encre bg-panneau px-[11px] py-[7px] text-sm leading-none font-semibold"
-        >
-          {t.fermer}
-        </button>
       </div>
 
       <div

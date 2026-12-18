@@ -28,9 +28,7 @@ export default function ChatWidget() {
 
   return (
     <>
-      {chat.ouvert && (
-        <ChatPanneau t={texte} chat={chat} onFermer={fermer} onEcrire={() => fermer()} />
-      )}
+      {chat.ouvert && <ChatPanneau t={texte} chat={chat} onEcrire={() => fermer()} />}
       <span aria-hidden="true" data-visible={motVisible} className="chat-mot">
         {texte.mot}
       </span>
