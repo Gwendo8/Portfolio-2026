@@ -92,6 +92,7 @@ Fiche : [fonctionnalites/mise-en-ligne.md](fonctionnalites/mise-en-ligne.md)
 - **Photos du site dans Git** (2026-12-16, choix de l'utilisatrice) : Cloudflare Pages publie depuis le dépôt, donc les images affichées par le site sont versionnées dans `client/public/img/` (seulement celles utilisées). `explorations/photos/` et `design/variantes/img/` restent hors Git.
 - **Vouvoiement** (2026-12-17, choix de l'utilisatrice) : les textes du site s'adressent au visiteur en « vous » (« Cliquez », « Faites défiler », « Prenez », « Écrivez-moi »). Raison : public de recruteurs.
 - **Liens vers d'autres sites dans un nouvel onglet** (2026-12-17, choix de l'utilisatrice) : un recruteur garde le portfolio ouvert. Composant `LienExterne` ; le lecteur d'écran annonce « (nouvel onglet) ». À réutiliser pour les liens du contact (bloc 3).
+- **Idées « Plus tard »** (2026-12-18, choix de l'utilisatrice, détail dans `CAHIER-DES-CHARGES.md`) : après la V1, une par une — CV à télécharger, chat de questions préparées (qui dit clairement qu'il n'y a pas d'IA), mini-jeu de ping, infrastructure en fausse 3D isométrique (serveur maison, dev et prod, Platine, Mijote ; NAS « bientôt » ; jamais d'IP, ports, versions ni noms réels des machines). Abandonnés : niveau manga, bureau à explorer, île en 3D (remplacée par l'infrastructure), formulaire de contact ; raison des abandons : ❓ à demander.
 
 ## Pièges
 
@@ -105,7 +106,6 @@ Fiche : [fonctionnalites/mise-en-ligne.md](fonctionnalites/mise-en-ligne.md)
 
 ## Journal
 
-- 2026-12-17 — Carte de `PROJET.md` complétée pour deux fichiers des corrections de l'audit : `contact.css` (reflets des balles en variables `--reflet-balle` et `--balle-blanche`) et `ProjectsSection.test.jsx` (boutons des cartes cherchés par leur nouveau nom accessible, qui commence par le nom du projet). Statuts inchangés.
 - 2026-12-17 — Mise en ligne commencée : `client/wrangler.jsonc` ajouté, réglages pour Cloudflare Workers en mode site statique (dossier `dist/`, adresses inconnues renvoyées vers `index.html`). Statut de la mise en ligne : en cours. Workers choisi par l'utilisatrice à la place de Pages.
 - 2026-12-17 — Site en ligne sur https://gwendo.fr (Cloudflare Workers, HTTPS valide). Vérifié par le chef en ligne de commande : en-têtes de `_headers` envoyés, adresse inconnue → page introuvable de React, image d'aperçu, icônes, `robots.txt` et photos servis. Vérifié par l'utilisatrice en téléphone et en ordinateur. Reste : mesure PageSpeed (suggestion de l'audit).
 - 2026-12-17 — Suggestions de l'audit, demandées par l'utilisatrice : PageSpeed lancé par elle (téléphone et ordinateur : performances 99, accessibilité 100, bonnes pratiques 96, SEO 100) ; React Router gardé (S-3) et couple interdit déjà dans `DESIGN.md` (S-4), notés dans `AUDIT.md`. En attente : décision sur S-1 (WebP, gain faible vu le 99), puis menu en téléphone (S-2).
@@ -115,5 +115,6 @@ Fiche : [fonctionnalites/mise-en-ligne.md](fonctionnalites/mise-en-ligne.md)
 - 2026-12-18 — Accroche de la bulle de l'accueil remplacée, choix de l'utilisatrice : « Deux faces : le code avec mes agents IA, et le tennis de table. » / « Two sides: coding with my AI agents, and table tennis. » (`fr.js`, `en.js`, deux tests). Lint et 92 tests passent. Validée par l'utilisatrice à l'affichage.
 - 2026-12-18 — Cartes des projets centrées en téléphone (colonne unique sous 560 px, `mx-auto` dans `ProjectsSection.jsx`), à la demande de l'utilisatrice, qui a validé l'affichage. Photo de « Hors du code » laissée telle quelle. Lint, 92 tests et build passent.
 - 2026-12-18 — Description du site (Google, aperçu des liens) alignée sur l'accroche « deux faces », validée par l'utilisatrice : `client/index.html` (`description` et `og:description`), `meta.description` de `fr.js` / `en.js`. Lint, 92 tests et build passent.
+- 2026-12-18 — Idées « Plus tard » du cahier des charges revues par l'utilisatrice : CV, chat, mini-jeu de ping et infrastructure en fausse 3D gardés ; niveau manga, bureau, île 3D et formulaire de contact abandonnés.
 
-<!-- ia-kit:synchro arbre=82b42e1f70d4119cf1cec9a1b54edaa1df34c43a projet=6d7fac1d9f92307f5ef8a930c75b433dad1adc84 : point de synchro des hooks ia-kit, ne pas modifier -->
+<!-- ia-kit:synchro arbre=2a49f99cef934ad8e0572656ad822c18a0d88675 projet=671e1359cc2c17ac020cbd68d75a09038f7d09eb : point de synchro des hooks ia-kit, ne pas modifier -->

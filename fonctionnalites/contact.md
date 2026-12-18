@@ -9,4 +9,4 @@ Statut : faite — validée par l'utilisatrice avec les textes EN (2026-12-17). 
 
 ## Décisions
 
-- **Refonte du contact** (2026-12-17, demande de l'utilisatrice : « trop basique », le look et le contenu) : ajouter la disponibilité (« CDI dès septembre 2027 ») et la zone (Grand Est et Luxembourg) ; pas de CV pour le moment ; pas de formulaire (pas de serveur, risque de spam) : un gros bouton « Écrivez-moi » et un bouton « Copier l'adresse ». 3 versions de la section à proposer, dans le style actuel.
+- **Refonte du contact** (2026-12-17, demande de l'utilisatrice : « trop basique », le look et le contenu) : ajouter la disponibilité (« CDI dès septembre 2027 ») et la zone (Grand Est et Luxembourg) ; pas de CV dans la V1 (CV à télécharger prévu dans les idées « Plus tard » du cahier des charges) ; pas de formulaire (pas de serveur, risque de spam ; idée retirée du cahier des charges le 2026-12-18) : un gros bouton « Écrivez-moi » et un bouton « Copier l'adresse ». 3 versions de la section à proposer, dans le style actuel.

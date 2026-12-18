@@ -82,14 +82,14 @@ Le site tient sur une seule page qui défile, découpée en six sections, avec u
 
 ### Plus tard
 
-Ajoutés un par un, après la mise en ligne de la V1 :
+Ajoutés un par un, après la mise en ligne de la V1 (choix de Gwendoline, 2026-12-18) :
 
-- **Chat « pose-moi une question »** : des questions préparées à l'avance (personnalité, ping, loisirs), avec les réponses de Gwendoline. Pas d'IA qui répond en direct.
-- **Niveau de jeu**, éventuellement habillé en style manga.
-- **Île en 3D**, comme carte du site ou comme décor (à définir ; attention au poids sur téléphone).
+- **CV à télécharger**.
+- **Chat « pose-moi une question »** : des questions préparées à l'avance (personnalité, ping, loisirs), avec les réponses de Gwendoline. Pas d'IA qui répond en direct, et le chat le dit clairement.
 - **Mini-jeu de ping**.
-- **Bureau d'ordinateur** à explorer, plus rempli que l'essai actuel.
-- Formulaire de contact, CV à télécharger, si le besoin se présente.
+- **Mon infrastructure en fausse 3D** (vue isométrique, légère) : le serveur maison, ses machines dev et prod, et les applis qui y tournent (Platine, Mijote). Le NAS est affiché avec la mention « bientôt ». On montre la logique, jamais les adresses IP, ports, versions ni noms réels des machines. Une vraie 3D ne sera envisagée que si la fausse 3D ne convient pas.
+
+Abandonnés (2026-12-18) : niveau de jeu en style manga, bureau d'ordinateur à explorer, île en 3D comme décor (remplacée par l'infrastructure), formulaire de contact.
 
 Les pages d'essai de ces idées sont dans `explorations/`.
 
