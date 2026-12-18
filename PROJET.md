@@ -79,7 +79,7 @@ Fiche : [fonctionnalites/audit.md](fonctionnalites/audit.md)
 
 ### Chat « posez-moi une question »
 
-Statut : design validé (balle de ping, case de manga, `DESIGN.md`) ; textes puis code à faire
+Statut : design et textes FR / EN validés (2026-12-18) ; code à faire
 Fichiers : `DESIGN.md` (composant « Chat »), `design/variantes/chat-bulle.html`, `design/inspirations/chat/`
 Fiche : [fonctionnalites/chat.md](fonctionnalites/chat.md)
 
@@ -98,7 +98,7 @@ Fiche : [fonctionnalites/mise-en-ligne.md](fonctionnalites/mise-en-ligne.md)
 - **Photos du site dans Git** (2026-12-16, choix de l'utilisatrice) : Cloudflare Pages publie depuis le dépôt, donc les images affichées par le site sont versionnées dans `client/public/img/` (seulement celles utilisées). `explorations/photos/` et `design/variantes/img/` restent hors Git.
 - **Vouvoiement** (2026-12-17, choix de l'utilisatrice) : les textes du site s'adressent au visiteur en « vous » (« Cliquez », « Faites défiler », « Prenez », « Écrivez-moi »). Raison : public de recruteurs.
 - **Liens vers d'autres sites dans un nouvel onglet** (2026-12-17, choix de l'utilisatrice) : un recruteur garde le portfolio ouvert. Composant `LienExterne` ; le lecteur d'écran annonce « (nouvel onglet) ». À réutiliser pour les liens du contact (bloc 3).
-- **Idées « Plus tard »** (2026-12-18, choix de l'utilisatrice, détail dans `CAHIER-DES-CHARGES.md`) : après la V1, une par une — CV à télécharger, chat de questions préparées (qui dit clairement qu'il n'y a pas d'IA), mini-jeu de ping, infrastructure en fausse 3D isométrique (serveur maison, dev et prod, Platine, Mijote ; NAS « bientôt » ; jamais d'IP, ports, versions ni noms réels des machines). Abandonnés : niveau manga, bureau à explorer, île en 3D (remplacée par l'infrastructure), formulaire de contact ; raison des abandons : ❓ à demander.
+- **Idées « Plus tard »** (2026-12-18, choix de l'utilisatrice, détail dans `CAHIER-DES-CHARGES.md`) : après la V1, une par une — CV à télécharger, chat de questions préparées (qui dit clairement qu'il n'y a pas d'IA), mini-jeu de ping, infrastructure en fausse 3D isométrique (serveur maison, dev et prod, Platine, Mijote ; NAS « bientôt » ; jamais d'IP, ports, versions ni noms réels des machines). Abandonnés : niveau manga, bureau à explorer, île en 3D (remplacée par l'infrastructure), formulaire de contact ; raison : l'utilisatrice les juge inutiles (2026-12-18).
 
 ## Pièges
 
@@ -112,7 +112,6 @@ Fiche : [fonctionnalites/mise-en-ligne.md](fonctionnalites/mise-en-ligne.md)
 
 ## Journal
 
-- 2026-12-17 — Suggestions de l'audit, demandées par l'utilisatrice : PageSpeed lancé par elle (téléphone et ordinateur : performances 99, accessibilité 100, bonnes pratiques 96, SEO 100) ; React Router gardé (S-3) et couple interdit déjà dans `DESIGN.md` (S-4), notés dans `AUDIT.md`. En attente : décision sur S-1 (WebP, gain faible vu le 99), puis menu en téléphone (S-2).
 - 2026-12-17 — Menu en téléphone (S-2), demandé par l'utilisatrice, qui abandonne S-1 (WebP) : recherche sur 3 portfolios réels (`design/inspirations/menu-tel/`), puis 3 formes dans `design/variantes/menu-telephone.html` (A intercalaires, B page de sommaire avec FR/EN et Thème dedans, C balle de service en bas), mesurées sans débordement à 320 et 390 px. Forme A (intercalaires) choisie par l'utilisatrice, décrite dans `DESIGN.md` (en-tête) ; prochaine étape : codage.
 - 2026-12-18 — Menu en téléphone codé par le chef (méthode de l'agent `front`, travail court) : intercalaires sous 860 px, onglet de la section en cours en or, ancres décalées sous l'en-tête. Lint, 92 tests, build et 24 parcours e2e passent (le parcours « chaque lien amène à sa section » tourne aussi en téléphone). À vérifier par l'utilisatrice.
 - 2026-12-18 — Menu en téléphone validé par l'utilisatrice ; à sa demande, la section en cours est aussi surlignée en or dans la barre en ordinateur (`DESIGN.md`, `intercalaires.css`, e2e). Lint, 92 tests et 25 e2e passent. Phrase d'accroche « deux faces » (code avec les agents IA et tennis de table) en discussion.
@@ -122,5 +121,6 @@ Fiche : [fonctionnalites/mise-en-ligne.md](fonctionnalites/mise-en-ligne.md)
 - 2026-12-18 — Idées « Plus tard » du cahier des charges revues par l'utilisatrice : CV, chat, mini-jeu de ping et infrastructure en fausse 3D gardés ; niveau manga, bureau, île 3D et formulaire de contact abandonnés.
 - 2026-12-18 — Chat (1re idée « plus tard », ordre choisi par l'utilisatrice : chat, mini-jeu, infra, CV quand il sera à jour) : bulle visible partout plutôt qu'une section, à sa demande ; recherche d'inspiration et 3 formes de bulle dans `design/variantes/chat-bulle.html`, sans débordement à 320 px.
 - 2026-12-18 — Design du chat validé par l'utilisatrice (mélange balle de ping et case de manga) et décrit dans `DESIGN.md` : composant « Chat », animation « elle écrit », accessibilité de la fenêtre ; prochaine étape : écrire les questions et réponses.
+- 2026-12-18 — Questions et réponses du chat écrites avec l'utilisatrice et validées (6 questions pour faire connaissance, FR et EN, dans `fonctionnalites/chat.md`) ; brouillon de `chat-bulle.html` remplacé. Prochaine étape : coder le chat.
 
-<!-- ia-kit:synchro arbre=e0e1faa428efed31e15bbd348cfbcc92f554c47e projet=35474a9dffbb855c932be166884c4f50d73d3983 : point de synchro des hooks ia-kit, ne pas modifier -->
+<!-- ia-kit:synchro arbre=65388629614ca2abb80ed7ad2bc83324af628861 projet=e3dff9be060ede6bd07ca0e535593b4c584cbe40 : point de synchro des hooks ia-kit, ne pas modifier -->
