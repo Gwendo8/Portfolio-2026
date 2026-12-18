@@ -8,7 +8,7 @@ Idée « plus tard » du cahier des charges : des questions préparées (personn
 
 - `client/src/components/layout/Layout.jsx` : monte `<ChatWidget />` après `<main>` : le chat est sur toutes les pages et toutes les sections.
 - `client/src/components/chat/ChatWidget.jsx` : la balle (« ? » fermée, « × » ouverte), le mot « Une question ? » et la case ; relie les hooks.
-- `ChatPanneau.jsx` : la case ouverte (dialog, en-tête, conversation en `aria-live="polite"`, pilules, ligne de fin et lien « Écrivez-moi » une fois les 6 questions posées, mention « pas une IA »). `Message.jsx` : une bulle. `ElleEcrit.jsx` : les 3 balles.
+- `ChatPanneau.jsx` : la case ouverte (dialog, en-tête, conversation en `aria-live="polite"`, pilules, ligne de fin et lien « Écrivez-moi » une fois les 6 questions posées, mention « Réponses écrites par moi, à l'avance. »). `Message.jsx` : une bulle. `ElleEcrit.jsx` : les 3 balles.
 - `client/src/hooks/chat/useChat.js` : état (ouvert, numéros des questions posées, nombre de réponses arrivées) ; une réponse à la fois, 0,8 s chacune. `useMotAccueil.js` : le mot visible 5 s ou jusqu'à l'ouverture. `useChatPage.js` : Échap, verrou de la page et hauteur de l'en-tête (`--haut-entete`), fermeture au clic sur un lien de l'en-tête (téléphone).
 - `client/src/styles/chat.css` : position fixe, case (trame, ombre dure), animation « elle écrit », mouvement réduit, bascule téléphone / ordinateur à 860 px.
 - Textes : bloc `chat` de `client/src/i18n/fr.js` et `en.js` (les 6 questions sont un tableau `{ q, r }`).
@@ -17,8 +17,8 @@ Idée « plus tard » du cahier des charges : des questions préparées (personn
 
 ## Fonctionnement
 
-- Ouvrir : clic sur la balle ; fermer : la balle (« × »), le bouton « Fermer » ou Échap (le focus revient sur la balle). Le focus entre sur le titre de la case.
-- Ordinateur : case non modale de 380 × 390 au-dessus de la balle, page utilisable derrière. Téléphone (≤ 860 px) : plein écran sous l'en-tête, page bloquée (`html.chat-ouvert`), un clic sur un onglet du menu ou sur la signature ferme le chat.
+- Ouvrir : clic sur la balle ; fermer : la balle (« × ») ou Échap (le focus revient sur la balle) ; pas de bouton « Fermer », qui ferait doublon avec la balle (choix de l'utilisatrice, 2026-12-18). Le focus entre sur le titre de la case.
+- Ordinateur : case non modale de 440 × 600 (moins haute si l'écran est petit) au-dessus de la balle, page utilisable derrière. Téléphone (≤ 860 px) : plein écran sous l'en-tête, page bloquée (`html.chat-ouvert`), un clic sur un onglet du menu ou sur la signature ferme le chat.
 - La conversation est gardée à la fermeture et au changement de langue (on stocke des numéros de questions, pas des textes), perdue au rechargement.
 - Après les 6 questions : ligne de fin et lien « Écrivez-moi » vers `#contact`, qui ferme le chat.
 
@@ -43,12 +43,12 @@ Les autres textes du chat (accueil, sous-titre, mention, noms accessibles, fin) 
 - **Une bulle visible partout, pas de nouvelle section** (choix de l'utilisatrice) : la page est déjà longue, et une bulle se reconnaît tout de suite comme un chat.
 - **Mélange retenu : balle de ping fermée, case de manga ouverte** (choix de l'utilisatrice, 2026-12-18, à partir des formes A et B) ; c'est son choix de design, sans autre raison à noter (2026-12-18).
 - **6 questions, un ou deux emojis par réponse au plus** (choix de l'utilisatrice, 2026-12-18) : un lecteur d'écran lit chaque emoji à voix haute.
-- **Le chat dit clairement qu'il n'y a pas d'IA** (« Réponses écrites à l'avance par moi, pas par une IA »), pour ne pas tromper un recruteur.
+- **Mention « Réponses écrites par moi, à l'avance. »** (choix de l'utilisatrice, 2026-12-18) : elle suffit à montrer qu'aucune IA ne répond, sans le dire en toutes lettres.
 
 ## Pièges
 
 - Forme C : à 320 px, un bouton « Question ? » en toutes lettres fait déborder l'en-tête de 45 px (mesuré) ; en téléphone, il se réduit à « ? ».
 - En téléphone, la balle (58 px) est posée sur le coin bas droit de la case : la mention garde 76 px de haut et 84 px de marge à droite pour que ni elle ni la dernière pilule ne passent dessous. La conversation garde 120 px au moins ; si les pilules sont trop hautes (écran bas), c'est leur liste qui défile.
-- La case d'ordinateur (390 px de haut) ne montre que 3 à 4 pilules d'un coup au départ ; la liste défile.
+- Case d'ordinateur agrandie de 380 × 390 à 440 × 600 à la demande de l'utilisatrice (2026-12-18) : à 390 px de haut, on ne voyait ni la question ni la réponse en entier.
 - Le test de la mention mesure le texte (`Range`) et non le bloc, car le bloc garde volontairement la place de la balle.
 - `useChat` : les réponses s'enchaînent par un effet (une minuterie par réponse) ; dans un test, avancer le temps réponse par réponse.
